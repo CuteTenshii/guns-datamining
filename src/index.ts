@@ -13,6 +13,8 @@ import {
 
 const ASSETS_HOST = 'assets.guns.lol';
 const BASE_URL = 'https://guns.lol';
+const HELP_URL = 'https://help.guns.lol';
+const HELP_HOST = new URL(HELP_URL).hostname;
 // Next.js disables React streaming for bots and renders the complete document (so all <head> metadata is in <head>, not
 // flushed late at the end of <body>). Use a Googlebot UA for everything to get that stable, non-streamed HTML.
 const USER_AGENT =
@@ -35,12 +37,14 @@ const SESSION_COOKIE_NAME = '__guns_access_v1';
 const SESSION_TOKEN = process.env.GUNS_SESSION?.trim() || null;
 
 let clearance: string | null = null;
+let helpClearance: string | null = null;
 
 // Only dashboard requests carry the token. On a public page it comes back rendered for the account -- /login and
 // /register embed the whole account document -- and nothing outside the dashboard is redacted.
-function makeHeaders(signedIn = false): Record<string, string> {
+function makeHeaders(url: string, signedIn = false): Record<string, string> {
   const cookies: string[] = [];
-  if (clearance) cookies.push(`guns_clearance=${clearance}`);
+  const token = new URL(url).hostname === HELP_HOST ? helpClearance : clearance;
+  if (token) cookies.push(`guns_clearance=${token}`);
   if (signedIn && SESSION_TOKEN) cookies.push(`${SESSION_COOKIE_NAME}=${SESSION_TOKEN}`);
 
   return {
@@ -71,7 +75,7 @@ async function fetchWithRetry(url: string, options?: RequestInit): Promise<Respo
 }
 
 async function fetchText(url: string): Promise<string> {
-  const res = await fetchWithRetry(url, { headers: makeHeaders() });
+  const res = await fetchWithRetry(url, { headers: makeHeaders(url) });
   if (res.ok) {
     console.log(`Fetched ${url}`);
     return res.text();
@@ -83,7 +87,7 @@ async function fetchText(url: string): Promise<string> {
 }
 
 async function fetchAsset(url: string) {
-  const res = await fetchWithRetry(url, { headers: makeHeaders() });
+  const res = await fetchWithRetry(url, { headers: makeHeaders(url) });
   if (!res.ok) {
     if (res.status === 401) return process.exit(1);
 
@@ -210,7 +214,7 @@ function stripLocalePrefix(pathname: string): string {
 // Checked before the scrape rather than at the first dashboard page, so a stale token costs one request, not a run.
 async function assertSessionValid() {
   const url = `${BASE_URL}/api/ping`;
-  const res = await fetchWithRetry(url, { method: 'POST', headers: makeHeaders(true) });
+  const res = await fetchWithRetry(url, { method: 'POST', headers: makeHeaders(url, true) });
   if (res.ok) return;
 
   console.error(`GUNS_SESSION rejected: ${url} -> ${res.status} ${res.statusText}. Refresh it.`);
@@ -233,11 +237,15 @@ async function fetchSitemapPaths(): Promise<string[]> {
   return [...paths];
 }
 
-// Returns the dashboard paths the page links to, empty when there are none or the fetch failed.
-async function processPage(path: string, seen: Set<string>): Promise<string[]> {
-  const isDashboard = isDashboardPath(path);
-  const res = await fetchWithRetry(`${BASE_URL}${path}`, {
-    headers: makeHeaders(isDashboard),
+// Returns the paths to crawl next that the page links to: dashboard paths on the main site, any page on the help
+// center. Empty when there are none or the fetch failed.
+async function processPage(path: string, seen: Set<string>, origin = BASE_URL): Promise<string[]> {
+  const isHelp = origin === HELP_URL;
+  const isDashboard = !isHelp && isDashboardPath(path);
+  const prefix = isHelp ? '/help' : '';
+  const pageUrl = `${origin}${path}`;
+  const res = await fetchWithRetry(pageUrl, {
+    headers: makeHeaders(pageUrl, isDashboard),
     // A refused session redirects to /login; following it would save that under the dashboard's name.
     ...(isDashboard ? { redirect: 'manual' as const } : {}),
   });
@@ -270,22 +278,22 @@ async function processPage(path: string, seen: Set<string>): Promise<string[]> {
   const pageName = path === '/' ? 'index' : path.slice(1).replace(/\//g, '-');
   // Untouched response too: redactVolatileTokens has already blanked values the scrub needs to find.
   const serialized = isDashboard ? redactAccountHtml($.html(), html) : $.html();
-  await saveFile(outputPath('pages', `${pageName}.html`), beautify.html(serialized, HTML_BEAUTIFY_OPTIONS));
+  await saveFile(outputPath(prefix, 'pages', `${pageName}.html`), beautify.html(serialized, HTML_BEAUTIFY_OPTIONS));
 
   // Uses the untouched response; redactVolatileTokens leaves `$` unparseable as JSON.
-  if (path === PROFILE_PATH) await saveProfileSchema(html, `${BASE_URL}${path}`);
+  if (!isHelp && path === PROFILE_PATH) await saveProfileSchema(html, `${BASE_URL}${path}`);
 
   const scriptUrls: string[] = [];
   $('script[src]').each((_, el) => {
     const src = $(el).attr('src');
-    if (src) scriptUrls.push(new URL(src, BASE_URL).toString());
+    if (src) scriptUrls.push(new URL(src, origin).toString());
   });
 
   for (const url of scriptUrls) {
     if (seen.has(url)) continue;
     seen.add(url);
     const content = await fetchText(url);
-    await saveBeautified(url, content, false);
+    await saveBeautified(url, content, false, isHelp ? prefix + turbopackChunkPath(url, content) : undefined);
     await processAssetUrls(extractAssetUrlsFromText(content), seen);
 
     if (new URL(url).pathname.includes('/chunks/webpack')) {
@@ -302,14 +310,14 @@ async function processPage(path: string, seen: Set<string>): Promise<string[]> {
   const cssUrls: string[] = [];
   $('link[rel="stylesheet"][href]').each((_, el) => {
     const href = $(el).attr('href');
-    if (href) cssUrls.push(new URL(href, BASE_URL).toString());
+    if (href) cssUrls.push(new URL(href, origin).toString());
   });
 
   let cssIndex = 0;
   for (const url of cssUrls) {
     if (seen.has(url)) continue;
     seen.add(url);
-    const cssPath = `/_next/static/css/${pageName}-${cssIndex++}.css`;
+    const cssPath = `${prefix}/_next/static/css/${pageName}-${cssIndex++}.css`;
     const cssContent = await fetchText(url);
     await saveBeautified(url, cssContent, true, cssPath);
     await processAssetUrls(extractAssetUrlsFromText(cssContent), seen);
@@ -317,17 +325,32 @@ async function processPage(path: string, seen: Set<string>): Promise<string[]> {
 
   await processAssetUrls(extractAssetUrls($, html), seen);
 
-  return extractDashboardPaths($);
+  return isHelp ? extractHelpPaths($) : extractDashboardPaths($);
 }
 
-async function main() {
-  const clearanceRes = await fetch(BASE_URL, {
+async function crawl(queue: string[], seen: Set<string>, origin = BASE_URL) {
+  const visited = new Set<string>();
+  while (queue.length > 0) {
+    const path = queue.shift()!;
+    if (visited.has(path)) continue;
+    visited.add(path);
+
+    queue.push(...(await processPage(path, seen, origin)));
+  }
+}
+
+async function fetchClearance(origin: string): Promise<string | null> {
+  const res = await fetch(origin, {
     headers: { 'User-Agent': USER_AGENT },
     redirect: 'manual',
   });
-  if (clearanceRes.status === 307) {
-    clearance = clearanceRes.headers.get('set-cookie')?.match(/guns_clearance=([^;]+)/)?.[1] ?? null;
-  }
+  if (res.status !== 307) return null;
+  return res.headers.get('set-cookie')?.match(/guns_clearance=([^;]+)/)?.[1] ?? null;
+}
+
+async function main() {
+  clearance = await fetchClearance(BASE_URL);
+  helpClearance = await fetchClearance(HELP_URL);
 
   // Before the wipe: a stale token would otherwise delete the previous snapshot and leave nothing in its place.
   if (SESSION_TOKEN) await assertSessionValid();
@@ -352,19 +375,14 @@ async function main() {
     dashboardQueue.push(...(await processPage(path, seen)));
   }
 
+  await crawl(['/'], seen, HELP_URL);
+
   if (!SESSION_TOKEN) {
     console.log(`GUNS_SESSION is not set; skipping the ${new Set(dashboardQueue).size} dashboard pages.`);
     return;
   }
 
-  const visited = new Set<string>();
-  while (dashboardQueue.length > 0) {
-    const path = dashboardQueue.shift()!;
-    if (visited.has(path)) continue;
-    visited.add(path);
-
-    dashboardQueue.push(...(await processPage(path, seen)));
-  }
+  await crawl(dashboardQueue, seen);
 }
 
 function parseWebpackManifest(content: string): Array<{ url: string; path: string }> {
@@ -463,6 +481,30 @@ function extractDashboardPaths($: cheerio.CheerioAPI): string[] {
   });
 
   return [...paths];
+}
+
+// The help center has no sitemap; its sidebar links every article.
+function extractHelpPaths($: cheerio.CheerioAPI): string[] {
+  const paths = new Set<string>();
+
+  $('a[href]').each((_, el) => {
+    const href = $(el).attr('href');
+    if (!href) return;
+    try {
+      const url = new URL(href, HELP_URL);
+      if (url.hostname !== HELP_HOST || url.pathname.startsWith('/cdn-cgi/')) return;
+      paths.add(url.pathname.replace(/\/+$/, '') || '/');
+    } catch {}
+  });
+
+  return [...paths];
+}
+
+// Turbopack names chunks by content hash only; name them by their first module id so a changed chunk diffs in place.
+function turbopackChunkPath(url: string, content: string): string {
+  const id = content.match(/^\(globalThis\.TURBOPACK\|\|\(globalThis\.TURBOPACK=\[\]\)\)\.push\(\[[^,]+,(\d+),/)?.[1];
+  const pathname = stripBuildHash(decodeURIComponent(new URL(url).pathname));
+  return id ? pathname.replace(/[^/]+\.js$/, `${id}.js`) : pathname;
 }
 
 // Rejects URLs pulled from source that are actually template literals with unresolved interpolations, e.g.
