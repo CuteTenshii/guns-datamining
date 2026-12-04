@@ -1,18 +1,95 @@
 (self.webpackChunk_N_E = self.webpackChunk_N_E || []).push([
-  [5041], {
-    15041: (e, c, a) => {
+  [5395], {
+    12521: (e, a, c) => {
       "use strict";
-      a.d(c, {
-        A: () => b
+      c.d(a, {
+        dO: () => o,
+        vJ: () => t
       });
-      var d = a(95155);
-      a(12115);
-      var l = a(79153),
-        _ = a.n(l);
-      let b = {
+      let d = ["cursor", "background", "avatar", "cover", "icon", "audio", "clickSound", "banner", "metadata", "font", "templateImage", "badge", "imagehostUpload"],
+        i = {
+          cursor: {
+            exts: ["png", "jpg", "jpeg", "webp", "gif", "cur"],
+            mimes: ["image/webp", "image/gif", "image/png", "image/jpeg", "image/jpg"],
+            maxMB: 5
+          },
+          background: {
+            exts: ["webp", "gif", "mp4", "m4v", "webm", "png", "jpg", "jpeg", "mov", "m4v", "mkv"],
+            mimes: ["image/webp", "image/gif", "video/mp4", "video/x-m4v", "video/webm", "image/png", "image/jpeg", "image/jpg", "video/quicktime", "video/x-matroska", "video/m4v", "video/mkv"],
+            maxMB: 100
+          },
+          avatar: {
+            exts: ["gif", "webp", "png", "jpg", "jpeg"],
+            mimes: ["image/gif", "image/webp", "image/png", "image/jpeg", "image/jpg"],
+            maxMB: 5
+          },
+          cover: {
+            exts: ["gif", "webp", "png", "jpg", "jpeg"],
+            mimes: ["image/gif", "image/webp", "image/png", "image/jpeg", "image/jpg"],
+            maxMB: 10
+          },
+          icon: {
+            exts: ["gif", "webp", "png", "jpg", "jpeg"],
+            mimes: ["image/gif", "image/webp", "image/png", "image/jpeg", "image/jpg"],
+            maxMB: 10
+          },
+          audio: {
+            exts: ["mp3", "aac", "m4a"],
+            mimes: ["audio/mpeg", "audio/mp3", "audio/aac", "audio/x-aac", "audio/vnd.dlna.adts", "audio/adts", "audio/mp4", "audio/mp4a-latm", "audio/x-m4a", "audio/m4a"],
+            maxMB: 10
+          },
+          clickSound: {
+            exts: ["mp3", "aac", "m4a", "ogg", "opus", "wav"],
+            mimes: ["audio/mpeg", "audio/mp3", "audio/aac", "audio/x-aac", "audio/vnd.dlna.adts", "audio/adts", "audio/mp4", "audio/mp4a-latm", "audio/x-m4a", "audio/m4a", "audio/ogg", "audio/ogg; codecs=opus", "audio/opus", "application/ogg", "audio/wav", "audio/wave", "audio/x-wav"],
+            maxMB: 1
+          },
+          banner: {
+            exts: ["gif", "webp", "png", "jpg", "jpeg"],
+            mimes: ["image/gif", "image/webp", "image/png", "image/jpeg", "image/jpg"],
+            maxMB: 10
+          },
+          metadata: {
+            exts: ["gif", "ico", "png", "jpeg", "jpg"],
+            mimes: ["image/gif", "image/vnd.microsoft.icon", "image/png", "image/jpeg", "image/jpg", "image/x-icon"],
+            maxMB: 10
+          },
+          font: {
+            exts: ["woff", "ttf", "otf"],
+            mimes: ["font/woff", "font/ttf", "font/otf"],
+            maxMB: 5
+          },
+          templateImage: {
+            exts: ["png", "jpg", "jpeg", "gif"],
+            mimes: ["image/gif", "image/png", "image/jpeg", "image/jpg"],
+            maxMB: 10
+          },
+          badge: {
+            exts: ["png", "jpg", "jpeg", "gif", "webp"],
+            mimes: ["image/png", "image/jpeg", "image/jpg", "image/gif", "image/webp"],
+            maxMB: 10
+          },
+          imagehostUpload: {
+            exts: ["jpeg", "png", "gif", "webp", "mp4", "m4v", "jpg", "mov", "webm"],
+            mimes: ["image/jpeg", "image/png", "image/gif", "image/webp", "video/mp4", "video/m4v", "video/x-m4v", "video/quicktime", "video/webm"]
+          }
+        },
+        t = Object.fromEntries(d.map(e => [e, i[e].exts.map(e => e.startsWith(".") ? e : `.${e}`)]));
+      Object.fromEntries(d.map(e => [e, [...i[e].exts]])), Object.fromEntries(d.map(e => [e, [...i[e].mimes]]));
+      let o = Object.fromEntries(d.filter(e => "imagehostUpload" !== e).map(e => [e, i[e].maxMB]))
+    },
+    15041: (e, a, c) => {
+      "use strict";
+      c.d(a, {
+        A: () => o
+      });
+      var d = c(95155);
+      c(12115);
+      var i = c(79153),
+        t = c.n(i);
+      let o = {
         staff: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().staff,
+          className: t().staff,
           width: "1em",
           height: "1em",
           viewBox: "2.3 2 19.39 20",
@@ -23,7 +100,7 @@
         }),
         premium: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().premium,
+          className: t().premium,
           width: "1em",
           height: "1em",
           viewBox: "23 32 465 448",
@@ -34,7 +111,7 @@
         }),
         verified: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().verified,
+          className: t().verified,
           width: "1em",
           height: "1em",
           viewBox: "1 1.5 22 21",
@@ -45,7 +122,7 @@
         }),
         donor: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().donor,
+          className: t().donor,
           width: "1em",
           height: "1em",
           viewBox: "2.01 2.01 19.98 19.98",
@@ -56,7 +133,7 @@
         }),
         og: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().og,
+          className: t().og,
           width: "1em",
           height: "1em",
           viewBox: "4.39 2 15.22 20.97",
@@ -67,7 +144,7 @@
         }),
         serverBooster: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().serverBooster,
+          className: t().serverBooster,
           width: "1em",
           height: "1em",
           viewBox: "4.99 3 14 18",
@@ -78,7 +155,7 @@
         }),
         winner: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().winner,
+          className: t().winner,
           width: "1em",
           height: "1em",
           viewBox: "2 2 20 20.75",
@@ -95,7 +172,7 @@
         }),
         second: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().second,
+          className: t().second,
           width: "1em",
           height: "1em",
           viewBox: "5 2 14 20",
@@ -112,7 +189,7 @@
         }),
         third: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().third,
+          className: t().third,
           width: "1em",
           height: "1em",
           viewBox: "5 2 14 20",
@@ -129,7 +206,7 @@
         }),
         imagehost: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().imageHost,
+          className: t().imageHost,
           width: "1em",
           height: "1em",
           viewBox: "2 2 20 20",
@@ -140,7 +217,7 @@
         }),
         bugHunter: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().bugHunter,
+          className: t().bugHunter,
           width: "1em",
           height: "1em",
           viewBox: "4 3.41 16 17.59",
@@ -151,7 +228,7 @@
         }),
         christmas2024: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().christmas2024,
+          className: t().christmas2024,
           width: "1em",
           height: "1em",
           viewBox: "0 0 14 14",
@@ -164,7 +241,7 @@
         }),
         helper: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().helper,
+          className: t().helper,
           width: "1em",
           height: "1em",
           viewBox: "5 2 14 20",
@@ -175,7 +252,7 @@
         }),
         easter2025: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().easter2025,
+          className: t().easter2025,
           width: "1em",
           height: "1em",
           viewBox: "4.5 2 15 19.99",
@@ -186,7 +263,7 @@
         }),
         gifter: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().gifter,
+          className: t().gifter,
           width: "1em",
           height: "1em",
           viewBox: "2 2 16 16",
@@ -203,7 +280,7 @@
         }),
         theMillion: (0, d.jsxs)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().theMillion,
+          className: t().theMillion,
           width: "1em",
           height: "1em",
           viewBox: "2.01 1 20.99 21",
@@ -217,7 +294,7 @@
         }),
         domainLegend: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().domainLegend,
+          className: t().domainLegend,
           width: "1em",
           height: "1em",
           viewBox: "2.18 2.38 19.77 19.77",
@@ -228,7 +305,7 @@
         }),
         hone: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().hone,
+          className: t().hone,
           width: "1em",
           height: "1em",
           viewBox: "2 3 20 17.35",
@@ -239,7 +316,7 @@
         }),
         christmas2025: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().christmas2025,
+          className: t().christmas2025,
           width: "1em",
           height: "1em",
           viewBox: "2.7 2 18.61 20",
@@ -250,7 +327,7 @@
         }),
         blackWeek2026: (0, d.jsxs)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().blackWeek2026,
+          className: t().blackWeek2026,
           width: "1em",
           height: "1em",
           viewBox: "0 0 24 24",
@@ -264,7 +341,7 @@
         }),
         summer2026: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().summer2026,
+          className: t().summer2026,
           width: "1em",
           height: "1em",
           viewBox: "0 0 24 24",
@@ -275,7 +352,7 @@
         }),
         easter2026: (0, d.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
-          className: _().easter2026,
+          className: t().easter2026,
           width: "1em",
           height: "1em",
           viewBox: "5 2 14 19.5",
@@ -285,6 +362,21 @@
           })
         })
       }
+    },
+    45941: (e, a, c) => {
+      "use strict";
+      c.d(a, {
+        nB: () => l,
+        $h: () => o,
+        hR: () => t,
+        o2: () => r
+      });
+      var d = c(12521);
+      let i = JSON.parse('{"n":{"socials":[],"user_badges":[],"custom_badges":[],"color":"#1b1b1b","text_color":"#ffffff","icon_color":"#ffffff","bg_color":"#080808","gradient_1":"#881c9c","gradient_2":"#0d0d0d","profile_gradient":false,"use_discord_avatar":false,"volume_control":false,"badge_glow":true,"social_glow":true,"username_glow":true,"swap_colors":false,"monochrome":true,"animated_title":false,"shuffle_audios":false,"audio_player":false,"location":"","discord_avatar_decoration":true,"page_views":0,"blur":10,"opacity":0.5,"url":"","audio":[],"avatar":"","custom_cursor":"","description":"","presence":"","profile_widget":{"type":"discord_presence","value":"","clock_face_style":"dark","clock_hidden":false,"clock_time_format":"24h"},"discord_presence_settings":{"show_badges":true,"show_guild_tag":true,"idle_text":""},"display_name":"","background_effects":"","background_effects_color":"#ffffff","username_effects":"","premium":{"effects_color":"#ffffff","badge_color":"#ffffff","border_color":"#ffffff","typewriter_enabled":false,"typewriter_speed":5,"typewriter_delete_speed":7,"typewriter":[],"hide_views":false,"border_enabled":false,"border_style":"static","border_opacity":0.3,"second_tab_enabled":false,"monochrome_badges":false,"animation":"fade","parallax_animation":false,"join_date":"relative","border_width":2,"border_radius":20,"avatar_radius":35,"links_position":"center","portfolio_border_radius":20,"second_tab":{},"cursor_effects":"","font":"satoshi","page_enter_text":"","page_enter_subtitle":"","page_enter_icon":"","click_sound":"none","click_sound_custom_url":"","layout":"default","portfolio_modules":[{"id":"portfolio-top-hero","type":"hero","visible":true,"settings":{"hero_style":"classic","show_avatar":true,"show_buttons":true}},{"id":"portfolio-about","type":"about","visible":true,"settings":{"title":"About me","description":"","secondary_description":"","cards":[]}}],"banner":"","buttons":[],"show_url":false,"text_align":"center","button_shadow":false,"button_border_radius":12,"metadata":{"title":"","description":"","image":"","favicon":"","information_overlay":false}}}}'),
+        t = i.n,
+        o = i.n.premium,
+        l = d.vJ,
+        r = d.dO
     },
     79153: e => {
       e.exports = {
@@ -503,6 +595,66 @@
         blackWeek2026: "GUNS__97-c91ee6e9-1c3e52cd-59ae2e00",
         zoomInSpin: "GUNS__d4-83c64042-656db435-1caac8e0",
         fadeIn: "GUNS__2f-b32f1c4e-17b0d833-f0c99168"
+      }
+    },
+    99387: (e, a, c) => {
+      "use strict";
+      c.d(a, {
+        A: () => t
+      });
+      var d = c(95155),
+        i = c(12115);
+
+      function t({
+        value: e,
+        timeout: a = 2e3,
+        children: c,
+        spanClassName: t,
+        opts: o
+      }) {
+        let [l, r] = (0, i.useState)(!1), s = (0, i.useRef)(null);
+        (0, i.useEffect)(() => () => {
+          s.current && clearTimeout(s.current)
+        }, []);
+        let f = (0, i.useMemo)(() => "undefined" != typeof navigator && !!navigator.clipboard, [!0]),
+          _ = (0, i.useCallback)(async () => {
+            if ("undefined" == typeof document) return !1;
+            try {
+              let a = document.createElement("textarea");
+              a.value = e, a.style.position = "fixed", a.style.opacity = "0", document.body.appendChild(a), a.focus(), a.select();
+              let c = document.execCommand("copy");
+              return document.body.removeChild(a), c
+            } catch {
+              return !1
+            }
+          }, [e]),
+          b = (0, i.useCallback)(async () => {
+            if (f && window.isSecureContext && navigator.clipboard) try {
+              return await navigator.clipboard.writeText(e), !0
+            } catch {}
+            return await _()
+          }, [_, !0, f, e]),
+          m = (0, i.useCallback)(async () => {
+            await b() && (r(!0), s.current && clearTimeout(s.current), s.current = setTimeout(() => r(!1), a))
+          }, [b, a]),
+          n = (0, d.jsx)("span", {
+            onClick: () => {
+              m()
+            },
+            className: t,
+            tabIndex: 0,
+            onKeyDown: e => {
+              ("Enter" === e.key || " " === e.key) && (e.preventDefault(), m())
+            },
+            children: l ? o?.copiedIcon ?? o?.copiedText ?? "Copied" : o?.copyIcon ?? o?.copyText ?? "Copy"
+          });
+        return "function" == typeof c ? (0, d.jsx)(d.Fragment, {
+          children: c({
+            copied: l,
+            copy: m,
+            isSupported: f
+          })
+        }) : n
       }
     }
   }

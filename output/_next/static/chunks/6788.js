@@ -8,20 +8,20 @@
       });
       let n = "pricingPage",
         i = "upgradePremiumPopup",
-        r = "dashboardUpgradeModal",
-        d = "badgePage",
+        d = "dashboardUpgradeModal",
+        r = "badgePage",
         o = {
           pricing: n,
           popup: i,
-          modal: r,
-          badges: d,
+          modal: d,
+          badges: r,
           aliasManager: "accountAliasManager"
         },
         s = {
           pricing: `${n}Gift`,
           popup: `${i}Gift`,
-          modal: `${r}Gift`,
-          badges: `${d}Gift`
+          modal: `${d}Gift`,
+          badges: `${r}Gift`
         }
     },
     24579: e => {
@@ -30,88 +30,43 @@
         tooltip: "GUNS__ca-42ad2aff-c7e7db33-534468e1"
       }
     },
-    24795: (e, a, t) => {
-      "use strict";
-      t.d(a, {
-        A: () => d
-      });
-      var n = t(95155),
-        i = t(61836),
-        r = t(98028);
-
-      function d({
-        product: e
-      }) {
-        let a = (0, r.u)(),
-          t = i.EJ[e],
-          d = a ? i.q9[e] : t;
-        return (0, n.jsxs)(n.Fragment, {
-          children: [d < t && (0, n.jsxs)(n.Fragment, {
-            children: [(0, n.jsx)("s", {
-              children: (0, i.$g)(t)
-            }), " "]
-          }), (0, i.$g)(d)]
-        })
-      }
-    },
-    41029: (e, a, t) => {
-      "use strict";
-      t.d(a, {
-        B: () => n,
-        p: () => i
-      });
-      let n = {
-        badge: "black_week_2026",
-        startsAt: Date.parse("2026-11-25T00:00:00+01:00"),
-        endsAt: 1796252399e3,
-        discountPercent: 15,
-        giftDiscountPercent: 10
-      };
-
-      function i(e = Date.now()) {
-        return e >= n.startsAt && e < n.endsAt
-      }
-    },
     41458: (e, a, t) => {
       "use strict";
       t.d(a, {
-        A: () => U
+        A: () => G
       });
       var n = t(95155),
-        i = t(24795),
-        r = t(54834),
+        i = t(54834),
         d = t(98241),
-        o = t.n(d),
-        s = t(37897),
-        c = t(12115),
-        l = t(58295),
-        u = t(66609),
+        r = t.n(d),
+        o = t(37897),
+        s = t(12115),
+        c = t(58295),
+        l = t(66609),
         m = t(50686),
-        f = t(98028),
-        b = t(91801),
-        _ = t.n(b),
-        p = t(97478),
-        h = t(3434),
-        g = t(86891),
-        N = t(61836);
+        u = t(91801),
+        f = t.n(u),
+        b = t(97478),
+        _ = t(3434),
+        p = t(86891),
+        h = t(61836);
 
-      function S({
+      function g({
         continueFunction: e,
         customBadgeData: a,
         setCustomBadgeData: t
       }) {
-        let i = (0, g.kj)();
-        (0, f.u)();
-        let r = a.amount > 1 ? (0, n.jsxs)(n.Fragment, {
-          children: [(0, N.o3)(a.amount, !0).totalPrice, "€ ", (0, n.jsxs)("s", {
-            children: [(0, N.o3)(a.amount, !0).rawPrice, "€"]
-          })]
-        }) : (0, n.jsxs)(n.Fragment, {
-          children: [(0, N.o3)(a.amount, !0).totalPrice, "€"]
-        });
+        let i = (0, p.kj)(),
+          d = a.amount > 1 ? (0, n.jsxs)(n.Fragment, {
+            children: [(0, h.o3)(a.amount).totalPrice, "€ ", (0, n.jsxs)("s", {
+              children: [(0, h.o3)(a.amount).rawPrice, "€"]
+            })]
+          }) : (0, n.jsxs)(n.Fragment, {
+            children: [(0, h.o3)(a.amount).totalPrice, "€"]
+          });
         return (0, n.jsxs)("div", {
-          className: _().CustomBadgePurchaseModal,
-          children: [(0, n.jsx)(p.A, {
+          className: f().CustomBadgePurchaseModal,
+          children: [(0, n.jsx)(b.A, {
             featureName: i("modals.custom_badge.title_gift"),
             value: a.amount,
             min: 1,
@@ -120,67 +75,67 @@
               ...a,
               amount: e
             }),
-            icon: h.A.shoppingBag
+            icon: _.A.shoppingBag
           }), (0, n.jsxs)("div", {
-            className: _().CustomBadgePurchaseModalDiscount,
+            className: f().CustomBadgePurchaseModalDiscount,
             children: [(0, n.jsx)("h1", {
               children: i("modals.custom_badge.information_text_gift")
             }), (0, n.jsx)("h3", {
               children: i("modals.custom_badge.description_gift", {
-                percentage: (0, N.o3)(a.amount, !0).discountPercent,
+                percentage: (0, h.o3)(a.amount).discountPercent,
                 amount: a.amount
               })
             })]
           }), (0, n.jsx)("span", {
-            className: _().CustomBadgePurchaseModalButton,
+            className: f().CustomBadgePurchaseModalButton,
             onClick: n => {
               t({
                 ...a,
-                totalPrice: (0, N.o3)(a.amount, !0).totalPrice
+                totalPrice: (0, h.o3)(a.amount).totalPrice
               }), e(n)
             },
             children: i("modals.custom_badge.purchase_text", {
-              price: r
+              price: d
             })
           })]
         })
       }
-      var G = t(61778),
-        x = t(13782);
+      var N = t(61778),
+        S = t(13782);
 
-      function U({
+      function G({
         defaultSelection: e,
         redirectLogin: a,
         showGiftContainer: t,
         purchaseSource: d = "unknown"
       }) {
-        let f = (0, g.kj)(),
-          b = (0, g.VJ)(),
-          _ = {
-            imagehost: f("modals.gift.gift_imagehost"),
-            premiumLifetime: f("modals.gift.gift_premium"),
-            verified: f("modals.gift.gift_verified_badge"),
-            custombadge: f("modals.gift.gift_custom_badge")
+        let u = (0, p.kj)(),
+          f = (0, p.VJ)(),
+          b = {
+            imagehost: u("modals.gift.gift_imagehost"),
+            premiumLifetime: u("modals.gift.gift_premium"),
+            verified: u("modals.gift.gift_verified_badge"),
+            custombadge: u("modals.gift.gift_custom_badge")
           },
-          [p, h] = (0, c.useState)(!1),
-          [N, U] = (0, c.useState)(""),
-          [v, y] = (0, c.useState)(""),
-          [j, w] = (0, c.useState)({
+          [_, G] = (0, s.useState)(!1),
+          [x, U] = (0, s.useState)(""),
+          [y, v] = (0, s.useState)(""),
+          [j, w] = (0, s.useState)({
             displayName: "",
             username: "",
             avatar: "",
             found: !1
           }),
-          [C, k] = (0, c.useState)("user"),
-          [B, M] = (0, c.useState)(e),
-          [A, T] = (0, c.useState)(!1),
-          [$, P] = (0, c.useState)(!1),
-          [D, L] = (0, c.useState)({
+          [C, k] = (0, s.useState)("user"),
+          [B, M] = (0, s.useState)(e),
+          [T, A] = (0, s.useState)(!1),
+          [$, P] = (0, s.useState)(!1),
+          [D, L] = (0, s.useState)({
             amount: 1,
             totalPrice: 0
           }),
           O = '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M11 12q-1.65 0-2.825-1.175T7 8t1.175-2.825T11 4t2.825 1.175T15 8t-1.175 2.825T11 12m11.1 11.5l-3.2-3.2q-.525.3-1.125.5T16.5 21q-1.875 0-3.187-1.312T12 16.5t1.313-3.187T16.5 12t3.188 1.313T21 16.5q0 .675-.2 1.275t-.5 1.125l3.2 3.2zM16.5 19q1.05 0 1.775-.725T19 16.5t-.725-1.775T16.5 14t-1.775.725T14 16.5t.725 1.775T16.5 19m-5.475-6q-1.05 1.55-1.05 3.5t1.05 3.5H3v-2.775q0-.85.425-1.575t1.175-1.1q1.275-.65 2.875-1.1t3.55-.45"></path></svg>',
-          W = () => {
+          I = () => {
             w({
               displayName: "",
               username: "",
@@ -188,94 +143,94 @@
               found: !1
             }), U("")
           },
-          I = async (e, a = !1) => {
-            if ("user" === C && !N) return void u.oR.error(f("modals.gift.error_gift_username"));
-            if (!B) return void u.oR.error(f("modals.gift.error_gift_product"));
+          F = async (e, a = !1) => {
+            if ("user" === C && !x) return void l.oR.error(u("modals.gift.error_gift_username"));
+            if (!B) return void l.oR.error(u("modals.gift.error_gift_product"));
             if ("user" === C) {
-              let a = await F(e, !1);
+              let a = await R(e, !1);
               if (!j.found && !a) return
             }
-            a ? P(!0) : T(!0)
-          }, F = async (e, a = !0) => {
+            a ? P(!0) : A(!0)
+          }, R = async (e, a = !0) => {
             try {
               e.target.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeDasharray="15" strokeDashoffset="15" strokeLinecap="round" strokeWidth="2" d="M12 3C16.9706 3 21 7.02944 21 12"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="15;0"></animate><animateTransform attributeName="transform" dur="1.5s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg>';
               let t = await fetch("https://guns.lol/api/gift/user", {
                   method: "POST",
                   body: JSON.stringify({
-                    username: N
+                    username: x
                   })
                 }),
                 n = await t.json();
-              if (!t.ok) return e.target.innerHTML = a ? O : f("modals.gift.continue_button"), u.oR.error(n.error), null;
+              if (!t.ok) return e.target.innerHTML = a ? O : u("modals.gift.continue_button"), l.oR.error(n.error), null;
               {
                 let t = {
                   displayName: n.display_name,
-                  username: N,
+                  username: x,
                   avatar: n.avatar,
                   found: !0
                 };
-                return w(t), e.target.innerHTML = a ? O : f("modals.gift.continue_button"), t
+                return w(t), e.target.innerHTML = a ? O : u("modals.gift.continue_button"), t
               }
             } finally {
-              e.target.innerHTML = a ? O : f("modals.gift.continue_button")
+              e.target.innerHTML = a ? O : u("modals.gift.continue_button")
             }
-          }, E = A || $ ? $ && !A ? (0, n.jsx)(S, {
-            continueFunction: I,
+          }, W = T || $ ? $ && !T ? (0, n.jsx)(g, {
+            continueFunction: F,
             customBadgeData: D,
             setCustomBadgeData: L
           }) : (0, n.jsx)(m.A, {
             type: B,
             gift: !0,
-            giftMessage: v,
-            username: N,
+            giftMessage: y,
+            username: x,
             giftMode: C,
             customBadgeData: "custombadge" === B ? D : void 0,
             purchaseSource: d
           }) : (0, n.jsxs)("div", {
             children: [(0, n.jsxs)("h1", {
-              className: o().giftBanner,
-              children: [r.A.gift, (0, n.jsxs)("div", {
-                className: o().giftBannerContent,
-                children: [" ", f("modals.gift.gift_badge_text", {
+              className: r().giftBanner,
+              children: [i.A.gift, (0, n.jsxs)("div", {
+                className: r().giftBannerContent,
+                children: [" ", u("modals.gift.gift_badge_text", {
                   exclusive: (0, n.jsx)("span", {
                     children: "exclusive"
                   })
                 })]
               })]
             }), (0, n.jsxs)("div", {
-              className: o().giftModal,
+              className: r().giftModal,
               children: [(0, n.jsx)("img", {
-                className: o().giftImage,
+                className: r().giftImage,
                 src: "https://assets.guns.lol/present_asset.png"
               }), (0, n.jsxs)("div", {
-                className: o().giftInformation,
+                className: r().giftInformation,
                 children: [(0, n.jsxs)("div", {
-                  className: o().giftDeliveryTabs,
+                  className: r().giftDeliveryTabs,
                   role: "tablist",
                   children: [(0, n.jsx)("button", {
                     type: "button",
                     role: "tab",
-                    className: "user" === C ? o().giftDeliveryTabActive : "",
+                    className: "user" === C ? r().giftDeliveryTabActive : "",
                     onClick: () => k("user"),
-                    children: f("modals.gift.tabs.user")
+                    children: u("modals.gift.tabs.user")
                   }), (0, n.jsx)("button", {
                     type: "button",
                     role: "tab",
-                    className: "link" === C ? o().giftDeliveryTabActive : "",
+                    className: "link" === C ? r().giftDeliveryTabActive : "",
                     onClick: () => {
-                      k("link"), W()
+                      k("link"), I()
                     },
-                    children: f("modals.gift.tabs.link")
+                    children: u("modals.gift.tabs.link")
                   })]
                 }), "user" === C ? (0, n.jsx)("div", {
-                  className: o().usernameSearch,
+                  className: r().usernameSearch,
                   children: j.found ? (0, n.jsxs)("div", {
-                    className: o().user,
+                    className: r().user,
                     children: [(0, n.jsx)("img", {
                       src: j.avatar,
                       alt: ""
                     }), (0, n.jsxs)("div", {
-                      className: o().userDescription,
+                      className: r().userDescription,
                       children: [(0, n.jsx)("h1", {
                         children: "" !== j.displayName ? j.displayName : j.username
                       }), (0, n.jsxs)("a", {
@@ -284,162 +239,154 @@
                         children: ["guns.lol/", j.username]
                       })]
                     }), (0, n.jsxs)("span", {
-                      className: o().removeUser,
-                      onClick: W,
-                      children: [r.A.removeUser, " ", f("modals.gift.change_user")]
+                      className: r().removeUser,
+                      onClick: I,
+                      children: [i.A.removeUser, " ", u("modals.gift.change_user")]
                     })]
                   }) : (0, n.jsxs)(n.Fragment, {
-                    children: [(0, n.jsx)(s.A, {
-                      featureName: f("modals.gift.gift_inputs.send_to"),
+                    children: [(0, n.jsx)(o.A, {
+                      featureName: u("modals.gift.gift_inputs.send_to"),
                       onChangeFunction: e => {
                         U(e.target.value)
                       },
-                      value: N,
+                      value: x,
                       placeholder: "Username",
-                      icon: r.A.user
+                      icon: i.A.user
                     }), (0, n.jsx)("span", {
-                      className: o().searchButton,
-                      onClick: F,
-                      children: r.A.usernameSearch
+                      className: r().searchButton,
+                      onClick: R,
+                      children: i.A.usernameSearch
                     })]
                   })
                 }) : (0, n.jsxs)("div", {
-                  className: o().giftLinkNotice,
+                  className: r().giftLinkNotice,
                   children: [(0, n.jsx)("span", {
-                    children: r.A.link
+                    children: i.A.link
                   }), (0, n.jsxs)("div", {
                     children: [(0, n.jsx)("h1", {
-                      children: f("modals.gift.link.title")
+                      children: u("modals.gift.link.title")
                     }), (0, n.jsx)("p", {
-                      children: f("modals.gift.link.description")
+                      children: u("modals.gift.link.description")
                     })]
                   })]
-                }), (0, n.jsx)(l.A, {
-                  featureName: f("modals.gift.gift_inputs.gift_message"),
-                  placeholder: f("modals.gift.gift_inputs.gift_message_placeholder"),
+                }), (0, n.jsx)(c.A, {
+                  featureName: u("modals.gift.gift_inputs.gift_message"),
+                  placeholder: u("modals.gift.gift_inputs.gift_message_placeholder"),
                   onChangeFunction: e => {
-                    y(e.target.value)
+                    v(e.target.value)
                   },
-                  value: v
+                  value: y
                 }), (0, n.jsxs)("div", {
-                  className: o().yourGift,
+                  className: r().yourGift,
                   children: [(0, n.jsx)("h1", {
-                    className: o().yourGiftText,
-                    children: f("modals.gift.your_gift")
+                    className: r().yourGiftText,
+                    children: u("modals.gift.your_gift")
                   }), (0, n.jsxs)("div", {
-                    className: o().giftTypes,
+                    className: r().giftTypes,
                     children: [(0, n.jsxs)("div", {
-                      className: `${o().giftContainer} ${"verified"===B&&o().selectedGift}`,
+                      className: `${r().giftContainer} ${"verified"===B&&r().selectedGift}`,
                       onClick: () => M("verified"),
                       children: [(0, n.jsxs)("div", {
-                        className: o().giftDescription,
+                        className: r().giftDescription,
                         children: [(0, n.jsxs)("h1", {
-                          children: ["guns.lol ", f("common.pricing.verified.name")]
+                          children: ["guns.lol ", u("common.pricing.verified.name")]
                         }), (0, n.jsx)("h3", {
-                          children: f("modals.gift.gift_verified_badge")
+                          children: u("modals.gift.gift_verified_badge")
                         })]
                       }), (0, n.jsx)("span", {
-                        className: o().priceText,
+                        className: r().priceText,
                         children: (0, n.jsx)("strong", {
-                          children: (0, n.jsx)(i.A, {
-                            product: "verifiedGift"
-                          })
+                          children: (0, h.$g)(h.q9.verified)
                         })
                       })]
                     }), (0, n.jsxs)("div", {
-                      className: `${o().giftContainer} ${"custombadge"===B&&o().selectedGift}`,
+                      className: `${r().giftContainer} ${"custombadge"===B&&r().selectedGift}`,
                       onClick: () => M("custombadge"),
                       children: [(0, n.jsxs)("div", {
-                        className: o().giftDescription,
+                        className: r().giftDescription,
                         children: [(0, n.jsxs)("h1", {
-                          children: ["guns.lol ", f("common.pricing.custom_badge.name")]
+                          children: ["guns.lol ", u("common.pricing.custom_badge.name")]
                         }), (0, n.jsx)("h3", {
-                          children: f("modals.gift.gift_custom_badge")
+                          children: u("modals.gift.gift_custom_badge")
                         })]
                       }), (0, n.jsx)("span", {
-                        className: o().priceText,
+                        className: r().priceText,
                         children: (0, n.jsx)("strong", {
-                          children: (0, n.jsx)(i.A, {
-                            product: "customBadgeGift"
-                          })
+                          children: (0, h.$g)(h.q9.customBadge)
                         })
                       })]
                     }), (0, n.jsxs)("div", {
-                      className: `${o().giftContainer} ${"premiumLifetime"===B&&o().selectedGift}`,
+                      className: `${r().giftContainer} ${"premiumLifetime"===B&&r().selectedGift}`,
                       onClick: () => M("premiumLifetime"),
                       children: [(0, n.jsxs)("div", {
-                        className: o().giftDescription,
+                        className: r().giftDescription,
                         children: [(0, n.jsxs)("h1", {
-                          children: ["guns.lol ", f("common.pricing.premium_plan.name"), " ", (0, n.jsx)("span", {
-                            className: o().saveText,
-                            children: f("modals.gift.save_premium")
+                          children: ["guns.lol ", u("common.pricing.premium_plan.name"), " ", (0, n.jsx)("span", {
+                            className: r().saveText,
+                            children: u("modals.gift.save_premium")
                           })]
                         }), (0, n.jsx)("h3", {
-                          children: f("modals.gift.gift_premium")
+                          children: u("modals.gift.gift_premium")
                         })]
                       }), (0, n.jsx)("span", {
-                        className: o().priceText,
+                        className: r().priceText,
                         children: (0, n.jsx)("strong", {
-                          children: (0, n.jsx)(i.A, {
-                            product: "premiumGift"
-                          })
+                          children: (0, h.$g)(h.q9.premiumGift)
                         })
                       })]
                     }), (0, n.jsxs)("div", {
-                      className: `${o().giftContainer} ${"imagehost"===B&&o().selectedGift}`,
+                      className: `${r().giftContainer} ${"imagehost"===B&&r().selectedGift}`,
                       onClick: () => M("imagehost"),
                       children: [(0, n.jsxs)("div", {
-                        className: o().giftDescription,
+                        className: r().giftDescription,
                         children: [(0, n.jsxs)("h1", {
-                          children: ["guns.lol ", f("common.pricing.imagehost_plan.name")]
+                          children: ["guns.lol ", u("common.pricing.imagehost_plan.name")]
                         }), (0, n.jsx)("h3", {
-                          children: f("modals.gift.gift_imagehost")
+                          children: u("modals.gift.gift_imagehost")
                         })]
                       }), (0, n.jsx)("span", {
-                        className: o().priceText,
+                        className: r().priceText,
                         children: (0, n.jsx)("strong", {
-                          children: (0, n.jsx)(i.A, {
-                            product: "imagehostGift"
-                          })
+                          children: (0, h.$g)(h.q9.imagehost)
                         })
                       })]
                     })]
                   })]
                 }), (0, n.jsx)("div", {
-                  className: o().buttonWrapper,
+                  className: r().buttonWrapper,
                   children: (0, n.jsx)("span", {
-                    className: o().continueButton,
-                    onClick: e => I(e, "custombadge" === B),
-                    children: f("modals.gift.continue_button")
+                    className: r().continueButton,
+                    onClick: e => F(e, "custombadge" === B),
+                    children: u("modals.gift.continue_button")
                   })
                 })]
               })]
             })]
           });
         return (0, n.jsxs)(n.Fragment, {
-          children: [(0, n.jsx)(x.A, {
-            opened: p,
+          children: [(0, n.jsx)(S.A, {
+            opened: _,
             onClose: () => {
-              h(!1), setTimeout(() => {
-                T(!1), P(!1), L({
+              G(!1), setTimeout(() => {
+                A(!1), P(!1), L({
                   amount: 1,
                   totalPrice: 0
                 }), k("user")
               }, 500)
             },
-            title: _[B],
+            title: b[B],
             centered: !0,
             size: "auto",
-            children: E
-          }), t ? E : (0, n.jsx)(G.A, {
-            content: _[e],
+            children: W
+          }), t ? W : (0, n.jsx)(N.A, {
+            content: b[e],
             offset: 15,
             children: (0, n.jsx)("span", {
-              className: o().giftButton,
+              className: r().giftButton,
               onClick: () => {
-                a ? location.href = b("/login?returnUri=/pricing") : (h(!0), M(e))
+                a ? location.href = f("/login?returnUri=/pricing") : (G(!0), M(e))
               },
-              children: r.A.gift
+              children: i.A.gift
             })
           })]
         })
@@ -448,18 +395,15 @@
     50686: (e, a, t) => {
       "use strict";
       t.d(a, {
-        A: () => S
+        A: () => h
       });
       var n = t(95155),
-        i = t(41029),
-        r = t(98028),
-        d = t(15041),
-        o = t(91801),
-        s = t.n(o),
-        c = t(61836),
-        l = t(3434);
-      async function u(e, a, t, n, i, r = "unknown", d = "en", o = [], s) {
-        let c = await fetch("https://guns.lol/api/billing/createCheckout", {
+        i = t(91801),
+        d = t.n(i),
+        r = t(61836),
+        o = t(3434);
+      async function s(e, a, t, n, i, d = "unknown", r = "en", o = [], c) {
+        let l = await fetch("https://guns.lol/api/billing/createCheckout", {
             method: "POST",
             body: JSON.stringify({
               type: e,
@@ -467,49 +411,26 @@
               credits: t,
               badge_data: n,
               alias_credits: i,
-              storage: s,
+              storage: c,
               bundle_items: o,
               metadata: {
-                purchase_source: r,
-                current_url: window.location.pathname,
-                referrer: document.referrer,
-                locale: d
-              }
-            })
-          }),
-          l = await c.json();
-        return c.ok ? (window.location.href = l.session, l.session) : {
-          error: !0,
-          message: l.error
-        }
-      }
-      var m = t(66609),
-        f = t(12115);
-      async function b(e, a, t, n, i = "unknown", r = "en", d = "user") {
-        let o = await fetch("https://guns.lol/api/billing/giftCheckout", {
-            method: "POST",
-            body: JSON.stringify({
-              type: e,
-              username: a,
-              gift_mode: d,
-              gift_message: t,
-              badge_data: n,
-              metadata: {
-                purchase_source: i,
+                purchase_source: d,
                 current_url: window.location.pathname,
                 referrer: document.referrer,
                 locale: r
               }
             })
           }),
-          s = await o.json();
-        return o.ok ? (window.location.href = s.session, s.session) : {
+          m = await l.json();
+        return l.ok ? (window.location.href = m.session, m.session) : {
           error: !0,
-          message: s.error
+          message: m.error
         }
       }
-      async function _(e, a, t, n, i = "unknown", r = "user") {
-        let d = await fetch("https://guns.lol/api/billing/giftCryptoCheckout", {
+      var c = t(66609),
+        l = t(12115);
+      async function m(e, a, t, n, i = "unknown", d = "en", r = "user") {
+        let o = await fetch("https://guns.lol/api/billing/giftCheckout", {
             method: "POST",
             body: JSON.stringify({
               type: e,
@@ -520,17 +441,40 @@
               metadata: {
                 purchase_source: i,
                 current_url: window.location.pathname,
+                referrer: document.referrer,
+                locale: d
+              }
+            })
+          }),
+          s = await o.json();
+        return o.ok ? (window.location.href = s.session, s.session) : {
+          error: !0,
+          message: s.error
+        }
+      }
+      async function u(e, a, t, n, i = "unknown", d = "user") {
+        let r = await fetch("https://guns.lol/api/billing/giftCryptoCheckout", {
+            method: "POST",
+            body: JSON.stringify({
+              type: e,
+              username: a,
+              gift_mode: d,
+              gift_message: t,
+              badge_data: n,
+              metadata: {
+                purchase_source: i,
+                current_url: window.location.pathname,
                 referrer: document.referrer
               }
             })
           }),
-          o = await d.json();
-        return d.ok ? (window.location.href = o.session, o.session) : {
+          o = await r.json();
+        return r.ok ? (window.location.href = o.session, o.session) : {
           error: !0,
           message: o.error
         }
       }
-      async function p(e, a, t, n, i, r = "unknown", d = [], o) {
+      async function f(e, a, t, n, i, d = "unknown", r = [], o) {
         let s = await fetch("https://guns.lol/api/billing/createCryptoCheckout", {
             method: "POST",
             body: JSON.stringify({
@@ -540,9 +484,9 @@
               badge_data: n,
               alias_credits: i,
               storage: o,
-              bundle_items: d,
+              bundle_items: r,
               metadata: {
-                purchase_source: r,
+                purchase_source: d,
                 current_url: window.location.pathname,
                 referrer: document.referrer
               }
@@ -554,115 +498,110 @@
           message: c.error
         }
       }
-      var h = t(86891);
-      let g = {
+      var b = t(86891);
+      let _ = {
           premiumlifetime: ["verified", "imagehost", "custombadge", "aliascredits"],
           verified: ["premiumlifetime", "custombadge", "imagehost", "aliascredits"],
           imagehost: ["premiumlifetime", "verified", "custombadge", "aliascredits"],
           custombadge: ["premiumlifetime", "verified", "imagehost", "aliascredits"],
           aliascredits: ["premiumlifetime", "verified", "imagehost", "custombadge"]
         },
-        N = ["premiumlifetime", "verified", "imagehost", "custombadge", "aliascredits"];
+        p = ["premiumlifetime", "verified", "imagehost", "custombadge", "aliascredits"];
 
-      function S({
+      function h({
         type: e,
         donationAmount: a,
         gift: t,
-        giftMessage: o,
-        username: S,
-        giftMode: G = "user",
-        creditsData: x,
-        customBadgeData: U,
-        aliasCreditsData: v,
-        storageData: y,
-        purchaseSource: j = "unknown"
+        giftMessage: i,
+        username: h,
+        giftMode: g = "user",
+        creditsData: N,
+        customBadgeData: S,
+        aliasCreditsData: G,
+        storageData: x,
+        purchaseSource: U = "unknown"
       }) {
-        let w = (0, h.kj)(),
-          C = (0, r.u)(),
-          k = (0, h.useLang)(),
-          [B, M] = (0, f.useState)(""),
-          [A, T] = (0, f.useState)(!1),
-          [$, P] = (0, f.useState)(!1),
-          [D, L] = (0, f.useState)(t || "storage" === e.toLowerCase() ? "payment" : "loading"),
-          [O, W] = (0, f.useState)([]),
-          [I, F] = (0, f.useState)([]),
-          [E, R] = (0, f.useState)(!1),
-          q = e.toLowerCase(),
-          H = (0, f.useMemo)(() => O.map(e => ({
-            ...e,
-            price: c.it[e.id]
-          })), [O, C]),
-          J = {
+        let y = (0, b.kj)(),
+          v = (0, b.useLang)(),
+          [j, w] = (0, l.useState)(""),
+          [C, k] = (0, l.useState)(!1),
+          [B, M] = (0, l.useState)(!1),
+          [T, A] = (0, l.useState)(t || "storage" === e.toLowerCase() ? "payment" : "loading"),
+          [$, P] = (0, l.useState)([]),
+          [D, L] = (0, l.useState)([]),
+          [O, I] = (0, l.useState)(!1),
+          F = e.toLowerCase(),
+          R = {
             premiumlifetime: {
-              name: `${w("common.pricing.premium_plan.name")} ${w("common.pricing.lifetime_text")}`,
-              price: t ? c.q9.premiumGift : c.q9.premium
+              name: `${y("common.pricing.premium_plan.name")} ${y("common.pricing.lifetime_text")}`,
+              price: t ? r.q9.premiumGift : r.q9.premium
             },
             imagehost: {
-              name: w("common.pricing.imagehost_plan.name"),
-              price: t ? c.q9.imagehostGift : c.q9.imagehost
+              name: y("common.pricing.imagehost_plan.name"),
+              price: r.q9.imagehost
             },
             donation: {
-              name: w("common.pricing.donation.name"),
+              name: y("common.pricing.donation.name"),
               price: a ?? 0
             },
             verified: {
-              name: w("common.pricing.verified.name"),
-              price: t ? c.q9.verifiedGift : c.q9.verified
+              name: y("common.pricing.verified.name"),
+              price: r.q9.verified
             },
             credits: {
-              name: `${x?.amount}x ${w("common.pricing.custom_badge_credits.name")}`,
-              price: x ? (0, c.gP)(x.amount).totalPrice : 0
+              name: `${N?.amount}x ${y("common.pricing.custom_badge_credits.name")}`,
+              price: N?.totalPrice ?? 0
             },
             custombadge: {
-              name: `${U?.amount}x ${w("common.pricing.custom_badge.name")}`,
-              price: U ? (0, c.o3)(U.amount, !!t).totalPrice : 0
+              name: `${S?.amount}x ${y("common.pricing.custom_badge.name")}`,
+              price: S?.totalPrice ?? 0
             },
             aliascredits: {
-              name: `${v?.amount}x ${w("modals.payment_methods.product_names.alias_credits")}`,
-              price: v ? Math.round(v.amount * c.q9.aliasCredit * 100) / 100 : 0
+              name: `${G?.amount}x ${y("modals.payment_methods.product_names.alias_credits")}`,
+              price: G?.totalPrice ?? 0
             },
             storage: {
-              name: `${y?.gb??0} GB ${w("modals.payment_methods.product_names.image_host_storage")}`,
-              price: y ? (0, c.wH)(y.gb) ?? 0 : 0
+              name: `${x?.gb??0} GB ${y("modals.payment_methods.product_names.image_host_storage")}`,
+              price: x ? (0, r.wH)(x.gb) ?? 0 : 0
             }
-          } [q] ?? {
+          } [F] ?? {
             name: e,
             price: 0
           },
-          z = {
+          W = {
             premiumlifetime: {
-              name: `${w("common.pricing.premium_plan.name")} ${w("common.pricing.lifetime_text")}`,
-              description: w("modals.payment_methods.bundle.premium_description"),
-              icon: l.A.premium
+              name: `${y("common.pricing.premium_plan.name")} ${y("common.pricing.lifetime_text")}`,
+              description: y("modals.payment_methods.bundle.premium_description"),
+              icon: o.A.premium
             },
             imagehost: {
-              name: w("common.pricing.imagehost_plan.name"),
-              description: w("modals.payment_methods.bundle.imagehost_description"),
-              icon: l.A.imghost
+              name: y("common.pricing.imagehost_plan.name"),
+              description: y("modals.payment_methods.bundle.imagehost_description"),
+              icon: o.A.imghost
             },
             verified: {
-              name: w("common.pricing.verified.name"),
-              description: w("modals.payment_methods.bundle.verified_description"),
-              icon: l.A.badgeName
+              name: y("common.pricing.verified.name"),
+              description: y("modals.payment_methods.bundle.verified_description"),
+              icon: o.A.badgeName
             },
             custombadge: {
-              name: `1x ${w("common.pricing.custom_badge.name")}`,
-              description: w("modals.payment_methods.bundle.custom_badge_description"),
-              icon: l.A.badgeName
+              name: `1x ${y("common.pricing.custom_badge.name")}`,
+              description: y("modals.payment_methods.bundle.custom_badge_description"),
+              icon: o.A.badgeName
             },
             aliascredits: {
-              name: `1x ${w("modals.payment_methods.product_names.alias_credit")}`,
-              description: w("modals.payment_methods.bundle.alias_credit_description"),
-              icon: l.A.links
+              name: `1x ${y("modals.payment_methods.product_names.alias_credit")}`,
+              description: y("modals.payment_methods.bundle.alias_credit_description"),
+              icon: o.A.links
             }
           };
-        (0, f.useEffect)(() => {
-          if (t || "storage" === q) {
-            L("payment"), W([]), F([]), R(!1);
+        (0, l.useEffect)(() => {
+          if (t || "storage" === F) {
+            A("payment"), P([]), L([]), I(!1);
             return
           }
           let e = new AbortController;
-          return L("loading"), W([]), F([]), R(!1), (async () => {
+          return A("loading"), P([]), L([]), I(!1), (async () => {
             try {
               let a = await fetch("https://guns.lol/api/billing/bundleOptions", {
                 method: "POST",
@@ -670,228 +609,215 @@
                   "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                  type: q
+                  type: F
                 }),
                 signal: e.signal
               });
-              if (!a.ok) return void L("payment");
+              if (!a.ok) return void A("payment");
               let t = await a.json(),
                 n = Array.isArray(t.products) ? t.products : [];
-              W(n), L(n.length > 0 ? "offers" : "payment")
+              P(n), A(n.length > 0 ? "offers" : "payment")
             } catch (e) {
-              "AbortError" !== e.name && L("payment")
+              "AbortError" !== e.name && A("payment")
             }
           })(), () => e.abort()
-        }, [t, q]);
-        let K = (0, f.useMemo)(() => H.filter(e => I.includes(e.id)), [H, I]),
-          V = (0, f.useMemo)(() => (g[q] ?? N).map(e => H.find(a => a.id === e)).find(e => !!e) ?? H[0], [H, q]),
-          Y = (0, f.useMemo)(() => H.filter(e => e.id !== V?.id), [H, V]),
-          Q = Math.round(100 * J.price),
-          X = K.reduce((e, a) => e + Math.round(100 * a.price), 0),
-          Z = Q + X,
-          ee = I.length > 0 ? Q + Math.round(X * (1 - c.dd / 100)) : Z,
-          ea = ee / 100,
-          et = e => {
-            let a = z[e.id],
-              t = I.includes(e.id),
-              i = Math.round(100 * e.price * (1 - c.dd / 100)) / 100;
+        }, [t, F]);
+        let E = (0, l.useMemo)(() => $.filter(e => D.includes(e.id)), [$, D]),
+          H = (0, l.useMemo)(() => (_[F] ?? p).map(e => $.find(a => a.id === e)).find(e => !!e) ?? $[0], [$, F]),
+          q = (0, l.useMemo)(() => $.filter(e => e.id !== H?.id), [$, H]),
+          J = Math.round(100 * R.price),
+          z = E.reduce((e, a) => e + Math.round(100 * a.price), 0),
+          K = J + z,
+          V = D.length > 0 ? J + Math.round(z * (1 - r.dd / 100)) : K,
+          Y = V / 100,
+          Q = e => {
+            let a = W[e.id],
+              t = D.includes(e.id),
+              i = Math.round(100 * e.price * (1 - r.dd / 100)) / 100;
             return (0, n.jsxs)("button", {
               type: "button",
-              className: `${s().bundleOption} ${t?s().bundleOptionSelected:""}`,
+              className: `${d().bundleOption} ${t?d().bundleOptionSelected:""}`,
               onClick: () => {
                 var a;
-                return a = e.id, void F(e => e.includes(a) ? e.filter(e => e !== a) : [...e, a])
+                return a = e.id, void L(e => e.includes(a) ? e.filter(e => e !== a) : [...e, a])
               },
               children: [(0, n.jsx)("span", {
-                className: s().bundleOptionIcon,
+                className: d().bundleOptionIcon,
                 children: a.icon
               }), (0, n.jsxs)("span", {
-                className: s().bundleOptionCopy,
+                className: d().bundleOptionCopy,
                 children: [(0, n.jsx)("strong", {
                   children: a.name
                 }), (0, n.jsx)("small", {
                   children: a.description
                 })]
               }), (0, n.jsxs)("span", {
-                className: s().bundleOptionPrice,
+                className: d().bundleOptionPrice,
                 children: [(0, n.jsx)("s", {
-                  children: (0, c.$g)(e.price)
+                  children: (0, r.$g)(e.price)
                 }), (0, n.jsx)("strong", {
-                  children: (0, c.$g)(i)
+                  children: (0, r.$g)(i)
                 })]
               }), (0, n.jsx)("span", {
-                className: s().bundleOptionCheck,
-                children: t ? l.A.checkmark : l.A.add
+                className: d().bundleOptionCheck,
+                children: t ? o.A.checkmark : o.A.add
               })]
             }, e.id)
           },
-          en = async () => {
-            if (T(!1), !B) return void T(!0);
-            if (t && "user" === G && !S) return void m.oR.error(w("modals.payment_methods.unknown_error"));
-            P(!0);
+          X = async () => {
+            if (k(!1), !j) return void k(!0);
+            if (t && "user" === g && !h) return void c.oR.error(y("modals.payment_methods.unknown_error"));
+            M(!0);
             try {
-              let n = !!(t && ("link" === G || S)),
-                i = null;
-              "card" === B ? i = n ? await b(e, S, o ?? "", U, j, k, G) : await u(e, a, x, U, v, j, k, I, y) : "crypto" === B && (i = n ? await _(e, S, o ?? "", U, j, G) : await p(e, a, x, U, v, j, I, y)), i && "object" == typeof i && i.error && (m.oR.error(i.message ?? w("modals.payment_methods.unknown_error")), P(!1))
+              let n = !!(t && ("link" === g || h)),
+                d = null;
+              "card" === j ? d = n ? await m(e, h, i ?? "", S, U, v, g) : await s(e, a, N, S, G, U, v, D, x) : "crypto" === j && (d = n ? await u(e, h, i ?? "", S, U, g) : await f(e, a, N, S, G, U, D, x)), d && "object" == typeof d && d.error && (c.oR.error(d.message ?? y("modals.payment_methods.unknown_error")), M(!1))
             } catch {
-              m.oR.error(w("modals.payment_methods.unknown_error")), P(!1)
+              c.oR.error(y("modals.payment_methods.unknown_error")), M(!1)
             }
-          }, ei = e => {
-            T(!1), M(a => a === e ? "" : e)
+          }, Z = e => {
+            k(!1), w(a => a === e ? "" : e)
           };
-        return "loading" === D ? (0, n.jsxs)("div", {
-          className: s().bundleLoading,
+        return "loading" === T ? (0, n.jsxs)("div", {
+          className: d().bundleLoading,
           children: [(0, n.jsx)("span", {
-            className: s().paymentLoadingSpinner
+            className: d().paymentLoadingSpinner
           }), (0, n.jsx)("h2", {
-            children: w("modals.payment_methods.bundle.loading")
+            children: y("modals.payment_methods.bundle.loading")
           })]
-        }) : "offers" === D ? (0, n.jsxs)("div", {
-          className: s().bundleFlow,
+        }) : "offers" === T ? (0, n.jsxs)("div", {
+          className: d().bundleFlow,
           children: [(0, n.jsxs)("div", {
-            className: s().bundleHeading,
+            className: d().bundleHeading,
             children: [(0, n.jsx)("h2", {
-              children: w("modals.payment_methods.bundle.title")
+              children: y("modals.payment_methods.bundle.title")
             }), (0, n.jsx)("p", {
-              children: w("modals.payment_methods.bundle.description", {
+              children: y("modals.payment_methods.bundle.description", {
                 percentage: (0, n.jsxs)("span", {
-                  className: s().bundleDiscountText,
-                  children: [c.dd, "%"]
+                  className: d().bundleDiscountText,
+                  children: [r.dd, "%"]
                 })
               })
             })]
           }), (0, n.jsxs)("div", {
-            className: s().bundleRecommended,
+            className: d().bundleRecommended,
             children: [(0, n.jsx)("div", {
-              className: s().bundleRecommendedHeader,
+              className: d().bundleRecommendedHeader,
               children: (0, n.jsx)("span", {
-                children: w("modals.payment_methods.bundle.recommended")
+                children: y("modals.payment_methods.bundle.recommended")
               })
-            }), V && et(V)]
-          }), Y.length > 0 && !E && (0, n.jsxs)("button", {
+            }), H && Q(H)]
+          }), q.length > 0 && !O && (0, n.jsxs)("button", {
             type: "button",
-            className: s().bundleMoreButton,
-            onClick: () => R(!0),
+            className: d().bundleMoreButton,
+            onClick: () => I(!0),
             children: [(0, n.jsx)("span", {
               children: "+"
-            }), " ", w("modals.payment_methods.bundle.add_more_products")]
-          }), E && Y.length > 0 && (0, n.jsx)("div", {
-            className: s().bundleOptions,
-            children: Y.map(et)
+            }), " ", y("modals.payment_methods.bundle.add_more_products")]
+          }), O && q.length > 0 && (0, n.jsx)("div", {
+            className: d().bundleOptions,
+            children: q.map(Q)
           }), (0, n.jsx)("button", {
             type: "button",
-            className: `${s().paymentMethodButton} ${I.length>0?s().bundleContinueButton:s().bundleSkipButton}`,
-            onClick: () => L("payment"),
+            className: `${d().paymentMethodButton} ${D.length>0?d().bundleContinueButton:d().bundleSkipButton}`,
+            onClick: () => A("payment"),
             style: {
-              marginTop: 0 === Y.length ? "20px" : "10px"
+              marginTop: 0 === q.length ? "20px" : "10px"
             },
-            children: I.length > 0 ? (0, n.jsxs)(n.Fragment, {
+            children: D.length > 0 ? (0, n.jsxs)(n.Fragment, {
               children: [(0, n.jsx)("span", {
-                children: w("modals.payment_methods.bundle.continue_with_bundle")
+                children: y("modals.payment_methods.bundle.continue_with_bundle")
               }), (0, n.jsxs)("span", {
-                className: s().bundleButtonPrice,
+                className: d().bundleButtonPrice,
                 children: [(0, n.jsxs)("small", {
-                  children: ["-", c.dd, "%"]
+                  children: ["-", r.dd, "%"]
                 }), (0, n.jsx)("strong", {
-                  children: (0, c.$g)(ea)
+                  children: (0, r.$g)(Y)
                 })]
               })]
-            }) : w("modals.payment_methods.bundle.continue_without")
+            }) : y("modals.payment_methods.bundle.continue_without")
           })]
         }) : (0, n.jsxs)("div", {
-          className: s().paymentMethods,
-          children: [C && ("donation" !== q || (a ?? 0) >= c.q9.donorBadgeMinimum) && (0, n.jsxs)("div", {
-            className: s().blackWeekSale,
-            children: [(0, n.jsxs)("div", {
-              className: s().blackWeekSaleTitle,
-              children: [d.A.blackWeek2026, " ", w("common.other.black_week_payment_modal_title")]
-            }), (0, n.jsx)("div", {
-              className: s().blackWeekSaleDescription,
-              children: w("storage" === q || "donation" === q ? "common.other.black_week_badge_only_description" : "common.other.black_week_payment_modal_description", {
-                percentage: (0, n.jsxs)("b", {
-                  children: [t ? i.B.giftDiscountPercent : i.B.discountPercent, "%"]
-                })
-              })
-            })]
-          }), (0, n.jsxs)("div", {
-            className: s().product,
-            children: [l.A.cart, (0, n.jsxs)("div", {
-              className: s().productInformation,
+          className: d().paymentMethods,
+          children: [(0, n.jsxs)("div", {
+            className: d().product,
+            children: [o.A.cart, (0, n.jsxs)("div", {
+              className: d().productInformation,
               children: [(0, n.jsxs)("h1", {
-                children: [I.length > 0 ? w("modals.payment_methods.bundle.order_summary") : J.name, " ", t && w("modals.payment_methods.gift")]
+                children: [D.length > 0 ? y("modals.payment_methods.bundle.order_summary") : R.name, " ", t && y("modals.payment_methods.gift")]
               }), (0, n.jsx)("h3", {
-                children: w("modals.payment_methods.one_time_payment_text", {
-                  price: (0, c.$g)(ea)
+                children: y("modals.payment_methods.one_time_payment_text", {
+                  price: (0, r.$g)(Y)
                 })
               })]
             })]
-          }), I.length > 0 && (0, n.jsxs)("div", {
-            className: s().bundleOrderSummary,
+          }), D.length > 0 && (0, n.jsxs)("div", {
+            className: d().bundleOrderSummary,
             children: [(0, n.jsxs)("div", {
               children: [(0, n.jsx)("span", {
-                children: J.name
+                children: R.name
               }), (0, n.jsx)("strong", {
-                children: (0, c.$g)(J.price)
+                children: (0, r.$g)(R.price)
               })]
-            }), K.map(e => (0, n.jsxs)("div", {
+            }), E.map(e => (0, n.jsxs)("div", {
               children: [(0, n.jsx)("span", {
-                children: z[e.id].name
+                children: W[e.id].name
               }), (0, n.jsx)("strong", {
-                children: (0, c.$g)(e.price)
+                children: (0, r.$g)(e.price)
               })]
             }, e.id)), (0, n.jsxs)("div", {
-              className: s().bundleDiscountRow,
+              className: d().bundleDiscountRow,
               children: [(0, n.jsx)("span", {
-                children: w("modals.payment_methods.bundle.discount", {
-                  percentage: c.dd
+                children: y("modals.payment_methods.bundle.discount", {
+                  percentage: r.dd
                 })
               }), (0, n.jsxs)("strong", {
-                children: ["-", (0, c.$g)((Z - ee) / 100)]
+                children: ["-", (0, r.$g)((K - V) / 100)]
               })]
             }), (0, n.jsxs)("div", {
-              className: s().bundleOrderTotal,
+              className: d().bundleOrderTotal,
               children: [(0, n.jsx)("span", {
-                children: w("modals.payment_methods.bundle.total")
+                children: y("modals.payment_methods.bundle.total")
               }), (0, n.jsx)("strong", {
-                children: (0, c.$g)(ea)
+                children: (0, r.$g)(Y)
               })]
             })]
           }), (0, n.jsxs)("div", {
-            className: `${s().creditCard} ${"card"===B?s().selectedMethod:""}`,
-            onClick: () => ei("card"),
+            className: `${d().creditCard} ${"card"===j?d().selectedMethod:""}`,
+            onClick: () => Z("card"),
             children: [(0, n.jsx)("h1", {
-              children: w("modals.payment_methods.payment_method_card")
-            }), " ", l.A.card, " ", l.A.paypal, " ", l.A.cashapp, " ", l.A.applepay, " ", l.A.googlepay, " ", (0, n.jsx)("span", {
-              children: w("modals.payment_methods.more_payment_methods")
+              children: y("modals.payment_methods.payment_method_card")
+            }), " ", o.A.card, " ", o.A.paypal, " ", o.A.cashapp, " ", o.A.applepay, " ", o.A.googlepay, " ", (0, n.jsx)("span", {
+              children: y("modals.payment_methods.more_payment_methods")
             })]
           }), (0, n.jsxs)("div", {
-            className: `${s().crypto} ${"crypto"===B?s().selectedMethod:""}`,
-            onClick: () => ei("crypto"),
+            className: `${d().crypto} ${"crypto"===j?d().selectedMethod:""}`,
+            onClick: () => Z("crypto"),
             children: [(0, n.jsx)("h1", {
-              children: w("modals.payment_methods.payment_method_crypto")
-            }), " ", l.A.bitcoin, l.A.litecoin, " ", l.A.usdt, " ", l.A.monero, " ", l.A.eth, " ", (0, n.jsx)("span", {
-              children: w("modals.payment_methods.more_payment_methods")
+              children: y("modals.payment_methods.payment_method_crypto")
+            }), " ", o.A.bitcoin, o.A.litecoin, " ", o.A.usdt, " ", o.A.monero, " ", o.A.eth, " ", (0, n.jsx)("span", {
+              children: y("modals.payment_methods.more_payment_methods")
             })]
-          }), A && (0, n.jsx)("span", {
-            className: s().error,
-            children: w("modals.payment_methods.error_select_payment_method")
+          }), C && (0, n.jsx)("span", {
+            className: d().error,
+            children: y("modals.payment_methods.error_select_payment_method")
           }), (0, n.jsxs)("div", {
-            className: s().paymentActions,
-            children: [!t && H.length > 0 && (0, n.jsx)("button", {
+            className: d().paymentActions,
+            children: [!t && $.length > 0 && (0, n.jsx)("button", {
               type: "button",
-              className: s().bundleBackButton,
-              onClick: () => L("offers"),
-              disabled: $,
-              children: w("modals.payment_methods.bundle.back")
+              className: d().bundleBackButton,
+              onClick: () => A("offers"),
+              disabled: B,
+              children: y("modals.payment_methods.bundle.back")
             }), (0, n.jsx)("button", {
               type: "button",
-              className: s().paymentMethodButton,
-              onClick: en,
-              disabled: $,
-              children: $ ? (0, n.jsx)("span", {
-                className: s().paymentLoadingSpinner
-              }) : w("modals.payment_methods.bundle.pay", {
-                price: (0, c.$g)(ea)
+              className: d().paymentMethodButton,
+              onClick: X,
+              disabled: B,
+              children: B ? (0, n.jsx)("span", {
+                className: d().paymentLoadingSpinner
+              }) : y("modals.payment_methods.bundle.pay", {
+                price: (0, r.$g)(Y)
               })
             })]
           })]
@@ -901,18 +827,18 @@
     58295: (e, a, t) => {
       "use strict";
       t.d(a, {
-        A: () => d
+        A: () => r
       });
       var n = t(95155),
         i = t(98241),
-        r = t.n(i);
+        d = t.n(i);
 
-      function d({
+      function r({
         featureName: e,
         onChangeFunction: a,
         value: t,
         placeholder: i,
-        textareaRef: d,
+        textareaRef: r,
         ...o
       }) {
         let {
@@ -921,15 +847,15 @@
           ...l
         } = o;
         return (0, n.jsxs)("div", {
-          className: r().inputContainerWrapper,
+          className: d().inputContainerWrapper,
           "data-dashboard-feature-label": "string" == typeof e ? e : void 0,
           children: [e && (0, n.jsx)("h1", {
-            className: r().featureName,
+            className: d().featureName,
             children: e
           }), (0, n.jsx)("div", {
-            className: r().inputWrapperDiv,
+            className: d().inputWrapperDiv,
             children: (0, n.jsx)("textarea", {
-              ref: d,
+              ref: r,
               style: {
                 paddingLeft: "12px",
                 transition: "border 0.25s",
@@ -938,7 +864,7 @@
               spellCheck: !1,
               value: t,
               placeholder: i,
-              className: r().inputWrapperInput,
+              className: d().inputWrapperInput,
               onInput: e => {
                 s?.(e), c?.(e), a?.(e)
               },
@@ -955,98 +881,98 @@
       });
       var n = t(95155),
         i = t(47650),
-        r = t(12115),
-        d = t(24579),
-        o = t.n(d);
+        d = t(12115),
+        r = t(24579),
+        o = t.n(r);
       let s = "undefined" != typeof navigator && /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 
       function c({
         content: e,
         children: a,
         placement: t = "top",
-        delay: d = 110,
+        delay: r = 110,
         offset: c = 10,
         maxWidth: l = 260,
-        className: u,
-        tooltipClassName: m,
+        className: m,
+        tooltipClassName: u,
         hideTooltip: f = !1,
         pageTooltipStyles: b = !1
       }) {
-        let [_, p] = (0, r.useState)(!1), [h, g] = (0, r.useState)(!1), [N, S] = (0, r.useState)({
+        let [_, p] = (0, d.useState)(!1), [h, g] = (0, d.useState)(!1), [N, S] = (0, d.useState)({
           top: 0,
           left: 0
-        }), [G, x] = (0, r.useState)(!1), U = (0, r.useRef)(null), v = (0, r.useRef)(null), y = (0, r.useRef)(null), j = b ? 25 + 30 * !!s : d;
-        (0, r.useEffect)(() => {
+        }), [G, x] = (0, d.useState)(!1), U = (0, d.useRef)(null), y = (0, d.useRef)(null), v = (0, d.useRef)(null), j = b ? 25 + 30 * !!s : r;
+        (0, d.useEffect)(() => {
           x(!0)
         }, []);
-        let w = (0, r.useCallback)(() => {
+        let w = (0, d.useCallback)(() => {
             U.current && (clearTimeout(U.current), U.current = null)
           }, []),
-          C = (0, r.useCallback)(() => "undefined" != typeof document && "active" === document.documentElement.getAttribute("data-user-page-enter-transition"), []),
-          k = (0, r.useCallback)(e => {
+          C = (0, d.useCallback)(() => "undefined" != typeof document && "active" === document.documentElement.getAttribute("data-user-page-enter-transition"), []),
+          k = (0, d.useCallback)(e => {
             if (f || C()) return;
             let a = e?.immediate ?? !1;
             (w(), a || j <= 0) ? p(!0): U.current = setTimeout(() => p(!0), j)
           }, [w, j, f, C]),
-          B = (0, r.useCallback)(e => {
+          B = (0, d.useCallback)(e => {
             w(), e?.immediate, p(!1)
           }, [w]);
-        (0, r.useEffect)(() => () => {
+        (0, d.useEffect)(() => () => {
           w()
-        }, [w]), (0, r.useEffect)(() => {
+        }, [w]), (0, d.useEffect)(() => {
           f && B({
             immediate: !0
           })
         }, [f, B]);
         let M = (e, a, t) => Math.min(Math.max(e, a), t),
-          A = (0, r.useCallback)(() => {
-            let e = v.current,
-              a = y.current;
+          T = (0, d.useCallback)(() => {
+            let e = y.current,
+              a = v.current;
             if (!e || !a) return;
             let n = e.getBoundingClientRect(),
               i = a.getBoundingClientRect(),
-              r = 0,
-              d = 0;
+              d = 0,
+              r = 0;
             switch (t) {
               case "bottom":
-                r = n.bottom + c, d = n.left + n.width / 2 - i.width / 2;
+                d = n.bottom + c, r = n.left + n.width / 2 - i.width / 2;
                 break;
               case "left":
-                r = n.top + n.height / 2 - i.height / 2, d = n.left - i.width - c;
+                d = n.top + n.height / 2 - i.height / 2, r = n.left - i.width - c;
                 break;
               case "right":
-                r = n.top + n.height / 2 - i.height / 2, d = n.right + c;
+                d = n.top + n.height / 2 - i.height / 2, r = n.right + c;
                 break;
               default:
-                r = n.top - i.height - c, d = n.left + n.width / 2 - i.width / 2
+                d = n.top - i.height - c, r = n.left + n.width / 2 - i.width / 2
             }
             let o = window.innerWidth - i.width - 8,
               s = window.innerHeight - i.height - 8,
-              l = i.width >= window.innerWidth ? 8 : M(d, 8, Math.max(8, o));
+              l = i.width >= window.innerWidth ? 8 : M(r, 8, Math.max(8, o));
             S({
-              top: i.height >= window.innerHeight ? 8 : M(r, 8, Math.max(8, s)),
+              top: i.height >= window.innerHeight ? 8 : M(d, 8, Math.max(8, s)),
               left: l
             })
           }, [c, t]);
-        (0, r.useLayoutEffect)(() => {
+        (0, d.useLayoutEffect)(() => {
           if (!_) return;
-          A();
-          let e = () => A();
+          T();
+          let e = () => T();
           return window.addEventListener("resize", e), window.addEventListener("scroll", e, !0), () => {
             window.removeEventListener("resize", e), window.removeEventListener("scroll", e, !0)
           }
-        }, [A, _]);
-        let T = (0, r.useCallback)(e => {
+        }, [T, _]);
+        let A = (0, d.useCallback)(e => {
           C() || (e.stopPropagation(), g(!0), _ ? B({
             immediate: !0
           }) : k({
             immediate: !0
           }))
         }, [B, C, k, _]);
-        (0, r.useEffect)(() => {
+        (0, d.useEffect)(() => {
           if (!_ || !h) return;
           let e = e => {
-            v.current && (v.current.contains(e.target) || B({
+            y.current && (y.current.contains(e.target) || B({
               immediate: !0
             }))
           };
@@ -1062,8 +988,8 @@
             left: `${N.left}px`
           },
           P = (0, n.jsx)("span", {
-            ref: y,
-            className: `${o().tooltip} ${m??""}`,
+            ref: v,
+            className: `${o().tooltip} ${u??""}`,
             style: {
               ...$,
               borderColor: b ? "#1a1a1a33" : "var(--tooltip-border-color)",
@@ -1074,15 +1000,15 @@
             children: e
           });
         return (0, n.jsxs)("span", {
-          ref: v,
-          className: `${o().wrapper} ${u??""}`,
+          ref: y,
+          className: `${o().wrapper} ${m??""}`,
           onMouseEnter: () => k(),
           onMouseLeave: () => B(),
           onFocusCapture: () => k(),
           onBlurCapture: () => B({
             immediate: !0
           }),
-          onTouchStart: T,
+          onTouchStart: A,
           children: [a, G ? (0, i.createPortal)(P, document.body) : P]
         })
       }
@@ -1090,70 +1016,29 @@
     61836: (e, a, t) => {
       "use strict";
       t.d(a, {
-        $g: () => m,
-        EJ: () => i,
-        KH: () => o,
-        YL: () => s,
-        Yi: () => d,
-        dd: () => l,
-        gP: () => f,
-        it: () => u,
-        o3: () => b,
-        q9: () => r,
-        wH: () => c
+        $g: () => c,
+        KH: () => d,
+        YL: () => r,
+        Yi: () => i,
+        dd: () => s,
+        gP: () => l,
+        o3: () => m,
+        q9: () => n,
+        wH: () => o
       });
-      var n = t(41029);
-      let i = {
+      let n = {
           free: 0,
           premium: 7.99,
           premiumGift: 7.19,
           imagehost: 4.99,
-          imagehostGift: 4.99,
           verified: 14.99,
-          verifiedGift: 14.99,
           customBadge: 8.99,
-          customBadgeGift: 8.99,
           badgeCredit: 2.99,
           aliasCredit: 4.99,
           donationMinimum: 1,
           donorBadgeMinimum: 10
         },
-        r = {
-          free: i.free,
-          get premium() {
-            return (0, n.p)() ? 6.79 : i.premium
-          },
-          get premiumGift() {
-            return (0, n.p)() ? 6.49 : i.premiumGift
-          },
-          get imagehost() {
-            return (0, n.p)() ? 4.25 : i.imagehost
-          },
-          get imagehostGift() {
-            return (0, n.p)() ? 4.49 : i.imagehostGift
-          },
-          get verified() {
-            return (0, n.p)() ? 12.75 : i.verified
-          },
-          get verifiedGift() {
-            return (0, n.p)() ? 13.49 : i.verifiedGift
-          },
-          get customBadge() {
-            return (0, n.p)() ? 7.65 : i.customBadge
-          },
-          get customBadgeGift() {
-            return (0, n.p)() ? 8.09 : i.customBadgeGift
-          },
-          get badgeCredit() {
-            return (0, n.p)() ? 2.55 : i.badgeCredit
-          },
-          get aliasCredit() {
-            return (0, n.p)() ? 4.25 : i.aliasCredit
-          },
-          donationMinimum: i.donationMinimum,
-          donorBadgeMinimum: i.donorBadgeMinimum
-        },
-        d = [{
+        i = [{
           gb: 5,
           price: 4.99
         }, {
@@ -1167,53 +1052,37 @@
           gb: 50,
           price: 34.99
         }],
-        o = 5,
-        s = 200;
+        d = 5,
+        r = 200;
+
+      function o(e) {
+        return !Number.isInteger(e) || e < d || e > r ? null : (100 * Math.ceil((e <= 10 ? 100 * e - 1 : e <= 25 ? 999 + Math.round(1e3 / 15 * (e - 10)) : e <= 50 ? 1999 + (e - 25) * 60 : 3499 + (e - 50) * 50) / 100) - 1) / 100
+      }
+      let s = 15;
 
       function c(e) {
-        return !Number.isInteger(e) || e < o || e > s ? null : (100 * Math.ceil((e <= 10 ? 100 * e - 1 : e <= 25 ? 999 + Math.round(1e3 / 15 * (e - 10)) : e <= 50 ? 1999 + (e - 25) * 60 : 3499 + (e - 50) * 50) / 100) - 1) / 100
-      }
-      let l = 15,
-        u = {
-          get premiumlifetime() {
-            return r.premium
-          },
-          get imagehost() {
-            return r.imagehost
-          },
-          get verified() {
-            return r.verified
-          },
-          get custombadge() {
-            return r.customBadge
-          },
-          get aliascredits() {
-            return r.aliasCredit
-          }
-        };
-
-      function m(e) {
         return `${e.toFixed(2).replace(/\.00$/,"").replace(".",",")}€`
       }
 
-      function f(e) {
-        let a = r.badgeCredit * e ** .85,
-          t = i.badgeCredit * e;
+      function l(e) {
+        let a = n.badgeCredit * e ** .85,
+          t = n.badgeCredit * e;
         return {
           totalPrice: Number(a.toFixed(2)),
           discountPercent: Number(((1 - a / t) * 100).toFixed(0))
         }
       }
 
-      function b(e, a = !1) {
-        let t = (a && (0, n.p)() ? .9 * i.customBadgeGift : r.customBadge) * e ** .95,
-          d = i.customBadge * e;
+      function m(e) {
+        let a = n.customBadge * e ** .95,
+          t = n.customBadge * e;
         return {
-          totalPrice: Number(t.toFixed(2)),
-          rawPrice: Number(d.toFixed(2)),
-          discountPercent: Number(((1 - t / d) * 100).toFixed(0))
+          totalPrice: Number(a.toFixed(2)),
+          rawPrice: Number(t.toFixed(2)),
+          discountPercent: Number(((1 - a / t) * 100).toFixed(0))
         }
       }
+      n.premium, n.imagehost, n.verified, n.customBadge, n.aliasCredit
     },
     79999: e => {
       e.exports = {
@@ -1420,25 +1289,19 @@
         featureSearchResultLocked: "GUNS__47-92c92754-9035965e-dfa2e8d9",
         featureSearchEmpty: "GUNS__e6-439efccd-f45e41cc-8e4eb41d",
         "dashboard-feature-search-highlight-ring": "GUNS__36-4f537d43-7a5a8fae-f449c6b8",
-        "dashboard-feature-search-highlight-reduced": "GUNS__d4-f530fdd8-0f3c880b-a393d6f9",
-        blackWeekSale: "GUNS__b5-c85c7a0f-31bf20e1-2681a5a4",
-        blackWeekSaleTitle: "GUNS__f7-3df2f334-4be00fb6-508e6b82",
-        blackWeekSaleDescription: "GUNS__d7-ce32ae78-92abe1ac-43d8c486",
-        blackWeekSaleNotification: "GUNS__d7-2653fac0-bee21c5b-3d9e8a4e",
-        blackWeekBadge: "GUNS__16-3d47430d-d612bee0-60e091ad",
-        blackWeekSaleButtons: "GUNS__89-e4f3d5c1-295f9024-6eb563d4"
+        "dashboard-feature-search-highlight-reduced": "GUNS__d4-f530fdd8-0f3c880b-a393d6f9"
       }
     },
     97478: (e, a, t) => {
       "use strict";
       t.d(a, {
-        A: () => u
+        A: () => m
       });
       var n = t(95155),
         i = t(29722),
-        r = t(12115),
-        d = t(79999),
-        o = t.n(d);
+        d = t(12115),
+        r = t(79999),
+        o = t.n(r);
       let s = (e, a, t) => {
           let n = e;
           return "number" == typeof a && (n = Math.max(n, a)), "number" == typeof t && (n = Math.min(n, t)), n
@@ -1450,13 +1313,13 @@
         },
         l = (e, a) => "" === e || null == e || "number" != typeof e || Number.isNaN(e) ? "" : "number" == typeof a ? e.toFixed(a) : `${e}`;
 
-      function u({
+      function m({
         featureName: e,
         icon: a,
         value: t,
-        placeholder: d,
-        min: u,
-        max: m,
+        placeholder: r,
+        min: m,
+        max: u,
         step: f = 1,
         precision: b,
         hideControls: _ = !1,
@@ -1468,8 +1331,8 @@
         onFocus: G,
         onBlur: x,
         onKeyDown: U,
-        inputMode: v = "decimal",
-        disabled: y,
+        inputMode: y = "decimal",
+        disabled: v,
         id: j,
         ...w
       }) {
@@ -1486,54 +1349,54 @@
             }
             return t > 0 ? t : void 0
           })(f),
-          k = void 0 === d ? void 0 : String(d),
-          B = (0, r.useId)(),
+          k = void 0 === r ? void 0 : String(r),
+          B = (0, d.useId)(),
           M = j ?? B,
-          A = (0, r.useRef)(null),
-          [T, $] = (0, r.useState)(!1),
-          [P, D] = (0, r.useState)(() => l(t ?? "", C));
-        (0, r.useEffect)(() => {
-          T || D(l(t ?? "", C))
-        }, [t, C, T]);
-        let L = (0, r.useCallback)(e => {
+          T = (0, d.useRef)(null),
+          [A, $] = (0, d.useState)(!1),
+          [P, D] = (0, d.useState)(() => l(t ?? "", C));
+        (0, d.useEffect)(() => {
+          A || D(l(t ?? "", C))
+        }, [t, C, A]);
+        let L = (0, d.useCallback)(e => {
             g?.(e), N?.(e)
           }, [g, N]),
           O = e => {
-            if (y) return;
+            if (v) return;
             let a = "number" == typeof t && Number.isFinite(t) ? t : void 0,
-              n = c(s("number" == typeof a ? a + e * f : 1 === e ? "number" == typeof u ? u : f : "number" == typeof m ? m : -f, u, m), C);
-            D(l(n, C)), L(n), A.current?.focus()
+              n = c(s("number" == typeof a ? a + e * f : 1 === e ? "number" == typeof m ? m : f : "number" == typeof u ? u : -f, m, u), C);
+            D(l(n, C)), L(n), T.current?.focus()
           },
-          W = !y && ("number" != typeof m || "number" != typeof t || t < m),
-          I = !y && ("number" != typeof u || "number" != typeof t || t > u),
-          F = "string" == typeof e ? e : void 0;
+          I = !v && ("number" != typeof u || "number" != typeof t || t < u),
+          F = !v && ("number" != typeof m || "number" != typeof t || t > m),
+          R = "string" == typeof e ? e : void 0;
         return (0, n.jsxs)("div", {
           className: (0, i.A)(o().container, p),
-          "data-dashboard-feature-label": F,
+          "data-dashboard-feature-label": R,
           children: [e && (0, n.jsx)("label", {
             htmlFor: M,
             className: o().label,
             children: e
           }), (0, n.jsxs)("div", {
             className: o().inputShell,
-            "data-focused": T,
-            "data-disabled": y,
+            "data-focused": A,
+            "data-disabled": v,
             children: [a && (0, n.jsx)("span", {
               className: o().iconSlot,
               children: a
             }), (0, n.jsx)("input", {
-              ref: A,
+              ref: T,
               id: M,
               type: "text",
-              inputMode: v,
+              inputMode: y,
               autoComplete: "off",
               autoCorrect: "off",
               spellCheck: !1,
               className: (0, i.A)(o().input, a && o().inputWithIcon, !_ && o().inputWithControls, h),
               value: P,
               placeholder: k,
-              min: u,
-              max: m,
+              min: m,
+              max: u,
               step: f,
               onInput: e => {
                 let a;
@@ -1543,7 +1406,7 @@
                 let n = t.replace(/,/g, ".");
                 if ("" === (a = n.trim()) || "-" === a || "+" === a || "." === a || "-." === a || "+." === a) return void L(0);
                 let i = Number(n);
-                Number.isNaN(i) || L(c(s(i, u, m), C))
+                Number.isNaN(i) || L(c(s(i, m, u), C))
               },
               onFocus: e => {
                 $(!0), G?.(e)
@@ -1554,7 +1417,7 @@
               onKeyDown: e => {
                 "ArrowUp" === e.key ? (e.preventDefault(), O(1)) : "ArrowDown" === e.key && (e.preventDefault(), O(-1)), U?.(e)
               },
-              disabled: y,
+              disabled: v,
               ...w
             }), !_ && (0, n.jsxs)("div", {
               className: o().controls,
@@ -1563,7 +1426,7 @@
                 className: o().controlButton,
                 onMouseDown: e => e.preventDefault(),
                 onClick: () => O(1),
-                disabled: !W,
+                disabled: !I,
                 tabIndex: -1,
                 children: "▲"
               }), (0, n.jsx)("button", {
@@ -1571,31 +1434,13 @@
                 className: o().controlButton,
                 onMouseDown: e => e.preventDefault(),
                 onClick: () => O(-1),
-                disabled: !I,
+                disabled: !F,
                 tabIndex: -1,
                 children: "▼"
               })]
             })]
           })]
         })
-      }
-    },
-    98028: (e, a, t) => {
-      "use strict";
-      t.d(a, {
-        u: () => r
-      });
-      var n = t(12115),
-        i = t(41029);
-
-      function r() {
-        let [e, a] = (0, n.useState)(!1);
-        return (0, n.useEffect)(() => {
-          let e = () => a((0, i.p)());
-          e();
-          let t = window.setInterval(e, 1e3);
-          return () => window.clearInterval(t)
-        }, []), e
       }
     }
   }

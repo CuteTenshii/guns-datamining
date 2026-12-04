@@ -3,41 +3,39 @@
     47461: (e, i, s) => {
       "use strict";
       s.d(i, {
-        default: () => A
+        default: () => k
       });
       var r = s(95155),
-        c = s(79939),
-        n = s(24795),
-        a = s(86278),
-        t = s.n(a),
-        m = s(81382),
-        l = s(12115),
-        o = s(34023),
-        p = s(66609),
-        d = s(41458),
-        u = s(50686),
-        h = s(98241),
-        x = s.n(h),
-        g = s(54834),
-        j = s(79157),
-        f = s(13699),
-        _ = s(81934),
-        v = s(86891),
-        k = s(13782),
-        N = s(61836);
+        c = s(86278),
+        n = s.n(c),
+        a = s(81382),
+        m = s(12115),
+        t = s(34023),
+        l = s(66609),
+        o = s(41458),
+        p = s(50686),
+        d = s(98241),
+        u = s.n(d),
+        h = s(54834),
+        x = s(79157),
+        g = s(13699),
+        j = s(81934),
+        f = s(86891),
+        _ = s(13782),
+        v = s(61836);
 
-      function A({
+      function k({
         data: e
       }) {
-        let [i, s] = (0, l.useState)(!1), [a, h] = (0, l.useState)(null), [A, b] = (0, l.useState)(null), y = (0, l.useRef)(null), P = (0, l.useRef)(null), w = (0, l.useRef)(null), B = e.statsData, C = e.tokenData, S = (0, l.useRef)(null), $ = !!C.session && !!C.session.userId, [D, F] = (0, l.useState)(""), T = (0, v.kj)(), M = async e => {
-          F(e), s(!0)
-        }, L = () => {
-          P.current && (clearTimeout(P.current), P.current = null)
-        }, E = () => {
-          w.current = null, L(), null === a && b(null)
-        }, R = e => {
-          L(), h(i => i === e ? null : e), b(null), w.current = null
-        }, z = [{
+        let [i, s] = (0, m.useState)(!1), [c, d] = (0, m.useState)(null), [k, N] = (0, m.useState)(null), b = (0, m.useRef)(null), A = (0, m.useRef)(null), y = (0, m.useRef)(null), P = e.statsData, w = e.tokenData, $ = (0, m.useRef)(null), B = !!w.session && !!w.session.userId, [C, S] = (0, m.useState)(""), D = (0, f.kj)(), F = async e => {
+          S(e), s(!0)
+        }, T = () => {
+          A.current && (clearTimeout(A.current), A.current = null)
+        }, M = () => {
+          y.current = null, T(), null === c && N(null)
+        }, L = e => {
+          T(), d(i => i === e ? null : e), N(null), y.current = null
+        }, q = [{
           key: "profile_layouts",
           premium: !0
         }, {
@@ -86,266 +84,262 @@
           key: e,
           premium: i
         }) => ({
-          name: T(`pricing.pricing_table_features.${e}.name`),
-          description: T(`pricing.pricing_table_features.${e}.description`),
+          name: D(`pricing.pricing_table_features.${e}.name`),
+          description: D(`pricing.pricing_table_features.${e}.description`),
           premium: i
-        })), I = a ?? A;
-        return (0, l.useEffect)(() => {
+        })), E = c ?? k;
+        return (0, m.useEffect)(() => {
           let e = window.location.hash;
           if (!e) return;
           let i = e.replace("#", "").toLowerCase();
-          ("imagehost" === i || "verified" === i || "custombadge" === i || "other" === i) && S.current && S.current.scrollIntoView({
+          ("imagehost" === i || "verified" === i || "custombadge" === i || "other" === i) && $.current && $.current.scrollIntoView({
             behavior: "smooth",
             block: "center"
           })
-        }, []), (0, l.useEffect)(() => () => {
-          L()
+        }, []), (0, m.useEffect)(() => () => {
+          T()
         }, []), (0, r.jsxs)(r.Fragment, {
-          children: [(0, r.jsx)(k.A, {
+          children: [(0, r.jsx)(_.A, {
             opened: i,
             onClose: () => s(!1),
-            title: T("common.pricing.payment_methods"),
+            title: D("common.pricing.payment_methods"),
             centered: !0,
-            children: "custombadge" === D ? (0, r.jsx)(j.A, {
-              purchaseSource: f.v.pricing
-            }) : (0, r.jsx)(u.A, {
-              type: D,
-              purchaseSource: f.v.pricing
+            children: "custombadge" === C ? (0, r.jsx)(x.A, {
+              purchaseSource: g.v.pricing
+            }) : (0, r.jsx)(p.A, {
+              type: C,
+              purchaseSource: g.v.pricing
             })
-          }), (0, r.jsx)(p.l$, {
+          }), (0, r.jsx)(l.l$, {
             richColors: !0,
             position: "top-center",
             theme: "dark",
-            className: x().toasterStyles,
+            className: u().toasterStyles,
             icons: {
-              success: g.A.successToast
+              success: h.A.successToast
             },
             visibleToasts: 2
-          }), (0, r.jsxs)(m.default, {
-            data: C,
-            statsData: B,
+          }), (0, r.jsxs)(a.default, {
+            data: w,
+            statsData: P,
             children: [(0, r.jsx)("div", {
-              className: t().pricingPage,
+              className: n().pricingPage,
               children: (0, r.jsxs)("div", {
-                className: t().pricingHero,
+                className: n().pricingHero,
                 children: [(0, r.jsx)("div", {
-                  className: t().heroDescription,
+                  className: n().heroDescription,
                   children: (0, r.jsxs)("div", {
-                    className: t().heroDescriptionInner,
-                    children: [(0, r.jsx)(c.A, {}), (0, r.jsx)("h1", {
-                      children: T("pricing.hero.title")
+                    className: n().heroDescriptionInner,
+                    children: [(0, r.jsx)("h1", {
+                      children: D("pricing.hero.title")
                     }), (0, r.jsx)("h3", {
-                      children: T("pricing.hero.description")
+                      children: D("pricing.hero.description")
                     })]
                   })
                 }), (0, r.jsxs)("div", {
-                  className: t().plansWrapper,
+                  className: n().plansWrapper,
                   children: [(0, r.jsxs)("div", {
-                    className: t().plans,
+                    className: n().plans,
                     children: [(0, r.jsxs)("div", {
-                      className: t().freePlan,
+                      className: n().freePlan,
                       children: [(0, r.jsx)("h1", {
-                        className: t().freePlanText,
-                        children: T("common.pricing.free_plan.name")
+                        className: n().freePlanText,
+                        children: D("common.pricing.free_plan.name")
                       }), (0, r.jsx)("div", {
-                        className: t().price,
+                        className: n().price,
                         children: (0, r.jsxs)("h1", {
-                          children: [(0, N.$g)(N.q9.free), (0, r.jsxs)("span", {
-                            children: ["/", T("common.pricing.lifetime_text")]
+                          children: [(0, v.$g)(v.q9.free), (0, r.jsxs)("span", {
+                            children: ["/", D("common.pricing.lifetime_text")]
                           })]
                         })
                       }), (0, r.jsx)("h3", {
-                        children: T("common.pricing.free_plan.description")
+                        children: D("common.pricing.free_plan.description")
                       }), (0, r.jsxs)("div", {
-                        className: t().features,
+                        className: n().features,
                         children: [(0, r.jsxs)("span", {
-                          children: [o.A.checkmark, " ", T("common.pricing.free_plan.features.basic_customization")]
+                          children: [t.A.checkmark, " ", D("common.pricing.free_plan.features.basic_customization")]
                         }), (0, r.jsxs)("span", {
-                          children: [o.A.checkmark, " ", T("common.pricing.free_plan.features.profile_analytics")]
+                          children: [t.A.checkmark, " ", D("common.pricing.free_plan.features.profile_analytics")]
                         }), (0, r.jsxs)("span", {
-                          children: [o.A.checkmark, " ", T("common.pricing.free_plan.features.basic_effects")]
+                          children: [t.A.checkmark, " ", D("common.pricing.free_plan.features.basic_effects")]
                         }), (0, r.jsxs)("span", {
-                          children: [o.A.checkmark, " ", T("common.pricing.free_plan.features.add_your_socials")]
+                          children: [t.A.checkmark, " ", D("common.pricing.free_plan.features.add_your_socials")]
                         })]
-                      }), (0, r.jsx)(_.A, {
-                        className: t().purchaseButton,
+                      }), (0, r.jsx)(j.A, {
+                        className: n().purchaseButton,
                         href: "/register?ref=pricing_page",
-                        children: T("common.pricing.free_plan.button")
+                        children: D("common.pricing.free_plan.button")
                       })]
                     }), (0, r.jsxs)("div", {
-                      className: t().premium,
+                      className: n().premium,
                       children: [(0, r.jsxs)("h1", {
-                        className: t().premiumText,
-                        children: [o.A.premium, " ", T("common.pricing.premium_plan.name")]
+                        className: n().premiumText,
+                        children: [t.A.premium, " ", D("common.pricing.premium_plan.name")]
                       }), (0, r.jsxs)("div", {
-                        className: t().price,
+                        className: n().price,
                         children: [(0, r.jsxs)("h1", {
-                          children: [(0, r.jsx)(n.A, {
-                            product: "premium"
-                          }), (0, r.jsxs)("span", {
-                            children: ["/", T("common.pricing.lifetime_text")]
+                          children: [(0, v.$g)(v.q9.premium), (0, r.jsxs)("span", {
+                            children: ["/", D("common.pricing.lifetime_text")]
                           })]
                         }), (0, r.jsx)("span", {
-                          className: t().lifetimeText,
-                          children: T("common.pricing.lifetime_text_description")
+                          className: n().lifetimeText,
+                          children: D("common.pricing.lifetime_text_description")
                         })]
                       }), (0, r.jsx)("h3", {
-                        children: T("common.pricing.premium_plan.description")
+                        children: D("common.pricing.premium_plan.description")
                       }), (0, r.jsxs)("div", {
-                        className: t().features,
+                        className: n().features,
                         children: [(0, r.jsxs)("span", {
-                          children: [o.A.checkmark, " ", T("common.pricing.premium_plan.features.exclusive_badge")]
+                          children: [t.A.checkmark, " ", D("common.pricing.premium_plan.features.exclusive_badge")]
                         }), (0, r.jsxs)("span", {
-                          children: [o.A.checkmark, " ", T("common.pricing.premium_plan.features.profile_layouts")]
+                          children: [t.A.checkmark, " ", D("common.pricing.premium_plan.features.profile_layouts")]
                         }), (0, r.jsxs)("span", {
-                          children: [o.A.checkmark, " ", T("common.pricing.premium_plan.features.custom_fonts")]
+                          children: [t.A.checkmark, " ", D("common.pricing.premium_plan.features.custom_fonts")]
                         }), (0, r.jsxs)("span", {
-                          children: [o.A.checkmark, " ", T("common.pricing.premium_plan.features.typewriter_animation")]
+                          children: [t.A.checkmark, " ", D("common.pricing.premium_plan.features.typewriter_animation")]
                         }), (0, r.jsxs)("span", {
-                          children: [o.A.checkmark, " ", T("common.pricing.premium_plan.features.special_profile_effects")]
+                          children: [t.A.checkmark, " ", D("common.pricing.premium_plan.features.special_profile_effects")]
                         }), (0, r.jsxs)("span", {
-                          children: [o.A.checkmark, " ", T("common.pricing.premium_plan.features.advanced_customization")]
+                          children: [t.A.checkmark, " ", D("common.pricing.premium_plan.features.advanced_customization")]
                         }), (0, r.jsxs)("span", {
-                          children: [o.A.checkmark, " ", T("common.pricing.premium_plan.features.metadata_seo_customization")]
+                          children: [t.A.checkmark, " ", D("common.pricing.premium_plan.features.metadata_seo_customization")]
                         })]
                       }), (0, r.jsxs)("div", {
-                        className: t().planButtons,
-                        children: [$ ? (0, r.jsx)("span", {
-                          className: t().purchaseButton,
-                          onClick: () => M("premiumLifetime"),
-                          children: T("common.pricing.premium_plan.button")
-                        }) : (0, r.jsx)(_.A, {
-                          className: t().purchaseButton,
+                        className: n().planButtons,
+                        children: [B ? (0, r.jsx)("span", {
+                          className: n().purchaseButton,
+                          onClick: () => F("premiumLifetime"),
+                          children: D("common.pricing.premium_plan.button")
+                        }) : (0, r.jsx)(j.A, {
+                          className: n().purchaseButton,
                           href: "/login?returnUri=/pricing",
-                          children: T("common.pricing.premium_plan.button")
-                        }), (0, r.jsx)(d.A, {
+                          children: D("common.pricing.premium_plan.button")
+                        }), (0, r.jsx)(o.A, {
                           defaultSelection: "premiumLifetime",
-                          redirectLogin: !$,
-                          purchaseSource: f.j.pricing
+                          redirectLogin: !B,
+                          purchaseSource: g.j.pricing
                         })]
                       }), (0, r.jsx)("div", {
-                        className: t().mostPopularWrapper,
+                        className: n().mostPopularWrapper,
                         children: (0, r.jsx)("span", {
-                          className: t().mostPopular,
-                          children: T("common.pricing.most_popular")
+                          className: n().mostPopular,
+                          children: D("common.pricing.most_popular")
                         })
                       })]
                     })]
                   }), (0, r.jsxs)("span", {
                     onClick: () => {
-                      y.current && y.current.scrollIntoView({
+                      b.current && b.current.scrollIntoView({
                         behavior: "smooth",
                         block: "start"
                       })
                     },
-                    children: [T("pricing.explore_features"), " ", o.A.arrowPlansDown]
+                    children: [D("pricing.explore_features"), " ", t.A.arrowPlansDown]
                   })]
                 })]
               })
             }), (0, r.jsxs)("div", {
-              className: t().allFeatures,
-              ref: y,
+              className: n().allFeatures,
+              ref: b,
               style: {
                 paddingTop: "170px"
               },
               children: [(0, r.jsxs)("div", {
-                className: t().allFeaturesDescription,
+                className: n().allFeaturesDescription,
                 children: [(0, r.jsx)("h1", {
-                  children: T("pricing.pricing_table_title")
+                  children: D("pricing.pricing_table_title")
                 }), (0, r.jsx)("h3", {
-                  children: T("pricing.pricing_table_description")
+                  children: D("pricing.pricing_table_description")
                 })]
               }), (0, r.jsx)("div", {
-                className: t().tableWrapper,
+                className: n().tableWrapper,
                 children: (0, r.jsxs)("div", {
-                  className: t().matrixShell,
+                  className: n().matrixShell,
                   children: [(0, r.jsxs)("div", {
-                    className: t().matrixHeader,
+                    className: n().matrixHeader,
                     children: [(0, r.jsxs)("div", {
-                      className: `${t().matrixPlanCard} ${t().matrixPlanCardPremium}`,
+                      className: `${n().matrixPlanCard} ${n().matrixPlanCardPremium}`,
                       children: [(0, r.jsx)("h1", {
-                        children: T("common.pricing.premium_plan.name")
+                        children: D("common.pricing.premium_plan.name")
                       }), (0, r.jsxs)("h1", {
-                        children: [(0, r.jsx)(n.A, {
-                          product: "premium"
-                        }), (0, r.jsxs)("span", {
-                          children: ["/", T("common.pricing.lifetime_text")]
+                        children: [(0, v.$g)(v.q9.premium), (0, r.jsxs)("span", {
+                          children: ["/", D("common.pricing.lifetime_text")]
                         })]
-                      }), $ ? (0, r.jsx)("span", {
-                        onClick: () => M("premiumLifetime"),
-                        children: T("common.pricing.premium_plan.button")
-                      }) : (0, r.jsx)(_.A, {
+                      }), B ? (0, r.jsx)("span", {
+                        onClick: () => F("premiumLifetime"),
+                        children: D("common.pricing.premium_plan.button")
+                      }) : (0, r.jsx)(j.A, {
                         href: "/login?returnUri=/pricing",
-                        children: T("common.pricing.premium_plan.button")
+                        children: D("common.pricing.premium_plan.button")
                       })]
                     }), (0, r.jsxs)("div", {
-                      className: `${t().matrixPlanCard} ${t().matrixPlanCardFree}`,
+                      className: `${n().matrixPlanCard} ${n().matrixPlanCardFree}`,
                       children: [(0, r.jsx)("h1", {
-                        children: T("common.pricing.free_plan.name")
+                        children: D("common.pricing.free_plan.name")
                       }), (0, r.jsxs)("h1", {
-                        children: [(0, N.$g)(N.q9.free), (0, r.jsxs)("span", {
-                          children: ["/", T("common.pricing.lifetime_text")]
+                        children: [(0, v.$g)(v.q9.free), (0, r.jsxs)("span", {
+                          children: ["/", D("common.pricing.lifetime_text")]
                         })]
-                      }), (0, r.jsx)(_.A, {
+                      }), (0, r.jsx)(j.A, {
                         href: "/register?ref=pricing_page_table",
-                        children: T("common.pricing.free_plan.button")
+                        children: D("common.pricing.free_plan.button")
                       })]
                     })]
                   }), (0, r.jsx)("div", {
-                    className: t().featuresMatrix,
-                    children: z.map((e, i) => (0, r.jsxs)("div", {
-                      className: `${t().matrixRow} ${I===i?t().matrixRowExpanded:""}`,
+                    className: n().featuresMatrix,
+                    children: q.map((e, i) => (0, r.jsxs)("div", {
+                      className: `${n().matrixRow} ${E===i?n().matrixRowExpanded:""}`,
                       onMouseEnter: () => {
-                        window.matchMedia("(hover: hover) and (pointer: fine)").matches && null === a && (w.current = i, L(), P.current = setTimeout(() => {
-                          w.current === i && null === a && b(i)
+                        window.matchMedia("(hover: hover) and (pointer: fine)").matches && null === c && (y.current = i, T(), A.current = setTimeout(() => {
+                          y.current === i && null === c && N(i)
                         }, 250))
                       },
-                      onMouseLeave: E,
-                      onClick: () => R(i),
+                      onMouseLeave: M,
+                      onClick: () => L(i),
                       role: "button",
                       tabIndex: 0,
                       onKeyDown: e => {
-                        ("Enter" === e.key || " " === e.key) && (e.preventDefault(), R(i))
+                        ("Enter" === e.key || " " === e.key) && (e.preventDefault(), L(i))
                       },
                       children: [(0, r.jsxs)("div", {
-                        className: t().matrixFeatureContent,
+                        className: n().matrixFeatureContent,
                         children: [(0, r.jsxs)("div", {
-                          className: t().matrixFeatureTitle,
+                          className: n().matrixFeatureTitle,
                           children: [(0, r.jsx)("span", {
-                            className: `${t().matrixFeatureArrow} ${I===i?t().matrixFeatureArrowOpen:""}`,
-                            children: o.A.arrowDown
+                            className: `${n().matrixFeatureArrow} ${E===i?n().matrixFeatureArrowOpen:""}`,
+                            children: t.A.arrowDown
                           }), (0, r.jsx)("h1", {
                             children: e.name
                           })]
                         }), (0, r.jsx)("div", {
-                          className: `${t().matrixFeatureDescription} ${I===i?t().matrixFeatureDescriptionOpen:""}`,
+                          className: `${n().matrixFeatureDescription} ${E===i?n().matrixFeatureDescriptionOpen:""}`,
                           children: (0, r.jsx)("p", {
                             children: e.description
                           })
                         })]
                       }), (0, r.jsx)("div", {
-                        className: `${t().matrixAvailability} ${t().matrixAvailabilityPremium}`,
-                        children: o.A.check
+                        className: `${n().matrixAvailability} ${n().matrixAvailabilityPremium}`,
+                        children: t.A.check
                       }), (0, r.jsx)("div", {
-                        className: t().matrixAvailability,
-                        children: e.premium ? o.A.cross : o.A.check
+                        className: n().matrixAvailability,
+                        children: e.premium ? t.A.cross : t.A.check
                       }), (0, r.jsxs)("div", {
-                        className: t().matrixMobileAvailability,
+                        className: n().matrixMobileAvailability,
                         children: [(0, r.jsxs)("div", {
-                          className: t().matrixMobilePlan,
+                          className: n().matrixMobilePlan,
                           children: [(0, r.jsx)("span", {
-                            children: T("common.pricing.premium_plan.name")
+                            children: D("common.pricing.premium_plan.name")
                           }), (0, r.jsx)("div", {
-                            className: `${t().matrixAvailability} ${t().matrixAvailabilityPremium}`,
-                            children: o.A.check
+                            className: `${n().matrixAvailability} ${n().matrixAvailabilityPremium}`,
+                            children: t.A.check
                           })]
                         }), (0, r.jsxs)("div", {
-                          className: t().matrixMobilePlan,
+                          className: n().matrixMobilePlan,
                           children: [(0, r.jsx)("span", {
-                            children: T("common.pricing.free_plan.name")
+                            children: D("common.pricing.free_plan.name")
                           }), (0, r.jsx)("div", {
-                            className: t().matrixAvailability,
-                            children: e.premium ? o.A.cross : o.A.check
+                            className: n().matrixAvailability,
+                            children: e.premium ? t.A.cross : t.A.check
                           })]
                         })]
                       })]
@@ -354,160 +348,154 @@
                 })
               })]
             }), (0, r.jsxs)("div", {
-              className: t().otherProducts,
-              ref: S,
+              className: n().otherProducts,
+              ref: $,
               children: [(0, r.jsx)("div", {
-                className: t().otherProductsDescription,
+                className: n().otherProductsDescription,
                 children: (0, r.jsx)("h1", {
-                  children: T("pricing.other_products")
+                  children: D("pricing.other_products")
                 })
               }), (0, r.jsxs)("div", {
-                className: t().products,
+                className: n().products,
                 children: [(0, r.jsxs)("div", {
-                  className: t().pricingProduct,
+                  className: n().pricingProduct,
                   children: [(0, r.jsxs)("div", {
                     children: [(0, r.jsxs)("h1", {
-                      children: [o.A.customBadge, " ", T("common.pricing.custom_badge.name")]
+                      children: [t.A.customBadge, " ", D("common.pricing.custom_badge.name")]
                     }), (0, r.jsxs)("div", {
-                      className: t().price,
+                      className: n().price,
                       children: [(0, r.jsxs)("h1", {
-                        children: [(0, r.jsx)(n.A, {
-                          product: "customBadge"
-                        }), (0, r.jsxs)("span", {
-                          children: ["/", T("common.pricing.lifetime_text")]
+                        children: [(0, v.$g)(v.q9.customBadge), (0, r.jsxs)("span", {
+                          children: ["/", D("common.pricing.lifetime_text")]
                         })]
                       }), (0, r.jsx)("span", {
-                        className: t().lifetimeText,
-                        children: T("common.pricing.lifetime_text_description")
+                        className: n().lifetimeText,
+                        children: D("common.pricing.lifetime_text_description")
                       })]
                     }), (0, r.jsx)("h3", {
-                      children: T("common.pricing.custom_badge.description")
+                      children: D("common.pricing.custom_badge.description")
                     }), (0, r.jsxs)("div", {
-                      className: t().features,
+                      className: n().features,
                       children: [(0, r.jsxs)("span", {
-                        children: [o.A.checkmark, " ", T("common.pricing.custom_badge.features.custom")]
+                        children: [t.A.checkmark, " ", D("common.pricing.custom_badge.features.custom")]
                       }), (0, r.jsxs)("span", {
-                        children: [o.A.checkmark, " ", T("common.pricing.custom_badge.features.exclusive_appearance")]
+                        children: [t.A.checkmark, " ", D("common.pricing.custom_badge.features.exclusive_appearance")]
                       }), (0, r.jsxs)("span", {
-                        children: [o.A.checkmark, " ", T("common.pricing.custom_badge.features.editable_anytime")]
+                        children: [t.A.checkmark, " ", D("common.pricing.custom_badge.features.editable_anytime")]
                       })]
                     })]
                   }), (0, r.jsxs)("div", {
-                    className: t().productButtons,
-                    children: [$ ? (0, r.jsx)("span", {
-                      className: t().purchaseButton,
-                      onClick: () => M("custombadge"),
-                      children: T("common.pricing.custom_badge.button")
-                    }) : (0, r.jsx)(_.A, {
-                      className: t().purchaseButton,
+                    className: n().productButtons,
+                    children: [B ? (0, r.jsx)("span", {
+                      className: n().purchaseButton,
+                      onClick: () => F("custombadge"),
+                      children: D("common.pricing.custom_badge.button")
+                    }) : (0, r.jsx)(j.A, {
+                      className: n().purchaseButton,
                       href: "/login?returnUri=/pricing",
-                      children: T("common.pricing.custom_badge.button")
-                    }), (0, r.jsx)(d.A, {
+                      children: D("common.pricing.custom_badge.button")
+                    }), (0, r.jsx)(o.A, {
                       defaultSelection: "custombadge",
-                      redirectLogin: !$,
-                      purchaseSource: f.j.pricing
+                      redirectLogin: !B,
+                      purchaseSource: g.j.pricing
                     })]
                   }), (0, r.jsx)("div", {
-                    className: t().mostPopularWrapper,
+                    className: n().mostPopularWrapper,
                     children: (0, r.jsx)("span", {
-                      className: t().mostPopular,
-                      children: T("common.pricing.custom_badge.new")
+                      className: n().mostPopular,
+                      children: D("common.pricing.custom_badge.new")
                     })
                   })]
                 }), (0, r.jsxs)("div", {
-                  className: t().pricingProduct,
+                  className: n().pricingProduct,
                   children: [(0, r.jsxs)("div", {
                     children: [(0, r.jsxs)("h1", {
-                      children: [o.A.imagehost, " ", T("common.pricing.imagehost_plan.name")]
+                      children: [t.A.imagehost, " ", D("common.pricing.imagehost_plan.name")]
                     }), (0, r.jsxs)("div", {
-                      className: t().price,
+                      className: n().price,
                       children: [(0, r.jsxs)("h1", {
-                        children: [(0, r.jsx)(n.A, {
-                          product: "imagehost"
-                        }), (0, r.jsxs)("span", {
-                          children: ["/", T("common.pricing.lifetime_text")]
+                        children: [(0, v.$g)(v.q9.imagehost), (0, r.jsxs)("span", {
+                          children: ["/", D("common.pricing.lifetime_text")]
                         })]
                       }), (0, r.jsx)("span", {
-                        className: t().lifetimeText,
-                        children: T("common.pricing.lifetime_text_description")
+                        className: n().lifetimeText,
+                        children: D("common.pricing.lifetime_text_description")
                       })]
                     }), (0, r.jsx)("h3", {
-                      children: T("common.pricing.imagehost_plan.description")
+                      children: D("common.pricing.imagehost_plan.description")
                     }), (0, r.jsxs)("div", {
-                      className: t().features,
+                      className: n().features,
                       children: [(0, r.jsxs)("span", {
-                        children: [o.A.checkmark, " ", T("common.pricing.imagehost_plan.features.custom_domain")]
+                        children: [t.A.checkmark, " ", D("common.pricing.imagehost_plan.features.custom_domain")]
                       }), (0, r.jsxs)("span", {
-                        children: [o.A.checkmark, " ", T("common.pricing.imagehost_plan.features.public_domains")]
+                        children: [t.A.checkmark, " ", D("common.pricing.imagehost_plan.features.public_domains")]
                       }), (0, r.jsxs)("span", {
-                        children: [o.A.checkmark, " ", T("common.pricing.imagehost_plan.features.exclusive_badge")]
+                        children: [t.A.checkmark, " ", D("common.pricing.imagehost_plan.features.exclusive_badge")]
                       }), (0, r.jsxs)("span", {
-                        children: [o.A.checkmark, " ", T("common.pricing.imagehost_plan.features.fast_secure_uploads")]
+                        children: [t.A.checkmark, " ", D("common.pricing.imagehost_plan.features.fast_secure_uploads")]
                       }), (0, r.jsxs)("span", {
-                        children: [o.A.checkmark, " ", T("common.pricing.imagehost_plan.features.advanced_image_gallery")]
+                        children: [t.A.checkmark, " ", D("common.pricing.imagehost_plan.features.advanced_image_gallery")]
                       }), (0, r.jsxs)("span", {
-                        children: [o.A.checkmark, " ", T("common.pricing.imagehost_plan.features.paste_bin")]
+                        children: [t.A.checkmark, " ", D("common.pricing.imagehost_plan.features.paste_bin")]
                       })]
                     })]
                   }), (0, r.jsxs)("div", {
-                    className: t().productButtons,
-                    children: [$ ? (0, r.jsx)("span", {
-                      className: t().purchaseButton,
-                      onClick: () => M("imagehost"),
-                      children: T("common.pricing.imagehost_plan.button")
-                    }) : (0, r.jsx)(_.A, {
-                      className: t().purchaseButton,
+                    className: n().productButtons,
+                    children: [B ? (0, r.jsx)("span", {
+                      className: n().purchaseButton,
+                      onClick: () => F("imagehost"),
+                      children: D("common.pricing.imagehost_plan.button")
+                    }) : (0, r.jsx)(j.A, {
+                      className: n().purchaseButton,
                       href: "/login?returnUri=/pricing",
-                      children: T("common.pricing.imagehost_plan.button")
-                    }), (0, r.jsx)(d.A, {
+                      children: D("common.pricing.imagehost_plan.button")
+                    }), (0, r.jsx)(o.A, {
                       defaultSelection: "imagehost",
-                      redirectLogin: !$,
-                      purchaseSource: f.j.pricing
+                      redirectLogin: !B,
+                      purchaseSource: g.j.pricing
                     })]
                   })]
                 }), (0, r.jsxs)("div", {
-                  className: t().pricingProduct,
+                  className: n().pricingProduct,
                   children: [(0, r.jsxs)("div", {
                     children: [(0, r.jsxs)("h1", {
-                      children: [o.A.verified, " ", T("common.pricing.verified.name")]
+                      children: [t.A.verified, " ", D("common.pricing.verified.name")]
                     }), (0, r.jsxs)("div", {
-                      className: t().price,
+                      className: n().price,
                       children: [(0, r.jsxs)("h1", {
-                        children: [(0, r.jsx)(n.A, {
-                          product: "verified"
-                        }), (0, r.jsxs)("span", {
-                          children: ["/", T("common.pricing.lifetime_text")]
+                        children: [(0, v.$g)(v.q9.verified), (0, r.jsxs)("span", {
+                          children: ["/", D("common.pricing.lifetime_text")]
                         })]
                       }), (0, r.jsx)("span", {
-                        className: t().lifetimeText,
-                        children: T("common.pricing.lifetime_text_description")
+                        className: n().lifetimeText,
+                        children: D("common.pricing.lifetime_text_description")
                       })]
                     }), (0, r.jsx)("h3", {
-                      children: T("common.pricing.verified.description")
+                      children: D("common.pricing.verified.description")
                     }), (0, r.jsxs)("div", {
-                      className: t().features,
+                      className: n().features,
                       children: [(0, r.jsxs)("span", {
-                        children: [o.A.checkmark, " ", T("common.pricing.verified.features.exclusive_verified_badge")]
+                        children: [t.A.checkmark, " ", D("common.pricing.verified.features.exclusive_verified_badge")]
                       }), (0, r.jsxs)("span", {
-                        children: [o.A.checkmark, " ", T("common.pricing.verified.features.special_role")]
+                        children: [t.A.checkmark, " ", D("common.pricing.verified.features.special_role")]
                       }), (0, r.jsxs)("span", {
-                        children: [o.A.checkmark, " ", T("common.pricing.verified.features.trust_credibility")]
+                        children: [t.A.checkmark, " ", D("common.pricing.verified.features.trust_credibility")]
                       })]
                     })]
                   }), (0, r.jsxs)("div", {
-                    className: t().productButtons,
-                    children: [$ ? (0, r.jsx)("span", {
-                      className: t().purchaseButton,
-                      onClick: () => M("verified"),
-                      children: T("common.pricing.verified.button")
-                    }) : (0, r.jsx)(_.A, {
-                      className: t().purchaseButton,
+                    className: n().productButtons,
+                    children: [B ? (0, r.jsx)("span", {
+                      className: n().purchaseButton,
+                      onClick: () => F("verified"),
+                      children: D("common.pricing.verified.button")
+                    }) : (0, r.jsx)(j.A, {
+                      className: n().purchaseButton,
                       href: "/login?returnUri=/pricing",
-                      children: T("common.pricing.verified.button")
-                    }), (0, r.jsx)(d.A, {
+                      children: D("common.pricing.verified.button")
+                    }), (0, r.jsx)(o.A, {
                       defaultSelection: "verified",
-                      redirectLogin: !$,
-                      purchaseSource: f.j.pricing
+                      redirectLogin: !B,
+                      purchaseSource: g.j.pricing
                     })]
                   })]
                 })]
@@ -520,65 +508,65 @@
     79157: (e, i, s) => {
       "use strict";
       s.d(i, {
-        A: () => u
+        A: () => d
       });
       var r = s(95155),
-        c = s(98028),
-        n = s(12115),
-        a = s(91801),
-        t = s.n(a),
+        c = s(12115),
+        n = s(91801),
+        a = s.n(n),
         m = s(97478),
-        l = s(3434),
-        o = s(50686),
-        p = s(86891),
-        d = s(61836);
+        t = s(3434),
+        l = s(50686),
+        o = s(86891),
+        p = s(61836);
 
-      function u({
+      function d({
         purchaseSource: e = "unknown"
       }) {
-        let i = (0, p.kj)();
-        (0, c.u)();
-        let [s, a] = (0, n.useState)(1), [u, h] = (0, n.useState)(!1), x = async e => {
-          h(!0)
-        }, g = s > 1 ? (0, r.jsxs)(r.Fragment, {
-          children: [(0, d.o3)(s).totalPrice, "€ ", (0, r.jsxs)("s", {
-            children: [(0, d.o3)(s).rawPrice, "€"]
-          })]
-        }) : (0, r.jsxs)(r.Fragment, {
-          children: [(0, d.o3)(s).totalPrice, "€"]
-        });
+        let i = (0, o.kj)(),
+          [s, n] = (0, c.useState)(1),
+          [d, u] = (0, c.useState)(!1),
+          h = async e => {
+            u(!0)
+          }, x = s > 1 ? (0, r.jsxs)(r.Fragment, {
+            children: [(0, p.o3)(s).totalPrice, "€ ", (0, r.jsxs)("s", {
+              children: [(0, p.o3)(s).rawPrice, "€"]
+            })]
+          }) : (0, r.jsxs)(r.Fragment, {
+            children: [(0, p.o3)(s).totalPrice, "€"]
+          });
         return (0, r.jsx)(r.Fragment, {
-          children: u ? (0, r.jsx)(o.A, {
+          children: d ? (0, r.jsx)(l.A, {
             type: "customBadge",
             customBadgeData: {
               amount: s,
-              totalPrice: (0, d.o3)(s).totalPrice
+              totalPrice: (0, p.o3)(s).totalPrice
             },
             purchaseSource: e
           }) : (0, r.jsxs)("div", {
-            className: t().CustomBadgePurchaseModal,
+            className: a().CustomBadgePurchaseModal,
             children: [(0, r.jsx)(m.A, {
               featureName: i("modals.custom_badge.title"),
               max: 500,
               value: s,
               min: 1,
-              onChange: a,
-              icon: l.A.shoppingBag
+              onChange: n,
+              icon: t.A.shoppingBag
             }), (0, r.jsxs)("div", {
-              className: t().CustomBadgePurchaseModalDiscount,
+              className: a().CustomBadgePurchaseModalDiscount,
               children: [(0, r.jsx)("h1", {
                 children: i("modals.custom_badge.information_text")
               }), (0, r.jsx)("h3", {
                 children: i("modals.custom_badge.description", {
-                  percentage: (0, d.o3)(s).discountPercent,
+                  percentage: (0, p.o3)(s).discountPercent,
                   quantity: s
                 })
               })]
             }), (0, r.jsx)("span", {
-              className: t().CustomBadgePurchaseModalButton,
-              onClick: x,
+              className: a().CustomBadgePurchaseModalButton,
+              onClick: h,
               children: i("modals.custom_badge.purchase_text", {
-                price: g
+                price: x
               })
             })]
           })
@@ -590,6 +578,6 @@
     }
   },
   e => {
-    e.O(0, [8604, 5311, 379, 4236, 1850, 6609, 4293, 5810, 6891, 5886, 9182, 8481, 3434, 1378, 5041, 6788, 1382, 1531, 8441, 3794, 7358], () => e(e.s = 95331)), _N_E = e.O()
+    e.O(0, [4801, 8604, 1899, 379, 4236, 6870, 6609, 4293, 5810, 6891, 5886, 9182, 8481, 3434, 1378, 6788, 1382, 8756, 8441, 3794, 7358], () => e(e.s = 95331)), _N_E = e.O()
   }
 ]);
