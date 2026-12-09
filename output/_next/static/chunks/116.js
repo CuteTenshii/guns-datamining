@@ -421,7 +421,7 @@
             children: [(0, t.jsxs)("div", {
               className: o().share,
               children: [(0, t.jsx)("img", {
-                src: "https://assets.guns.lol/guns_logo_no_background_cropped.png",
+                src: "https://assets.guns.lol/guns_logo_no_background_cropped_xmas.png",
                 alt: ""
               }), (0, t.jsxs)("span", {
                 children: ["guns.lol/", s]
@@ -576,7 +576,7 @@
                 children: [(0, t.jsxs)("div", {
                   className: o().gunsLogo,
                   children: [(0, t.jsx)("img", {
-                    src: "https://assets.guns.lol/guns_logo_no_background_cropped.png",
+                    src: "https://assets.guns.lol/guns_logo_no_background_cropped_xmas.png",
                     alt: ""
                   }), (0, t.jsxs)("h1", {
                     children: ["guns", (0, t.jsx)("span", {

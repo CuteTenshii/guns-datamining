@@ -9,16 +9,16 @@
         s = r(12115),
         t = r(67361),
         l = r.n(t);
-      let n = (0, s.createContext)(null),
-        c = (0, s.createContext)(null),
+      let c = (0, s.createContext)(null),
+        n = (0, s.createContext)(null),
         i = (...e) => e.filter(Boolean).join(" "),
         d = () => {
-          let e = (0, s.useContext)(n);
+          let e = (0, s.useContext)(c);
           if (!e) throw Error("Accordion components must be used within <Accordion>");
           return e
         },
         f = () => {
-          let e = (0, s.useContext)(c);
+          let e = (0, s.useContext)(n);
           if (!e) throw Error("Accordion.Item subcomponents must be used within <Accordion.Item>");
           return e
         },
@@ -28,15 +28,15 @@
           value: a,
           defaultValue: r,
           multiple: t = !1,
-          onChange: c,
+          onChange: n,
           className: d = "",
           ...f
         }) => {
           let m = void 0 !== a,
             _ = m ? h(a, t) : null,
             [u, p] = (0, s.useState)(() => h(r, t)),
-            g = m ? _ : u,
-            b = (0, s.useCallback)(e => t ? Array.isArray(g) && g.includes(e) : g === e, [g, t]),
+            b = m ? _ : u,
+            g = (0, s.useCallback)(e => t ? Array.isArray(b) && b.includes(e) : b === e, [b, t]),
             x = (0, s.useCallback)(e => {
               let a = ((e, a, r) => {
                 if (r) {
@@ -44,16 +44,16 @@
                   return r.includes(a) ? r.filter(e => e !== a) : [...r, a]
                 }
                 return e === a ? null : a
-              })(g, e, t);
-              m || p(a), c?.(a)
-            }, [g, m, t, c]),
+              })(b, e, t);
+              m || p(a), n?.(a)
+            }, [b, m, t, n]),
             v = (0, s.useMemo)(() => ({
               multiple: t,
-              currentValue: g,
+              currentValue: b,
               toggleItem: x,
-              isItemActive: b
-            }), [t, g, x, b]);
-          return (0, o.jsx)(n.Provider, {
+              isItemActive: g
+            }), [t, b, x, g]);
+          return (0, o.jsx)(c.Provider, {
             value: v,
             children: (0, o.jsx)("div", {
               className: i(l().accordion, d),
@@ -68,17 +68,17 @@
             className: r = "",
             ...t
           }) => {
-            let n = d(),
+            let c = d(),
               f = (0, s.useId)(),
               h = (0, s.useRef)(`${f}-control`),
               m = (0, s.useRef)(`${f}-panel`),
-              _ = n.isItemActive(e),
+              _ = c.isItemActive(e),
               u = (0, s.useMemo)(() => ({
                 value: e,
                 controlIdRef: h,
                 panelIdRef: m
               }), [e]);
-            return (0, o.jsx)(c.Provider, {
+            return (0, o.jsx)(n.Provider, {
               value: u,
               children: (0, o.jsx)("div", {
                 ...t,
@@ -94,8 +94,8 @@
             onClick: r,
             disabled: s,
             id: t,
-            ...n
-          }, c) {
+            ...c
+          }, n) {
             let h = d(),
               m = f(),
               _ = t ?? m.controlIdRef.current;
@@ -103,9 +103,9 @@
             let u = h.isItemActive(m.value);
             return (0, o.jsx)("button", {
               type: "button",
-              ...n,
+              ...c,
               id: _,
-              ref: c,
+              ref: n,
               className: i(l().control, a),
               "data-active": u || void 0,
               disabled: s,
@@ -120,21 +120,21 @@
             className: a = "",
             id: r,
             ...t
-          }, n) {
-            let c = d(),
+          }, c) {
+            let n = d(),
               h = f(),
               m = r ?? h.panelIdRef.current;
             h.panelIdRef.current = m;
-            let _ = c.isItemActive(h.value),
+            let _ = n.isItemActive(h.value),
               u = (0, s.useRef)(null),
-              [p, g] = (0, s.useState)(0),
-              [b, x] = (0, s.useState)(!1);
+              [p, b] = (0, s.useState)(0),
+              [g, x] = (0, s.useState)(!1);
             (0, s.useEffect)(() => {
               let e = u.current;
               if (!e) return;
               let a = window,
                 r = () => {
-                  g(e.scrollHeight), x(!0)
+                  b(e.scrollHeight), x(!0)
                 };
               if (r(), void 0 !== a.ResizeObserver) {
                 let o = new a.ResizeObserver(r);
@@ -142,11 +142,11 @@
               }
               return a.addEventListener("resize", r), () => a.removeEventListener("resize", r)
             }, []);
-            let v = _ ? b && p > 0 ? `${p}px` : void 0 : "0px";
+            let v = _ ? g && p > 0 ? `${p}px` : void 0 : "0px";
             return (0, o.jsx)("div", {
               ...t,
               id: m,
-              ref: n,
+              ref: c,
               className: i(l().panel, a),
               "data-active": _ || void 0,
               children: (0, o.jsx)("div", {
@@ -156,7 +156,7 @@
                   overflow: "hidden",
                   maxHeight: v,
                   opacity: +!!_,
-                  transition: b ? "max-height 220ms cubic-bezier(0.4, 0, 0.2, 1), opacity 180ms ease" : void 0
+                  transition: g ? "max-height 220ms cubic-bezier(0.4, 0, 0.2, 1), opacity 180ms ease" : void 0
                 },
                 children: (0, o.jsx)("div", {
                   className: l().contentInner,
@@ -199,7 +199,12 @@
         lifetimeText: "GUNS__95-13c6f6f2-63d08707-3593bd0e",
         claimProfileWrapper: "GUNS__92-082b721a-fd3d4ca3-8430337f",
         claimProfileText: "GUNS__2d-da8b047c-8651e0f1-bcfefd46",
-        claimProfileBox: "GUNS__73-c1fc5bbd-2ecf6cf0-642ab41e"
+        claimProfileBox: "GUNS__73-c1fc5bbd-2ecf6cf0-642ab41e",
+        snowflakes: "GUNS__9d-d5e95f04-3bedab53-7b7dc4cd",
+        snowflake: "GUNS__25-0c4515f6-2afca9ee-a05e2142",
+        inner: "GUNS__db-faca01a4-3ba39f07-2061cb3f",
+        "snowflakes-shake": "GUNS__af-4d1c2e6b-5dfea5f7-da31ea7c",
+        "snowflakes-fall": "GUNS__d3-2aaacb3b-7c5729cd-c71c2679"
       }
     },
     66348: e => {
@@ -286,8 +291,8 @@
         s = r(66348),
         t = r.n(s),
         l = r(59791),
-        n = r.n(l),
-        c = r(54834),
+        c = r.n(l),
+        n = r(54834),
         i = r(12115),
         d = r(22834),
         f = r(66493),
@@ -337,18 +342,18 @@
             u((await e.json()).currentStatus)
           })()
         }, []);
-        let g = {
+        let b = {
           up: (0, o.jsx)("span", {
             className: t().statusUp,
-            children: c.A.statusDot
+            children: n.A.statusDot
           }),
           down: (0, o.jsx)("span", {
             className: t().statusDown,
-            children: c.A.statusDot
+            children: n.A.statusDot
           }),
           partial: (0, o.jsx)("span", {
             className: t().statusPartial,
-            children: c.A.statusDot
+            children: n.A.statusDot
           })
         };
         return (0, o.jsxs)("div", {
@@ -377,11 +382,11 @@
                   }), (0, o.jsxs)("div", {
                     className: t().gunsBannerButtons,
                     children: [(0, o.jsx)("div", {
-                      className: n().inputContainerWrapper,
+                      className: c().inputContainerWrapper,
                       children: (0, o.jsxs)("div", {
-                        className: `${n().inputWrapperDiv} ${n().inputWrapperURL}`,
+                        className: `${c().inputWrapperDiv} ${c().inputWrapperURL}`,
                         children: [(0, o.jsx)("span", {
-                          className: `${n().inputWrapperSpan}`,
+                          className: `${c().inputWrapperSpan}`,
                           style: {
                             position: "absolute"
                           },
@@ -396,12 +401,12 @@
                           },
                           type: "text",
                           placeholder: a("common.footer.banner.claim_input_placeholder"),
-                          className: n().inputWrapperInput
+                          className: c().inputWrapperInput
                         })]
                       })
                     }), (0, o.jsx)(h.A, {
                       href: `/register?claim=${s}&ref=guns_footer_banner`,
-                      className: `${n().claimNow}`,
+                      className: `${c().claimNow}`,
                       children: a("common.footer.banner.claim_now_text")
                     })]
                   })]
@@ -420,7 +425,7 @@
                       children: [(0, o.jsxs)("div", {
                         className: t().logoFooter,
                         children: [(0, o.jsx)("img", {
-                          src: "https://assets.guns.lol/guns_logo_no_background_cropped.png",
+                          src: "https://assets.guns.lol/guns_logo_no_background_cropped_xmas.png",
                           alt: ""
                         }), (0, o.jsxs)("h1", {
                           children: ["guns", (0, o.jsx)("span", {
@@ -432,7 +437,7 @@
                         target: "_blank",
                         children: (0, o.jsxs)("span", {
                           className: t().systemStatus,
-                          children: [g[_], " ", a("common.footer.banner.system_status_text")]
+                          children: [b[_], " ", a("common.footer.banner.system_status_text")]
                         })
                       })]
                     }), (0, o.jsx)("span", {
@@ -563,19 +568,19 @@
                     children: [(0, o.jsx)("a", {
                       href: "https://discord.gg/guns",
                       target: "_blank",
-                      children: c.A.discord
+                      children: n.A.discord
                     }), (0, o.jsx)("a", {
                       href: "https://tiktok.com/@guns.lol",
                       target: "_blank",
-                      children: c.A.tiktok
+                      children: n.A.tiktok
                     }), (0, o.jsx)("a", {
                       href: "https://x.com/gunsdotlol",
                       target: "_blank",
-                      children: c.A.x
+                      children: n.A.x
                     }), (0, o.jsx)("a", {
                       href: "https://t.me/gunsbio",
                       target: "_blank",
-                      children: c.A.telegram
+                      children: n.A.telegram
                     })]
                   })]
                 })]
@@ -586,8 +591,8 @@
       }
       var u = r(87974),
         p = r(3434),
-        g = r(81576),
-        b = r(55454);
+        b = r(81576),
+        g = r(55454);
 
       function x({
         data: e
@@ -596,7 +601,7 @@
           r = !!a,
           s = "string" == typeof e?.session?.username ? e.session.username : "",
           l = s.trim().charAt(0).toUpperCase() || "?",
-          [n, c] = (0, i.useState)(!1),
+          [c, n] = (0, i.useState)(!1),
           [d, h] = (0, i.useState)(""),
           [_, x] = (0, i.useState)(r),
           [v, N] = (0, i.useState)(!1),
@@ -696,7 +701,7 @@
             children: [(0, o.jsxs)("a", {
               href: "/account",
               className: t().mobileProfileIdentity,
-              onClick: () => c(!1),
+              onClick: () => n(!1),
               children: [(0, o.jsx)("span", {
                 className: t().mobileProfileTitle,
                 children: A("common.header.navigation.dashboard")
@@ -710,7 +715,7 @@
                 className: t().mobileProfileAction,
                 target: s ? "_blank" : void 0,
                 rel: s ? "noreferrer" : void 0,
-                onClick: () => c(!1),
+                onClick: () => n(!1),
                 children: [p.A.externalLink, A("dashboard.navigation.quick_links.my_page")]
               }), (0, o.jsx)("button", {
                 type: "button",
@@ -722,7 +727,7 @@
               }), (0, o.jsx)("a", {
                 href: "/logout",
                 className: `${t().mobileProfileAction} ${t().profileLogout}`,
-                onClick: () => c(!1),
+                onClick: () => n(!1),
                 children: p.A.logout
               })]
             })]
@@ -741,11 +746,11 @@
           }
         }, [r]);
         let H = (0, i.useRef)(S),
-          P = [t().header, n ? t().active : "", S ? t().forceMobileNav : ""].filter(Boolean).join(" ");
+          P = [t().header, c ? t().active : "", S ? t().forceMobileNav : ""].filter(Boolean).join(" ");
         return (0, i.useEffect)(() => {
-          H.current && !S && c(!1), H.current = S
+          H.current && !S && n(!1), H.current = S
         }, [S]), (0, o.jsxs)("header", {
-          className: `${t().headerWrapper} ${n?t().headerWrapperActive:""}`,
+          className: `${t().headerWrapper} ${c?t().headerWrapperActive:""}`,
           children: [(0, o.jsxs)("div", {
             className: P,
             children: [(0, o.jsx)("div", {
@@ -757,7 +762,7 @@
               children: (0, o.jsxs)("div", {
                 className: t().logo,
                 children: [(0, o.jsx)("img", {
-                  src: "https://assets.guns.lol/guns_logo_no_background_cropped.png",
+                  src: "https://assets.guns.lol/guns_logo_no_background_cropped_xmas.png",
                   alt: "guns.lol logo"
                 }), (0, o.jsxs)("h1", {
                   children: ["guns", (0, o.jsx)("span", {
@@ -768,13 +773,13 @@
             }), (0, o.jsxs)("nav", {
               className: M,
               ref: k,
-              children: [y.map(B), L.map(B), r && (0, o.jsxs)(g.Ay, {
+              children: [y.map(B), L.map(B), r && (0, o.jsxs)(b.Ay, {
                 className: t().profileMenu,
                 width: 210,
                 position: "bottom",
                 opened: v,
                 onOpenChange: N,
-                children: [(0, o.jsx)(g.Ay.Target, {
+                children: [(0, o.jsx)(b.Ay.Target, {
                   children: (0, o.jsxs)("button", {
                     type: "button",
                     className: t().profileTrigger,
@@ -785,7 +790,7 @@
                       className: t().profileChevron
                     })]
                   })
-                }), (0, o.jsxs)(g.Ay.Dropdown, {
+                }), (0, o.jsxs)(b.Ay.Dropdown, {
                   className: t().profileDropdown,
                   children: [(0, o.jsxs)("div", {
                     className: t().profileDropdownIdentity,
@@ -800,10 +805,10 @@
               })]
             }), (0, o.jsx)("span", {
               className: t().mobileMenuButton,
-              onClick: () => c(e => !e),
+              onClick: () => n(e => !e),
               children: u.A.hamburger
             }), (0, o.jsxs)("div", {
-              className: `${t().mobileNavigation} ${n?t().mobileNavigationOpen:""}`,
+              className: `${t().mobileNavigation} ${c?t().mobileNavigationOpen:""}`,
               children: [(0, o.jsx)("div", {
                 className: t().mobileNavGroup,
                 children: y.map(B)
@@ -815,7 +820,7 @@
                 }), L.map(B), r && Z]
               })]
             })]
-          }), (0, o.jsx)(b.A, {
+          }), (0, o.jsx)(g.A, {
             opened: j,
             onClose: () => w(!1)
           })]

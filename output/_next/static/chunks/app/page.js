@@ -10,11 +10,11 @@
         KH: () => r,
         YL: () => c,
         Yi: () => n,
-        dd: () => l,
+        dd: () => t,
         gP: () => m,
         o3: () => o,
         q9: () => a,
-        wH: () => t
+        wH: () => l
       });
       let a = {
           free: 0,
@@ -45,10 +45,10 @@
         r = 5,
         c = 200;
 
-      function t(e) {
+      function l(e) {
         return !Number.isInteger(e) || e < r || e > c ? null : (100 * Math.ceil((e <= 10 ? 100 * e - 1 : e <= 25 ? 999 + Math.round(1e3 / 15 * (e - 10)) : e <= 50 ? 1999 + (e - 25) * 60 : 3499 + (e - 50) * 50) / 100) - 1) / 100
       }
-      let l = 15;
+      let t = 15;
 
       function d(e) {
         return `${e.toFixed(2).replace(/\.00$/,"").replace(".",",")}€`
@@ -77,14 +77,14 @@
     76436: (e, s, i) => {
       "use strict";
       i.d(s, {
-        default: () => j
+        default: () => g
       });
       var a = i(95155),
         n = i(59791),
         r = i.n(n),
         c = i(81382),
-        t = i(87974),
-        l = i(12115),
+        l = i(87974),
+        t = i(12115),
         d = i(60884);
       let m = ({
         children: e,
@@ -116,31 +116,106 @@
       var o = i(86278),
         p = i.n(o),
         h = i(34023),
-        u = i(81934),
-        x = i(86891),
-        g = i(61836);
+        x = i(81934),
+        u = i(86891),
+        j = i(61836);
 
-      function j({
+      function g({
         data: e
       }) {
         let s = e.statsData,
           i = e.tokenData,
-          n = (0, x.kj)(),
-          [d, o] = (0, l.useState)(""),
-          [j, f] = (0, l.useState)(null),
-          _ = (1e4 * Math.round(s.users / 1e4)).toLocaleString("en-US"),
-          N = (1e5 * Math.round(s.views / 1e5)).toLocaleString("en-US"),
-          v = (1e4 * Math.round(s.uploads / 1e4)).toLocaleString("en-US"),
-          b = (100 * Math.round(s.premium / 100)).toLocaleString("en-US"),
-          k = j && j < 768 ? .3 : .6;
-        return (0, l.useEffect)(() => {
+          n = (0, u.kj)(),
+          [d, o] = (0, t.useState)(""),
+          [g, f] = (0, t.useState)(null),
+          N = (1e4 * Math.round(s.users / 1e4)).toLocaleString("en-US"),
+          v = (1e5 * Math.round(s.views / 1e5)).toLocaleString("en-US"),
+          _ = (1e4 * Math.round(s.uploads / 1e4)).toLocaleString("en-US"),
+          k = (100 * Math.round(s.premium / 100)).toLocaleString("en-US"),
+          b = g && g < 768 ? .3 : .6;
+        return (0, t.useEffect)(() => {
           document.querySelectorAll(`.${r().elementAnimation}`).forEach((e, s) => {
             setTimeout(() => {
               e.classList.add(r().expandAnimation)
             }, 350 + 300 * s)
           }), f(window.innerWidth)
-        }, []), (0, a.jsx)(a.Fragment, {
-          children: (0, a.jsxs)(c.default, {
+        }, []), (0, a.jsxs)(a.Fragment, {
+          children: [(0, a.jsxs)("div", {
+            className: r().snowflakes,
+            children: [(0, a.jsx)("div", {
+              className: r().snowflake,
+              children: (0, a.jsx)("div", {
+                className: r().inner,
+                children: "❅"
+              })
+            }), (0, a.jsx)("div", {
+              className: r().snowflake,
+              children: (0, a.jsx)("div", {
+                className: r().inner,
+                children: "❅"
+              })
+            }), (0, a.jsx)("div", {
+              className: r().snowflake,
+              children: (0, a.jsx)("div", {
+                className: r().inner,
+                children: "❅"
+              })
+            }), (0, a.jsx)("div", {
+              className: r().snowflake,
+              children: (0, a.jsx)("div", {
+                className: r().inner,
+                children: "❅"
+              })
+            }), (0, a.jsx)("div", {
+              className: r().snowflake,
+              children: (0, a.jsx)("div", {
+                className: r().inner,
+                children: "❅"
+              })
+            }), (0, a.jsx)("div", {
+              className: r().snowflake,
+              children: (0, a.jsx)("div", {
+                className: r().inner,
+                children: "❅"
+              })
+            }), (0, a.jsx)("div", {
+              className: r().snowflake,
+              children: (0, a.jsx)("div", {
+                className: r().inner,
+                children: "❅"
+              })
+            }), (0, a.jsx)("div", {
+              className: r().snowflake,
+              children: (0, a.jsx)("div", {
+                className: r().inner,
+                children: "❅"
+              })
+            }), (0, a.jsx)("div", {
+              className: r().snowflake,
+              children: (0, a.jsx)("div", {
+                className: r().inner,
+                children: "❅"
+              })
+            }), (0, a.jsx)("div", {
+              className: r().snowflake,
+              children: (0, a.jsx)("div", {
+                className: r().inner,
+                children: "❅"
+              })
+            }), (0, a.jsx)("div", {
+              className: r().snowflake,
+              children: (0, a.jsx)("div", {
+                className: r().inner,
+                children: "❅"
+              })
+            }), (0, a.jsx)("div", {
+              className: r().snowflake,
+              children: (0, a.jsx)("div", {
+                className: r().inner,
+                children: "❅"
+              })
+            })]
+          }), (0, a.jsxs)(c.default, {
             data: i,
             statsData: s,
             children: [(0, a.jsx)("div", {
@@ -163,11 +238,11 @@
                     })]
                   }), (0, a.jsxs)("div", {
                     className: r().heroButtons,
-                    children: [(0, a.jsx)(u.A, {
+                    children: [(0, a.jsx)(x.A, {
                       href: "/register?ref=landing_page_hero",
                       className: `${r().registerButton}`,
                       children: n("landing.hero.sign_up")
-                    }), (0, a.jsx)(u.A, {
+                    }), (0, a.jsx)(x.A, {
                       href: "/pricing",
                       className: `${r().pricingButton}`,
                       children: n("landing.hero.view_pricing")
@@ -185,7 +260,7 @@
                 })]
               })
             }), (0, a.jsx)(m, {
-              amount: k,
+              amount: b,
               children: (0, a.jsxs)("div", {
                 className: `${r().statisticsShowcase} ${r().elementAnimation}`,
                 children: [(0, a.jsxs)("div", {
@@ -193,7 +268,7 @@
                   children: [(0, a.jsx)("h1", {
                     children: n("landing.stats.title", {
                       users: (0, a.jsx)("span", {
-                        children: _
+                        children: N
                       })
                     })
                   }), (0, a.jsx)("h3", {
@@ -205,11 +280,21 @@
                       children: [(0, a.jsxs)("div", {
                         className: r().boxWrapper,
                         children: [(0, a.jsxs)("h1", {
-                          children: [N, "+"]
+                          children: [v, "+"]
                         }), (0, a.jsx)("span", {
                           children: n("landing.stats.profile_views")
                         })]
-                      }), t.A.profileViews]
+                      }), l.A.profileViews]
+                    }), (0, a.jsxs)("div", {
+                      className: r().statisticBox,
+                      children: [(0, a.jsxs)("div", {
+                        className: r().boxWrapper,
+                        children: [(0, a.jsxs)("h1", {
+                          children: [N, "+"]
+                        }), (0, a.jsx)("span", {
+                          children: n("landing.stats.users")
+                        })]
+                      }), l.A.users]
                     }), (0, a.jsxs)("div", {
                       className: r().statisticBox,
                       children: [(0, a.jsxs)("div", {
@@ -217,29 +302,19 @@
                         children: [(0, a.jsxs)("h1", {
                           children: [_, "+"]
                         }), (0, a.jsx)("span", {
-                          children: n("landing.stats.users")
-                        })]
-                      }), t.A.users]
-                    }), (0, a.jsxs)("div", {
-                      className: r().statisticBox,
-                      children: [(0, a.jsxs)("div", {
-                        className: r().boxWrapper,
-                        children: [(0, a.jsxs)("h1", {
-                          children: [v, "+"]
-                        }), (0, a.jsx)("span", {
                           children: n("landing.stats.file_uploads")
                         })]
-                      }), t.A.fileUploads]
+                      }), l.A.fileUploads]
                     }), (0, a.jsxs)("div", {
                       className: r().statisticBox,
                       children: [(0, a.jsxs)("div", {
                         className: r().boxWrapper,
                         children: [(0, a.jsxs)("h1", {
-                          children: [b, "+"]
+                          children: [k, "+"]
                         }), (0, a.jsx)("span", {
                           children: n("landing.stats.subscribers")
                         })]
-                      }), t.A.subscribers]
+                      }), l.A.subscribers]
                     })]
                   })]
                 }), (0, a.jsxs)("div", {
@@ -269,7 +344,7 @@
                           className: `${r().inputWrapperInput}`
                         })]
                       })
-                    }), (0, a.jsx)(u.A, {
+                    }), (0, a.jsx)(x.A, {
                       href: `/register?claim=${d}&ref=landing_page`,
                       className: `${r().claimNow}`,
                       children: n("landing.stats.claim_now_text")
@@ -278,14 +353,14 @@
                 })]
               })
             }), (0, a.jsx)(m, {
-              amount: k,
+              amount: b,
               children: (0, a.jsxs)("div", {
                 className: r().premiumShowcase,
                 children: [(0, a.jsx)("h1", {
                   className: r().premiumHeadingText,
                   children: n("landing.pricing.title", {
                     subscribers: (0, a.jsxs)("span", {
-                      children: [b, "+"]
+                      children: [k, "+"]
                     })
                   })
                 }), (0, a.jsxs)("div", {
@@ -298,7 +373,7 @@
                     }), (0, a.jsx)("div", {
                       className: p().price,
                       children: (0, a.jsxs)("h1", {
-                        children: [(0, g.$g)(g.q9.free), (0, a.jsxs)("span", {
+                        children: [(0, j.$g)(j.q9.free), (0, a.jsxs)("span", {
                           children: ["/", n("common.pricing.lifetime_text")]
                         })]
                       })
@@ -315,7 +390,7 @@
                       }), (0, a.jsxs)("span", {
                         children: [h.A.checkmark, " ", n("common.pricing.free_plan.features.add_your_socials")]
                       })]
-                    }), (0, a.jsx)(u.A, {
+                    }), (0, a.jsx)(x.A, {
                       className: p().purchaseButton,
                       href: "/register?ref=landing_page_pricing",
                       children: n("common.pricing.free_plan.button")
@@ -328,7 +403,7 @@
                     }), (0, a.jsxs)("div", {
                       className: p().price,
                       children: [(0, a.jsxs)("h1", {
-                        children: [(0, g.$g)(g.q9.premium), (0, a.jsxs)("span", {
+                        children: [(0, j.$g)(j.q9.premium), (0, a.jsxs)("span", {
                           children: ["/", n("common.pricing.lifetime_text")]
                         })]
                       }), (0, a.jsx)("span", {
@@ -354,7 +429,7 @@
                       }), (0, a.jsxs)("span", {
                         children: [h.A.checkmark, " ", n("common.pricing.premium_plan.features.metadata_seo_customization")]
                       })]
-                    }), (0, a.jsx)(u.A, {
+                    }), (0, a.jsx)(x.A, {
                       className: p().purchaseButton,
                       href: "/pricing",
                       style: {
@@ -372,7 +447,7 @@
                 })]
               })
             })]
-          })
+          })]
         })
       }
     }

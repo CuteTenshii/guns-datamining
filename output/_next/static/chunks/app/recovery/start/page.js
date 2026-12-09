@@ -257,7 +257,7 @@
                 href: "/",
                 className: s().brandLink,
                 children: (0, c.jsx)("img", {
-                  src: "https://assets.guns.lol/guns_logo_no_background_cropped.png",
+                  src: "https://assets.guns.lol/guns_logo_no_background_cropped_xmas.png",
                   alt: "guns.lol",
                   className: s().brandLogo
                 })

@@ -26,16 +26,16 @@
         let i = (0, c.kj)(),
           m = (0, c.VJ)(),
           h = (0, t.PD)((s, e) => i(s, e)),
-          j = (0, t.i0)(e, h);
-        if (!j) return null;
-        let x = `/compare/${j.slug}`,
-          u = `https://guns.lol${m(x)}`,
-          g = i(`metadata.comparisons.services.${j.slug}.description`),
+          x = (0, t.i0)(e, h);
+        if (!x) return null;
+        let j = `/compare/${x.slug}`,
+          u = `https://guns.lol${m(j)}`,
+          g = i(`metadata.comparisons.services.${x.slug}.description`),
           N = [{
             "@context": "https://schema.org",
             "@type": "Article",
             headline: i("comparisons.detail.structured_data_headline", {
-              name: j.name
+              name: x.name
             }),
             description: g,
             dateModified: "2026-08-10",
@@ -51,7 +51,7 @@
               name: "guns.lol",
               logo: {
                 "@type": "ImageObject",
-                url: "https://assets.guns.lol/guns_logo_no_background_cropped.png"
+                url: "https://assets.guns.lol/guns_logo_no_background_cropped_xmas.png"
               }
             }
           }, {
@@ -71,7 +71,7 @@
               "@type": "ListItem",
               position: 3,
               name: i("comparisons.hub.structured_data_item_name", {
-                name: j.name
+                name: x.name
               }),
               item: u
             }]
@@ -103,17 +103,17 @@
                     className: p().heroVs,
                     children: i("comparisons.vs")
                   }), (0, a.jsx)(o.M, {
-                    comparison: j
+                    comparison: x
                   })]
                 }), (0, a.jsx)("h1", {
-                  children: j.headline
+                  children: x.headline
                 }), (0, a.jsx)("p", {
-                  children: j.summary
+                  children: x.summary
                 }), (0, a.jsxs)("div", {
                   className: p().heroActions,
                   children: [(0, a.jsxs)(r.A, {
                     className: p().primaryButton,
-                    href: `/register?ref=compare_${j.slug}`,
+                    href: `/register?ref=compare_${x.slug}`,
                     children: [i("comparisons.detail.hero.create_profile"), " ", (0, a.jsx)("span", {
                       children: "→"
                     })]
@@ -154,22 +154,22 @@
                 }), (0, a.jsxs)("div", {
                   className: p().priceSnapshot,
                   style: {
-                    "--competitor-accent": j.accent
+                    "--competitor-accent": x.accent
                   },
                   children: [(0, a.jsx)("div", {
                     className: p().priceCardHeader,
                     children: (0, a.jsx)(o.M, {
-                      comparison: j,
+                      comparison: x,
                       compact: !0
                     })
                   }), (0, a.jsx)("span", {
                     className: p().snapshotPrice,
-                    children: j.competitorPrice
+                    children: x.competitorPrice
                   }), (0, a.jsx)("span", {
                     children: i("comparisons.detail.pricing.paid_plans")
                   }), (0, a.jsx)("span", {
                     className: p().priceNote,
-                    children: j.competitorPriceNote
+                    children: x.competitorPriceNote
                   })]
                 })]
               }), (0, a.jsxs)("div", {
@@ -181,7 +181,7 @@
                     children: i("comparisons.detail.table.title")
                   }), (0, a.jsx)("p", {
                     children: i("comparisons.detail.table.description", {
-                      name: j.name
+                      name: x.name
                     })
                   })]
                 }), (0, a.jsx)("div", {
@@ -198,13 +198,13 @@
                           })
                         }), (0, a.jsx)("th", {
                           children: (0, a.jsx)(o.M, {
-                            comparison: j,
+                            comparison: x,
                             compact: !0
                           })
                         })]
                       })
                     }), (0, a.jsx)("tbody", {
-                      children: j.rows.map(s => (0, a.jsxs)("tr", {
+                      children: x.rows.map(s => (0, a.jsxs)("tr", {
                         children: [(0, a.jsx)("th", {
                           scope: "row",
                           children: s.label
@@ -217,16 +217,16 @@
                           children: [(0, a.jsx)("span", {
                             className: p().tableDot,
                             style: {
-                              background: j.accent
+                              background: x.accent
                             }
                           }), s.competitor]
                         })]
                       }, s.label))
                     })]
                   })
-                }), j.rows.some(s => s.note) && (0, a.jsx)("div", {
+                }), x.rows.some(s => s.note) && (0, a.jsx)("div", {
                   className: p().tableNotes,
-                  children: j.rows.filter(s => s.note).map(s => (0, a.jsxs)("p", {
+                  children: x.rows.filter(s => s.note).map(s => (0, a.jsxs)("p", {
                     children: [(0, a.jsxs)("span", {
                       className: p().tableNoteLabel,
                       children: [s.label, ":"]
@@ -242,14 +242,14 @@
                   }), (0, a.jsx)("p", {
                     children: i("comparisons.detail.reasons.description")
                   }), (0, a.jsxs)(r.A, {
-                    href: `/register?ref=compare_${j.slug}_reasons`,
+                    href: `/register?ref=compare_${x.slug}_reasons`,
                     children: [i("comparisons.detail.reasons.action"), " ", (0, a.jsx)("span", {
                       children: "→"
                     })]
                   })]
                 }), (0, a.jsx)("div", {
                   className: p().reasonList,
-                  children: j.gunsReasons.map(s => (0, a.jsxs)("div", {
+                  children: x.gunsReasons.map(s => (0, a.jsxs)("div", {
                     className: p().reasonItem,
                     children: [(0, a.jsx)("span", {
                       children: "✓"
@@ -281,7 +281,7 @@
                       children: i("comparisons.detail.decision.guns_title")
                     }), (0, a.jsx)("div", {
                       className: p().decisionList,
-                      children: j.chooseGunsWhen.map(s => (0, a.jsx)("div", {
+                      children: x.chooseGunsWhen.map(s => (0, a.jsx)("div", {
                         className: p().decisionItem,
                         children: s
                       }, s))
@@ -294,23 +294,23 @@
                   }), (0, a.jsxs)("div", {
                     className: p().decisionCard,
                     style: {
-                      "--competitor-accent": j.accent
+                      "--competitor-accent": x.accent
                     },
                     children: [(0, a.jsx)(o.M, {
-                      comparison: j,
+                      comparison: x,
                       compact: !0
                     }), (0, a.jsx)("h3", {
                       children: i("comparisons.detail.decision.competitor_title", {
-                        name: j.name
+                        name: x.name
                       })
                     }), (0, a.jsx)("div", {
                       className: p().decisionList,
-                      children: j.chooseCompetitorWhen.map(s => (0, a.jsx)("div", {
+                      children: x.chooseCompetitorWhen.map(s => (0, a.jsx)("div", {
                         className: p().decisionItem,
                         children: s
                       }, s))
                     }), (0, a.jsxs)("a", {
-                      href: j.sources[0].url,
+                      href: x.sources[0].url,
                       target: "_blank",
                       rel: "noreferrer nofollow",
                       children: [i("comparisons.detail.decision.visit_official_site"), " ", (0, a.jsx)("span", {
@@ -326,7 +326,7 @@
                 }), (0, a.jsx)("div", {
                   children: h.filter(({
                     slug: s
-                  }) => s !== j.slug).map(s => (0, a.jsxs)(r.A, {
+                  }) => s !== x.slug).map(s => (0, a.jsxs)(r.A, {
                     href: `/compare/${s.slug}`,
                     children: [(0, a.jsx)("span", {
                       children: i("comparisons.detail.more.item_prefix")
@@ -342,7 +342,7 @@
                   className: p().sourceLinks,
                   children: [(0, a.jsx)("span", {
                     children: i("comparisons.detail.sources")
-                  }), j.sources.map(s => (0, a.jsxs)("a", {
+                  }), x.sources.map(s => (0, a.jsxs)("a", {
                     href: s.url,
                     target: "_blank",
                     rel: "noreferrer nofollow",

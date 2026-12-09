@@ -1490,3 +1490,156 @@ html.rtl .GUNS__cb-1d3ba140-c368c53f-01467a29 {
 .GUNS__73-c1fc5bbd-2ecf6cf0-642ab41e input {
   padding-left: 83px !important
 }
+
+.GUNS__9d-d5e95f04-3bedab53-7b7dc4cd {
+  color: #fff
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142 {
+  color: inherit;
+  font-size: 1em;
+  font-family: Arial, sans-serif;
+  text-shadow: 0 0 5px #000
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142,
+.GUNS__25-0c4515f6-2afca9ee-a05e2142 .GUNS__db-faca01a4-3ba39f07-2061cb3f {
+  animation-iteration-count: infinite;
+  animation-play-state: running
+}
+
+@keyframes GUNS__d3-2aaacb3b-7c5729cd-c71c2679 {
+  0% {
+    transform: translateY(0)
+  }
+
+  to {
+    transform: translateY(110vh)
+  }
+}
+
+@keyframes GUNS__af-4d1c2e6b-5dfea5f7-da31ea7c {
+
+  0%,
+  to {
+    transform: translateX(0)
+  }
+
+  50% {
+    transform: translateX(80px)
+  }
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142 {
+  position: fixed;
+  top: -10%;
+  z-index: 9999;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  animation-name: GUNS__af-4d1c2e6b-5dfea5f7-da31ea7c;
+  animation-duration: 3s;
+  animation-timing-function: ease-in-out
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142 .GUNS__db-faca01a4-3ba39f07-2061cb3f {
+  animation-duration: 10s;
+  animation-name: GUNS__d3-2aaacb3b-7c5729cd-c71c2679;
+  animation-timing-function: linear
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(0) {
+  left: 1%;
+  animation-delay: 0s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(0) .GUNS__db-faca01a4-3ba39f07-2061cb3f {
+  animation-delay: 0s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:first-of-type {
+  left: 10%;
+  animation-delay: 1s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:first-of-type .GUNS__db-faca01a4-3ba39f07-2061cb3f,
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(8) .GUNS__db-faca01a4-3ba39f07-2061cb3f {
+  animation-delay: 1s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(2) {
+  left: 20%;
+  animation-delay: .5s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(2) .GUNS__db-faca01a4-3ba39f07-2061cb3f,
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(6) .GUNS__db-faca01a4-3ba39f07-2061cb3f {
+  animation-delay: 6s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(3) {
+  left: 30%;
+  animation-delay: 2s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(11) .GUNS__db-faca01a4-3ba39f07-2061cb3f,
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(3) .GUNS__db-faca01a4-3ba39f07-2061cb3f {
+  animation-delay: 4s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(4) {
+  left: 40%;
+  animation-delay: 2s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(10) .GUNS__db-faca01a4-3ba39f07-2061cb3f,
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(4) .GUNS__db-faca01a4-3ba39f07-2061cb3f {
+  animation-delay: 2s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(5) {
+  left: 50%;
+  animation-delay: 3s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(5) .GUNS__db-faca01a4-3ba39f07-2061cb3f {
+  animation-delay: 8s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(6) {
+  left: 60%;
+  animation-delay: 2s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(7) {
+  left: 70%;
+  animation-delay: 1s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(7) .GUNS__db-faca01a4-3ba39f07-2061cb3f {
+  animation-delay: 2.5s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(8) {
+  left: 80%;
+  animation-delay: 0s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(9) {
+  left: 90%;
+  animation-delay: 1.5s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(9) .GUNS__db-faca01a4-3ba39f07-2061cb3f {
+  animation-delay: 3s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(10) {
+  left: 25%;
+  animation-delay: 0s
+}
+
+.GUNS__25-0c4515f6-2afca9ee-a05e2142:nth-of-type(11) {
+  left: 65%;
+  animation-delay: 2.5s
+}

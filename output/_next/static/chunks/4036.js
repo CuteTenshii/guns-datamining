@@ -209,7 +209,7 @@
                 }), (0, s.jsx)("div", {
                   className: g().embedImage,
                   children: (0, s.jsx)("img", {
-                    src: "https://assets.guns.lol/guns_logo_no_background_cropped.png",
+                    src: "https://assets.guns.lol/guns_logo_no_background_cropped_xmas.png",
                     alt: "Logo"
                   })
                 }), _ && (0, s.jsx)("div", {

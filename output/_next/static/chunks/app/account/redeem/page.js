@@ -199,7 +199,7 @@
                   className: `${o().selection} ${"guns_premium"===_?o().selected:""}`,
                   onClick: () => g("guns_premium"),
                   children: [(0, s.jsx)("img", {
-                    src: "https://assets.guns.lol/guns_logo_no_background_cropped.png",
+                    src: "https://assets.guns.lol/guns_logo_no_background_cropped_xmas.png",
                     alt: ""
                   }), (0, s.jsx)("h1", {
                     children: e("dashboard.account.redeem.premium_product")
