@@ -160,7 +160,7 @@
           let r = x(),
             t = e.route ?? window.location.pathname,
             n = I(t ?? "/"),
-            o = j("undefined" != typeof navigator ? navigator.userAgent ?? null : null),
+            o = j("u" > typeof navigator ? navigator.userAgent ?? null : null),
             a = e.viewport ?? {
               width: window.innerWidth,
               height: window.innerHeight
@@ -231,10 +231,10 @@
       }) {
         let r = (0, u.kj)(),
           [t, a] = (0, o.useState)(null),
-          [s, m] = (0, o.useState)(null),
-          f = (0, o.useRef)(!1);
+          [s, f] = (0, o.useState)(null),
+          p = (0, o.useRef)(!1);
         return (0, o.useEffect)(() => {
-          f.current || (f.current = !0, (0, c.s)({
+          p.current || (p.current = !0, (0, c.s)({
             message: e?.message ?? "Global error boundary triggered",
             name: e?.name ?? "GlobalErrorBoundary",
             stack: e?.stack ?? null,
@@ -249,7 +249,7 @@
             eventId: e,
             errorId: r
           }) => {
-            e && a(e), r && m(r)
+            e && a(e), r && f(r)
           }))
         }, [e]), (0, n.jsxs)("div", {
           className: i().containerWrapper,
@@ -320,6 +320,6 @@
     }
   },
   e => {
-    e.O(0, [7020, 379, 6773, 6891, 5886, 8441, 3794, 7358], () => e(e.s = 48219)), _N_E = e.O()
+    e.O(0, [7020, 1901, 6773, 6891, 5886, 8441, 3794, 7358], () => e(e.s = 48219)), _N_E = e.O()
   }
 ]);

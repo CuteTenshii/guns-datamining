@@ -383,7 +383,7 @@
               this.startEvent && i && i(t, o), s && s(t, o)
             }, !(0, E.Mc)(t)) return;
           this.dragSnapToOrigin = n, this.handlers = e, this.transformPagePoint = i, this.contextWindow = s || window;
-          const o = B(j(t), this.transformPagePoint),
+          let o = B(j(t), this.transformPagePoint),
             {
               point: r
             } = o,
@@ -394,7 +394,7 @@
             ...r,
             timestamp: a
           }];
-          const {
+          let {
             onSessionStart: l
           } = e;
           l && l(t, F(o, this.history)), this.removeListeners = (0, k.F)(L(this.contextWindow, "pointermove", this.handlePointerMove), L(this.contextWindow, "pointerup", this.handlePointerUp), L(this.contextWindow, "pointercancel", this.handlePointerUp))
@@ -427,30 +427,30 @@
           point: t,
           delta: U(t, O(e)),
           offset: U(t, e[0]),
-          velocity: function(t, e) {
+          velocity: function(t) {
             if (t.length < 2) return {
               x: 0,
               y: 0
             };
-            let i = t.length - 1,
-              s = null,
-              n = O(t);
-            for (; i >= 0 && (s = t[i], !(n.timestamp - s.timestamp > (0, R.f)(.1)));) i--;
-            if (!s) return {
+            let e = t.length - 1,
+              i = null,
+              s = O(t);
+            for (; e >= 0 && (i = t[e], !(s.timestamp - i.timestamp > (0, R.f)(.1)));) e--;
+            if (!i) return {
               x: 0,
               y: 0
             };
-            let o = (0, R.X)(n.timestamp - s.timestamp);
-            if (0 === o) return {
+            let n = (0, R.X)(s.timestamp - i.timestamp);
+            if (0 === n) return {
               x: 0,
               y: 0
             };
-            let r = {
-              x: (n.x - s.x) / o,
-              y: (n.y - s.y) / o
+            let o = {
+              x: (s.x - i.x) / n,
+              y: (s.y - i.y) / n
             };
-            return r.x === 1 / 0 && (r.x = 0), r.y === 1 / 0 && (r.y = 0), r
-          }(e, .1)
+            return 1 / 0 === o.x && (o.x = 0), 1 / 0 === o.y && (o.y = 0), o
+          }(e)
         }
       }
 
@@ -1210,7 +1210,7 @@
           resolvedTargetDeltas: 0,
           recalculatedProjection: 0
         },
-        es = "undefined" != typeof window && void 0 !== window.MotionDebug,
+        es = "u" > typeof window && void 0 !== window.MotionDebug,
         en = ["", "X", "Y", "Z"],
         eo = {
           visibility: "hidden"
@@ -1270,7 +1270,7 @@
                   timestamp: i
                 }) => {
                   let n = i - t;
-                  n >= 250 && ((0, b.WG)(e), s(n - 250))
+                  n >= 250 && ((0, b.WG)(e), s())
                 }, b.Gt.read(e, !0), i = () => (0, b.WG)(e), ty.hasAnimatedSinceResize && (ty.hasAnimatedSinceResize = !1, this.nodes.forEach(eg))
               })
             }
@@ -1899,7 +1899,7 @@
           duration: .45,
           ease: [.4, 0, .1, 1]
         },
-        eE = t => "undefined" != typeof navigator && navigator.userAgent && navigator.userAgent.toLowerCase().includes(t),
+        eE = t => "u" > typeof navigator && navigator.userAgent && navigator.userAgent.toLowerCase().includes(t),
         eR = eE("applewebkit/") && !eE("chrome/") ? Math.round : D.l;
 
       function eC(t) {
@@ -2069,7 +2069,7 @@
           this.startObserver()
         }
         update() {
-          if ("undefined" == typeof IntersectionObserver) return;
+          if ("u" < typeof IntersectionObserver) return;
           let {
             props: t,
             prevProps: e
@@ -2248,7 +2248,7 @@
       var ip = i(815),
         iv = i(26679);
       let ig = function(t) {
-        if ("undefined" == typeof Proxy) return t;
+        if ("u" < typeof Proxy) return t;
         let e = new Map;
         return new Proxy((...e) => t(...e), {
           get: (i, s) => "create" === s ? t : (e.has(s) || e.set(s, t(s)), e.get(s))

@@ -75,7 +75,7 @@
           return !1 !== t
         },
         G = function() {
-          return "undefined" != typeof window
+          return "u" > typeof window
         },
         W = function(t) {
           return q(t) || B(t)
@@ -162,7 +162,7 @@
         tC = function() {
           var t, e, r = tc.length,
             i = tc.slice(0);
-          for (t = 0, td = {}, tc.length = 0; t < r; t++)(e = i[t]) && e._lazy && (e.render(e._lazy[0], e._lazy[1], !0)._lazy = 0)
+          for (td = {}, tc.length = 0, t = 0; t < r; t++)(e = i[t]) && e._lazy && (e.render(e._lazy[0], e._lazy[1], !0)._lazy = 0)
         },
         tR = function(t) {
           return !!(t._initted || t._startAt || t.add)
@@ -389,7 +389,7 @@
                   for (g = -1e8; g < (g = f[T++].getBoundingClientRect().left) && T < w;);
                   T < w && T--
                 }
-                for (v = 0, b = s[w] = [], l = o ? Math.min(T, w) * h - .5 : i % T, c = 1e8 === T ? 0 : o ? w * _ / T - .5 : i / T | 0, g = 0, y = 1e8; v < w; v++) d = v % T - l, p = c - (v / T | 0), b[v] = m = u ? Math.abs("y" === u ? p : d) : L(d * d + p * p), m > g && (g = m), m < y && (y = m);
+                for (b = s[w] = [], l = o ? Math.min(T, w) * h - .5 : i % T, c = 1e8 === T ? 0 : o ? w * _ / T - .5 : i / T | 0, g = 0, y = 1e8, v = 0; v < w; v++) d = v % T - l, p = c - (v / T | 0), b[v] = m = u ? Math.abs("y" === u ? p : d) : L(d * d + p * p), m > g && (g = m), m < y && (y = m);
                 "random" === i && ea(b), b.max = g - y, b.min = y, b.v = w = (parseFloat(e.amount) || parseFloat(e.each) * (T > w ? w - 1 : u ? "y" === u ? w / T : T : Math.max(T, w / T)) || 0) * ("edges" === i ? -1 : 1), b.b = w < 0 ? n - w : n, b.u = ee(e.amount || e.each) || 0, r = r && w < 0 ? eF(r) : r
               }
               return w = (b[t] - b.min) / b.max || 0, tD(b.b + (r ? r(w) : w) * b.v) + b.u
@@ -567,7 +567,7 @@
             return h / (1e3 / (t || 60))
           },
           wake: function() {
-            A && (!D && G() && (M = (x = D = window).document || {}, tr.gsap = rM, (x.gsapVersions || (x.gsapVersions = [])).push(rM.version), tn(ti || x.GreenSockGlobals || !x.gsap && x || {}), ev.forEach(eg)), o = "undefined" != typeof requestAnimationFrame && requestAnimationFrame, s && u.sleep(), a = o || function(t) {
+            A && (!D && G() && (M = (x = D = window).document || {}, tr.gsap = rM, (x.gsapVersions || (x.gsapVersions = [])).push(rM.version), tn(ti || x.GreenSockGlobals || !x.gsap && x || {}), ev.forEach(eg)), o = "u" > typeof requestAnimationFrame && requestAnimationFrame, s && u.sleep(), a = o || function(t) {
               return setTimeout(t, v - 1e3 * u.time + 1 | 0)
             }, E = 1, y(2))
           },
@@ -696,7 +696,7 @@
           var r = 1 / t,
             i = t + +!e,
             n = +!!e,
-            s = .99999999;
+            s = 1 - 1e-8;
           return function(t) {
             return ((i * et(0, s, t) | 0) + n) * r
           }
@@ -709,7 +709,7 @@
         },
         eV = function() {
           function t(t) {
-            this.vars = t, this._delay = +t.delay || 0, (this._repeat = t.repeat === 1 / 0 ? -2 : t.repeat || 0) && (this._rDelay = t.repeatDelay || 0, this._yoyo = !!t.yoyo || !!t.yoyoEase), this._ts = 1, t8(this, +t.duration, 1, 1), this.data = t.data, b && (this._ctx = b, b.data.push(this)), E || eA.wake()
+            this.vars = t, this._delay = +t.delay || 0, (this._repeat = 1 / 0 === t.repeat ? -2 : t.repeat || 0) && (this._rDelay = t.repeatDelay || 0, this._yoyo = !!t.yoyo || !!t.yoyoEase), this._ts = 1, t8(this, +t.duration, 1, 1), this.data = t.data, b && (this._ctx = b, b.data.push(this)), E || eA.wake()
           }
           var e = t.prototype;
           return e.delay = function(t) {
@@ -762,7 +762,7 @@
             for (var e = this, r = arguments.length ? t : e.rawTime(); e;) r = e._start + r / (Math.abs(e._ts) || 1), e = e._dp;
             return !this.parent && this._sat ? this._sat.globalTime(t) : r
           }, e.repeat = function(t) {
-            return arguments.length ? (this._repeat = t === 1 / 0 ? -2 : t, t3(this)) : -2 === this._repeat ? 1 / 0 : this._repeat
+            return arguments.length ? (this._repeat = 1 / 0 === t ? -2 : t, t3(this)) : -2 === this._repeat ? 1 / 0 : this._repeat
           }, e.repeatDelay = function(t) {
             if (arguments.length) {
               var e = this._time;
@@ -863,7 +863,7 @@
               if (i = tD(g % o), g === m ? (a = this._repeat, i = v) : ((a = ~~(l = tD(g / o))) && a === l && (i = v, a--), i > v && (i = v)), l = tW(this._tTime, o), !p && this._tTime && l !== a && this._tTime - l * o - this._dur <= 0 && (l = a), c && 1 & a && (i = v - i, d = 1), a !== l && !this._lock) {
                 var T = c && 1 & l,
                   b = T === (c && 1 & a);
-                if (a < l && (T = !T), p = T ? 0 : g % v ? v : g, this._lock = 1, this.render(p || (d ? 0 : tD(a * o)), e, !v)._lock = 0, this._tTime = g, !e && this.parent && ep(this, "onRepeat"), this.vars.repeatRefresh && !d && (this.invalidate()._lock = 1), p && p !== this._time || !this._ts !== u || this.vars.onRepeat && !this.parent && !this._act || (v = this._dur, m = this._tDur, b && (this._lock = 2, p = T ? v : -1e-4, this.render(p, !0), this.vars.repeatRefresh && !d && this.invalidate()), this._lock = 0, !this._ts && !u)) return this;
+                if (a < l && (T = !T), p = T ? 0 : g % v ? v : g, this._lock = 1, this.render(p || (d ? 0 : tD(a * o)), e, !v)._lock = 0, this._tTime = g, !e && this.parent && ep(this, "onRepeat"), this.vars.repeatRefresh && !d && (this.invalidate()._lock = 1), p && p !== this._time || u !== !this._ts || this.vars.onRepeat && !this.parent && !this._act || (v = this._dur, m = this._tDur, b && (this._lock = 2, p = T ? v : -1e-4, this.render(p, !0), this.vars.repeatRefresh && !d && this.invalidate()), this._lock = 0, !this._ts && !u)) return this;
                 eL(this, d)
               }
             }
@@ -992,7 +992,7 @@
             a = 1e8;
           if (arguments.length) return this.timeScale((this._repeat < 0 ? this.duration() : this.totalDuration()) / (this.reversed() ? -t : t));
           if (this._dirty) {
-            for (i = this.parent; s;) e = s._prev, s._dirty && s.totalDuration(), (r = s._start) > a && this._sort && s._ts && !this._lock ? (this._lock = 1, tX(this, s, r - s._delay, 1)._lock = 0) : a = r, r < 0 && s._ts && (n -= r, (!i && !this._dp || i && i.smoothChildTiming) && (this._start += r / this._ts, this._time -= r, this._tTime -= r), this.shiftChildren(-r, !1, -Infinity), a = 0), s._end > n && s._ts && (n = s._end), s = e;
+            for (i = this.parent; s;) e = s._prev, s._dirty && s.totalDuration(), (r = s._start) > a && this._sort && s._ts && !this._lock ? (this._lock = 1, tX(this, s, r - s._delay, 1)._lock = 0) : a = r, r < 0 && s._ts && (n -= r, (!i && !this._dp || i && i.smoothChildTiming) && (this._start += r / this._ts, this._time -= r, this._tTime -= r), this.shiftChildren(-r, !1, -1 / 0), a = 0), s._end > n && s._ts && (n = s._end), s = e;
             t8(this, this === k && this._time > n ? this._time : n, 1, 1), this._dirty = 0
           }
           return this._tDur
@@ -1091,7 +1091,7 @@
                 }, n), p && (a[f.prop] = p), tN(e._startAt = e7.set(O, a)), e._startAt._dp = 0, e._startAt._sat = e, r < 0 && (w ? e._startAt.revert(t_) : e._startAt.render(-1, !0)), e._zTime = r, b) {
                 if (!r) return
               } else t(e._startAt, 1e-8, 1e-8);
-            for (s = 0, e._pt = e._ptCache = 0, x = E && j(x) || x && !E; s < O.length; s++) {
+            for (e._pt = e._ptCache = 0, x = E && j(x) || x && !E, s = 0; s < O.length; s++) {
               if (_ = (u = O[s])._gsap || tT(O)[s]._gsap, e._ptLookup[s] = c = {}, td[_.id] && tc.length && tC(), d = F === O ? s : F.indexOf(u), f && !1 !== (l = new f).init(u, p || n, e, d, F) && (e._pt = o = new rl(e._pt, u, l.name, 0, 1, l.render, l, 0, l.priority), l._props.forEach(function(t) {
                   c[t] = o
                 }), l.priority && (h = 1)), !f || p)
@@ -1183,9 +1183,9 @@
               else {
                 for (_ in u = {}, b) "ease" === _ || "easeEach" === _ || e8(_, b[_], u, b.easeEach);
                 for (_ in u)
-                  for (o = 0, R = u[_].sort(function(t, e) {
+                  for (R = u[_].sort(function(t, e) {
                       return t.t - e.t
-                    }), O = 0; o < R.length; o++)(z = {
+                    }), O = 0, o = 0; o < R.length; o++)(z = {
                     ease: (E = R[o]).e,
                     duration: (E.t - (o ? R[o - 1].t : 0)) / 100 * m
                   })[_] = E.v, a.to(C, z, O), O += z.duration;
@@ -1624,7 +1624,7 @@
                   p: r
                 };
                 else if (H(e) && !H(r)) {
-                  for (o = 1, u = [], _ = (h = e.length) - 2; o < h; o++) u.push(t(e[o - 1], e[o]));
+                  for (u = [], _ = (h = e.length) - 2, o = 1; o < h; o++) u.push(t(e[o - 1], e[o]));
                   h--, s = function(t) {
                     var e = Math.min(_, ~~(t *= h));
                     return u[e](t - e)

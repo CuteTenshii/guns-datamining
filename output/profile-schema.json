@@ -96,6 +96,7 @@
     "config.premium.page_enter_text": "string",
     "config.premium.parallax_animation": "boolean",
     "config.premium.portfolio_audio_hidden": "boolean",
+    "config.premium.portfolio_avatar_radius": "number",
     "config.premium.portfolio_border_radius": "number",
     "config.premium.portfolio_module_divider": "string",
     "config.premium.portfolio_module_size": "number",

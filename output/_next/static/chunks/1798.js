@@ -37,17 +37,17 @@
         onChange: a,
         total: d,
         className: f,
-        siblings: o = 1,
-        disabled: r = !1,
-        prevIcon: l = (0, t.jsx)("span", {
+        siblings: r = 1,
+        disabled: l = !1,
+        prevIcon: s = (0, t.jsx)("span", {
           children: "‹"
         }),
-        nextIcon: s = (0, t.jsx)("span", {
+        nextIcon: S = (0, t.jsx)("span", {
           children: "›"
         })
       }) {
-        let S = b(e, 1, Math.max(1, d)),
-          u = (0, c.useMemo)(() => (function(e, a, d) {
+        let u = b(e, 1, Math.max(1, d)),
+          N = (0, c.useMemo)(() => (function(e, a, d) {
             let t = Math.max(0, d);
             if (a <= 2 * t + 5) return i(1, a);
             let c = Math.max(e - t, 2),
@@ -65,30 +65,30 @@
               return b.push("start-ellipsis", ...i(e, a - 1), a), b
             }
             return b.push("start-ellipsis", ...i(c, n), "end-ellipsis", a), b
-          })(S, Math.max(1, d), o), [S, d, o]);
+          })(u, Math.max(1, d), r), [u, d, r]);
         if (d <= 1) return null;
-        let N = e => {
-          if (r || e === S) return;
+        let U = e => {
+          if (l || e === u) return;
           let t = b(e, 1, d);
-          t !== S && a(t)
+          t !== u && a(t)
         };
         return (0, t.jsxs)("nav", {
           className: (0, n.A)(_().pagination, f),
           children: [(0, t.jsx)("button", {
             type: "button",
             className: (0, n.A)(_().pageButton, _().arrowButton),
-            onClick: () => N(S - 1),
-            disabled: 1 === S || r,
-            children: l
-          }), u.map((e, a) => {
+            onClick: () => U(u - 1),
+            disabled: 1 === u || l,
+            children: s
+          }), N.map((e, a) => {
             if ("number" == typeof e) {
-              let a = e === S;
+              let a = e === u;
               return (0, t.jsx)("button", {
                 type: "button",
                 className: (0, n.A)(_().pageButton, {
                   [_().active]: a
                 }),
-                onClick: () => N(e),
+                onClick: () => U(e),
                 children: e
               }, `page-${e}`)
             }
@@ -99,9 +99,9 @@
           }), (0, t.jsx)("button", {
             type: "button",
             className: (0, n.A)(_().pageButton, _().arrowButton),
-            onClick: () => N(S + 1),
-            disabled: S === d || r,
-            children: s
+            onClick: () => U(u + 1),
+            disabled: u === d || l,
+            children: S
           })]
         })
       }
@@ -357,22 +357,22 @@
         icon: a,
         placeholder: d,
         data: _,
-        value: i,
-        defaultValue: o = null,
-        onChangeFunction: r,
-        dropdownMaxHeight: l = 240,
-        dropdownClassName: s,
-        className: S,
-        disabled: u,
-        name: N,
-        required: U,
-        id: G,
-        onFocus: p,
-        onBlur: m,
-        onKeyDown: h,
-        ...g
+        value: o,
+        defaultValue: r = null,
+        onChangeFunction: l,
+        dropdownMaxHeight: s = 240,
+        dropdownClassName: S,
+        className: u,
+        disabled: N,
+        name: U,
+        required: G,
+        id: p,
+        onFocus: m,
+        onBlur: h,
+        onKeyDown: g,
+        ...v
       }) {
-        let v = (0, n.useMemo)(() => Array.isArray(_) ? _.map(e => "string" == typeof e ? {
+        let w = (0, n.useMemo)(() => Array.isArray(_) ? _.map(e => "string" == typeof e ? {
             value: e,
             label: e
           } : e?.value === void 0 || e?.value === null ? null : {
@@ -380,22 +380,22 @@
             label: e.label ?? e.value,
             disabled: e.disabled ?? !1
           }).filter(e => !!e) : [], [_]),
-          w = void 0 !== i,
-          [C, x] = (0, n.useState)(o ?? null),
-          [y, B] = (0, n.useState)(!1),
-          [L, A] = (0, n.useState)(!1),
-          [M, T] = (0, n.useState)(-1),
-          k = (0, n.useRef)(null),
+          C = void 0 !== o,
+          [x, y] = (0, n.useState)(r ?? null),
+          [B, L] = (0, n.useState)(!1),
+          [A, M] = (0, n.useState)(!1),
+          [T, k] = (0, n.useState)(-1),
           E = (0, n.useRef)(null),
           D = (0, n.useRef)(null),
           j = (0, n.useRef)(null),
-          [H, I] = (0, n.useState)(null),
-          [R, W] = (0, n.useState)(!1),
-          F = (0, n.useId)(),
-          V = G ?? F,
-          $ = `${V}-dropdown`,
-          K = (0, n.useCallback)(() => {
-            let e = E.current;
+          H = (0, n.useRef)(null),
+          [I, R] = (0, n.useState)(null),
+          [W, F] = (0, n.useState)(!1),
+          V = (0, n.useId)(),
+          $ = p ?? V,
+          K = `${$}-dropdown`,
+          P = (0, n.useCallback)(() => {
+            let e = D.current;
             if (!e) return;
             let a = e.getBoundingClientRect(),
               d = window.visualViewport,
@@ -403,58 +403,58 @@
               c = d?.offsetTop ?? 0,
               n = d?.width ?? window.innerWidth,
               f = c + (d?.height ?? window.innerHeight),
-              _ = j.current,
-              b = D.current,
+              _ = H.current,
+              b = j.current,
               i = _ && b ? Math.max(12, _.offsetHeight - b.clientHeight) : 16,
-              o = b?.scrollHeight ?? Math.max(40, 40 * v.length),
-              r = Math.min(o, l) + i,
-              s = Math.max(0, f - a.bottom - 9 - 8),
+              o = b?.scrollHeight ?? Math.max(40, 40 * w.length),
+              r = Math.min(o, s) + i,
+              l = Math.max(0, f - a.bottom - 9 - 8),
               S = Math.max(0, a.top - c - 9 - 8),
-              u = r > s && S > s ? "top" : "bottom",
-              N = Math.max(40, Math.min(l, ("top" === u ? S : s) - i)),
+              u = r > l && S > l ? "top" : "bottom",
+              N = Math.max(40, Math.min(s, ("top" === u ? S : l) - i)),
               U = Math.min(o, N) + i,
               G = Math.min(a.width, Math.max(0, n - 16));
-            I({
+            R({
               left: Math.min(Math.max(a.left, t + 8), Math.max(t + 8, t + n - 8 - G)),
               top: Math.min("top" === u ? Math.max(c + 8, a.top - 9 - U) : a.bottom + 9, Math.max(c + 8, f - 8 - U)),
               width: G,
               listMaxHeight: N,
               placement: u
             })
-          }, [l, v.length]);
+          }, [s, w.length]);
         (0, n.useEffect)(() => {
-          w || x(o ?? null)
-        }, [o, w]), (0, n.useEffect)(() => {
-          W(!0)
+          C || y(r ?? null)
+        }, [r, C]), (0, n.useEffect)(() => {
+          F(!0)
         }, []);
-        let P = w ? i ?? null : C,
-          z = null == P ? "" : String(P),
-          q = v.find(e => e.value === P) ?? null,
-          O = !!q || null != P && "" != `${P}`;
+        let z = C ? o ?? null : x,
+          q = null == z ? "" : String(z),
+          O = w.find(e => e.value === z) ?? null,
+          Q = !!O || null != z && "" != `${z}`;
         (0, n.useEffect)(() => {
-          y ? T(q && !q.disabled ? v.findIndex(e => e.value === q.value) : v.findIndex(e => !e.disabled)) : T(-1)
-        }, [y, v, q]), (0, n.useEffect)(() => {
-          if (!y) return;
-          K();
-          let e = window.requestAnimationFrame(K);
-          return window.addEventListener("resize", K), window.addEventListener("scroll", K, !0), window.visualViewport?.addEventListener("resize", K), window.visualViewport?.addEventListener("scroll", K), () => {
-            window.cancelAnimationFrame(e), window.removeEventListener("resize", K), window.removeEventListener("scroll", K, !0), window.visualViewport?.removeEventListener("resize", K), window.visualViewport?.removeEventListener("scroll", K)
+          B ? k(O && !O.disabled ? w.findIndex(e => e.value === O.value) : w.findIndex(e => !e.disabled)) : k(-1)
+        }, [B, w, O]), (0, n.useEffect)(() => {
+          if (!B) return;
+          P();
+          let e = window.requestAnimationFrame(P);
+          return window.addEventListener("resize", P), window.addEventListener("scroll", P, !0), window.visualViewport?.addEventListener("resize", P), window.visualViewport?.addEventListener("scroll", P), () => {
+            window.cancelAnimationFrame(e), window.removeEventListener("resize", P), window.removeEventListener("scroll", P, !0), window.visualViewport?.removeEventListener("resize", P), window.visualViewport?.removeEventListener("scroll", P)
           }
-        }, [y, K]), (0, n.useEffect)(() => {
-          if (!y) return;
+        }, [B, P]), (0, n.useEffect)(() => {
+          if (!B) return;
           let e = e => {
             let a = e.target,
-              d = k.current?.contains(a),
-              t = j.current?.contains(a);
-            d || t || B(!1)
+              d = E.current?.contains(a),
+              t = H.current?.contains(a);
+            d || t || L(!1)
           };
           return document.addEventListener("mousedown", e), document.addEventListener("touchstart", e), () => {
             document.removeEventListener("mousedown", e), document.removeEventListener("touchstart", e)
           }
-        }, [y]), (0, n.useEffect)(() => {
-          if (!y || M < 0) return;
-          let e = D.current,
-            a = e?.children[M];
+        }, [B]), (0, n.useEffect)(() => {
+          if (!B || T < 0) return;
+          let e = j.current,
+            a = e?.children[T];
           if (e && a) {
             let d = a.offsetTop,
               t = d + a.offsetHeight,
@@ -462,46 +462,46 @@
               n = c + e.clientHeight;
             d < c ? e.scrollTop = d : t > n && (e.scrollTop = t - e.clientHeight)
           }
-        }, [M, y]);
-        let Q = e => {
-            let a = v[e];
+        }, [T, B]);
+        let J = e => {
+            let a = w[e];
             if (a && !a.disabled) {
               var d;
-              d = a.value, w || x(d), r?.(d), B(!1)
+              d = a.value, C || y(d), l?.(d), L(!1)
             }
           },
-          J = e => {
-            if (!v.length || !v.some(e => !e.disabled)) return;
-            let a = M;
-            for (let d = 0; d < v.length; d += 1)
-              if (a = (a + e + v.length) % v.length, !v[a].disabled) {
-                T(a);
+          X = e => {
+            if (!w.length || !w.some(e => !e.disabled)) return;
+            let a = T;
+            for (let d = 0; d < w.length; d += 1)
+              if (a = (a + e + w.length) % w.length, !w[a].disabled) {
+                k(a);
                 break
               }
           },
-          X = q?.label ?? (O ? String(P ?? "") : d),
-          Y = (0, t.jsx)("div", {
-            ref: j,
-            className: (0, c.A)(b().dropdown, s),
-            "data-open": y,
-            "data-placement": H?.placement ?? "bottom",
-            id: $,
+          Y = O?.label ?? (Q ? String(z ?? "") : d),
+          Z = (0, t.jsx)("div", {
+            ref: H,
+            className: (0, c.A)(b().dropdown, S),
+            "data-open": B,
+            "data-placement": I?.placement ?? "bottom",
+            id: K,
             style: {
               position: "fixed",
-              width: H?.width,
-              left: H?.left,
-              top: H?.top
+              width: I?.width,
+              left: I?.left,
+              top: I?.top
             },
-            children: v.length > 0 ? (0, t.jsx)("ul", {
-              ref: D,
+            children: w.length > 0 ? (0, t.jsx)("ul", {
+              ref: j,
               className: b().optionList,
               style: {
-                maxHeight: H?.listMaxHeight ?? l
+                maxHeight: I?.listMaxHeight ?? s
               },
-              children: v.map((e, a) => {
-                let d = `${$}-option-${a}`,
-                  c = a === M,
-                  n = e.value === P;
+              children: w.map((e, a) => {
+                let d = `${K}-option-${a}`,
+                  c = a === T,
+                  n = e.value === z;
                 return (0, t.jsx)("li", {
                   id: d,
                   "data-highlighted": c,
@@ -510,9 +510,9 @@
                   className: b().option,
                   onMouseDown: e => e.preventDefault(),
                   onMouseEnter: () => {
-                    e.disabled || T(a)
+                    e.disabled || k(a)
                   },
-                  onClick: () => Q(a),
+                  onClick: () => J(a),
                   children: (0, t.jsx)("span", {
                     children: e.label
                   })
@@ -523,54 +523,54 @@
               children: "No options available"
             })
           }),
-          Z = R && "undefined" != typeof document ? (0, f.createPortal)(Y, document.body) : null,
-          ee = "string" == typeof e ? e : void 0;
+          ee = W && "u" > typeof document ? (0, f.createPortal)(Z, document.body) : null,
+          ea = "string" == typeof e ? e : void 0;
         return (0, t.jsxs)("div", {
           className: b().container,
-          ref: k,
-          "data-dashboard-feature-label": ee,
+          ref: E,
+          "data-dashboard-feature-label": ea,
           children: [e && (0, t.jsx)("div", {
             className: b().label,
             children: e
-          }), N && (0, t.jsx)("input", {
+          }), U && (0, t.jsx)("input", {
             type: "hidden",
-            name: N,
-            value: z,
-            required: U
+            name: U,
+            value: q,
+            required: G
           }), (0, t.jsxs)("div", {
-            className: (0, c.A)(b().shell, S),
-            "data-open": y,
-            "data-focused": L,
-            "data-disabled": u,
-            ref: E,
+            className: (0, c.A)(b().shell, u),
+            "data-open": B,
+            "data-focused": A,
+            "data-disabled": N,
+            ref: D,
             children: [a && (0, t.jsx)("span", {
               className: b().iconSlot,
               children: a
             }), (0, t.jsx)("button", {
-              ...g,
-              id: V,
+              ...v,
+              id: $,
               type: "button",
               className: (0, c.A)(b().trigger, a ? b().triggerWithIcon : void 0),
               onFocus: e => {
-                A(!0), p?.(e)
+                M(!0), m?.(e)
               },
               onBlur: e => {
                 let a = e.relatedTarget;
-                a && k.current?.contains(a) || (A(!1), B(!1)), m?.(e)
+                a && E.current?.contains(a) || (M(!1), L(!1)), h?.(e)
               },
               onClick: () => {
-                u || B(e => {
+                N || L(e => {
                   let a = !e;
-                  return !e && a && K(), a
+                  return !e && a && P(), a
                 })
               },
               onKeyDown: e => {
-                u || ("ArrowDown" === e.key ? (e.preventDefault(), y ? J(1) : (K(), B(!0))) : "ArrowUp" === e.key ? (e.preventDefault(), y ? J(-1) : (K(), B(!0))) : "Enter" === e.key || " " === e.key ? (e.preventDefault(), y ? M >= 0 && Q(M) : (K(), B(!0))) : "Escape" === e.key ? y && (e.preventDefault(), B(!1)) : "Tab" === e.key && B(!1)), h?.(e)
+                N || ("ArrowDown" === e.key ? (e.preventDefault(), B ? X(1) : (P(), L(!0))) : "ArrowUp" === e.key ? (e.preventDefault(), B ? X(-1) : (P(), L(!0))) : "Enter" === e.key || " " === e.key ? (e.preventDefault(), B ? T >= 0 && J(T) : (P(), L(!0))) : "Escape" === e.key ? B && (e.preventDefault(), L(!1)) : "Tab" === e.key && L(!1)), g?.(e)
               },
-              disabled: u,
+              disabled: N,
               children: (0, t.jsx)("span", {
-                className: (0, c.A)(b().value, !O && b().placeholder),
-                children: X || d || "Select an option"
+                className: (0, c.A)(b().value, !Q && b().placeholder),
+                children: Y || d || "Select an option"
               })
             }), (0, t.jsxs)("span", {
               className: b().chevrons,
@@ -580,7 +580,7 @@
                 children: "▼"
               })]
             })]
-          }), Z]
+          }), ee]
         })
       }
     },

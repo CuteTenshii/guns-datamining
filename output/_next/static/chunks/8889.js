@@ -31,44 +31,44 @@
         data: s
       }) {
         let a, i, o, t = (0, g.kj)(),
-          N = (0, g.useLang)(),
-          [f, _] = (0, d.useState)(""),
-          [C, S] = (0, d.useState)({
+          f = (0, g.useLang)(),
+          [_, C] = (0, d.useState)(""),
+          [S, A] = (0, d.useState)({
             page: 0,
             total: 0,
             totalPages: 0
           }),
-          [A, k] = (0, d.useState)([]),
-          [D, T] = (0, d.useState)([]),
-          [w, R] = (0, d.useState)(!0),
-          [B, L] = (0, d.useState)(!1),
-          [V, $] = (0, d.useState)(!1),
-          [O, M] = (0, d.useState)(!0),
-          [P, E] = (0, d.useState)(""),
-          [F, H] = (0, d.useState)(1),
-          [I] = (0, j.A)(P, 600),
-          [J, z] = (0, d.useState)(!1),
-          [W, Z] = (0, d.useState)(""),
-          [q, K] = (0, d.useState)("public"),
-          [U, G] = (0, d.useState)(!1),
-          [Q, X] = (0, d.useState)(""),
-          [Y, ss] = (0, d.useState)(""),
-          [sa, si] = (0, d.useState)({
+          [k, D] = (0, d.useState)([]),
+          [T, w] = (0, d.useState)([]),
+          [R, B] = (0, d.useState)(!0),
+          [L, V] = (0, d.useState)(!1),
+          [$, O] = (0, d.useState)(!1),
+          [M, P] = (0, d.useState)(!0),
+          [E, F] = (0, d.useState)(""),
+          [H, I] = (0, d.useState)(1),
+          [J] = (0, j.A)(E, 600),
+          [z, W] = (0, d.useState)(!1),
+          [Z, q] = (0, d.useState)(""),
+          [K, U] = (0, d.useState)("public"),
+          [G, Q] = (0, d.useState)(!1),
+          [X, Y] = (0, d.useState)(""),
+          [ss, sa] = (0, d.useState)(""),
+          [si, se] = (0, d.useState)({
             hostname: "",
             currentVisibility: ""
           }),
-          se = (0, d.useMemo)(() => ({
+          sd = (0, d.useMemo)(() => ({
             dnsSetup: t("dashboard.imagehost.domains.modals.dns_setup_title"),
             deleteDomain: t("dashboard.imagehost.domains.modals.delete_domain_title"),
             domainVisibility: t("dashboard.imagehost.domains.modals.visibility_title"),
             unsupportedDns: t("dashboard.imagehost.domains.modals.unsupported_title")
           }), [t]),
-          [sd, so] = (0, d.useState)(null),
-          sn = D.some(s => "active" !== s.status || "active" !== s.sslStatus),
-          st = async s => {
+          [so, sn] = (0, d.useState)(null),
+          st = T.some(s => "active" !== s.status || "active" !== s.sslStatus),
+          sl = async s => {
             await navigator.clipboard.writeText(s), c.oR.success(t("dashboard.imagehost.domains.notifications.copied"))
-          }, sl = (0, d.useCallback)(async () => {
-            R(!0);
+          }, sm = (0, d.useCallback)(async () => {
+            B(!0);
             let s = await fetch(`${x}/api/dashboard/imagehost/domains/list`, {
                 method: "POST",
                 credentials: "include",
@@ -76,18 +76,18 @@
                   "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                  search: P || "",
-                  page: F
+                  search: E || "",
+                  page: H
                 })
               }),
               a = await s.json();
-            s.ok ? (S({
+            s.ok ? (A({
               page: a.page,
               total: a.total,
               totalPages: a.totalPages
-            }), k(a.domains)) : c.oR.error(a.error), R(!1)
-          }, [F, P]), sm = (0, d.useCallback)(async () => {
-            M(!0);
+            }), D(a.domains)) : c.oR.error(a.error), B(!1)
+          }, [H, E]), sr = (0, d.useCallback)(async () => {
+            P(!0);
             let s = await fetch(`${x}/api/dashboard/imagehost/domains/user`, {
                 method: "POST",
                 headers: {
@@ -95,69 +95,14 @@
                 }
               }),
               a = await s.json();
-            s.ok ? T(a.domains) : c.oR.error(a.error), M(!1)
+            s.ok ? w(a.domains) : c.oR.error(a.error), P(!1)
           }, []);
         (0, d.useEffect)(() => {
-          sl()
-        }, [I, F]), (0, d.useEffect)(() => {
           sm()
+        }, [J, H]), (0, d.useEffect)(() => {
+          sr()
         }, []);
-        let sr = async () => {
-          if (!W.trim()) return c.oR.error(t("dashboard.imagehost.domains.notifications.domain_required"));
-          if (!/^(?=.{1,253}$)(?!-)[A-Za-z0-9-]{1,63}(?<!-)(\.(?!-)[A-Za-z0-9-]{1,63}(?<!-))+\.?$/.test(W)) return c.oR.error(t("dashboard.imagehost.domains.notifications.domain_invalid"));
-          z(!0);
-          let s = await fetch(`${x}/api/dashboard/imagehost/domains/add`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({
-                host: W.trim(),
-                visibility: q
-              })
-            }),
-            a = await s.json();
-          if (a?.unsupportedDns) {
-            X("unsupportedDns"), ss(W.trim()), G(!0), z(!1);
-            return
-          }
-          s.ok ? (c.oR.success(t("dashboard.imagehost.domains.notifications.domain_added")), sm(), Z(""), K("public"), so({
-            hostname: a.hostname,
-            cfManaged: a.cf,
-            records: a.dnsRecords
-          }), X("dnsSetup"), G(!0)) : c.oR.error(a.error), z(!1)
-        }, sc = async s => {
-          L(!0);
-          let a = await fetch(`${x}/api/dashboard/imagehost/domains/status`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({
-                host: s
-              })
-            }),
-            i = await a.json();
-          if (a.ok) {
-            let s = "active" === i.status && "active" === i.sslStatus,
-              a = i.badge || !1;
-            s ? (sm(), sl(), so(null), G(!1), c.oR.success(a ? t("dashboard.imagehost.domains.notifications.domain_active_badge") : t("dashboard.imagehost.domains.notifications.domain_active"))) : c.oR.info(t("dashboard.imagehost.domains.notifications.domain_pending"))
-          } else i?.info ? c.oR.info(i.message) : c.oR.error(i.error);
-          L(!1)
-        }, sh = async (s, a) => {
-          $(!0), s.target.style.pointerEvents = "none";
-          let i = await fetch(`${x}/api/dashboard/imagehost/domains/delete`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({
-                host: a
-              })
-            }),
-            e = await i.json();
-          i.ok ? (c.oR.success(t("dashboard.imagehost.domains.notifications.domain_deleted")), sm(), G(!1)) : c.oR.error(e.error), $(!1), s.target.style.pointerEvents = "auto"
-        }, sp = async s => {
+        let sc = async s => {
           let a = await fetch(`${x}/api/dashboard/imagehost/domains/apply`, {
               method: "POST",
               headers: {
@@ -170,46 +115,28 @@
             i = await a.json();
           a.ok ? (c.oR.success(t("dashboard.imagehost.domains.notifications.domain_applied", {
             hostname: s
-          })), sm(), _(s), G(!1)) : c.oR.error(i.error)
-        }, su = async () => {
-          let s = await fetch("/api/dashboard/imagehost/domains/current", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json"
-              }
-            }),
-            a = await s.json();
-          s.ok ? _(a.domain) : c.oR.error(a.error)
-        }, sg = async (s, a) => {
-          let i = await fetch(`${x}/api/dashboard/imagehost/domains/visibility`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({
-                host: s,
-                visibility: a
-              })
-            }),
-            e = await i.json();
-          if (i.ok) {
-            let s = "public" === a ? t("dashboard.imagehost.domains.visibility.public") : t("dashboard.imagehost.domains.visibility.private");
-            c.oR.success(t("dashboard.imagehost.domains.notifications.visibility_updated", {
-              visibility: s
-            })), sm(), G(!1)
-          } else c.oR.error(e.error)
+          })), sr(), C(s), Q(!1)) : c.oR.error(i.error)
         };
         (0, d.useEffect)(() => {
-          su()
+          (async () => {
+            let s = await fetch("/api/dashboard/imagehost/domains/current", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json"
+                }
+              }),
+              a = await s.json();
+            s.ok ? C(a.domain) : c.oR.error(a.error)
+          })()
         }, []);
-        let sb = s => {
-            X("deleteDomain"), so({
+        let sh = s => {
+            Y("deleteDomain"), sn({
               hostname: s,
               cfManaged: null,
               records: []
-            }), G(!0)
+            }), Q(!0)
           },
-          sv = ({
+          sp = ({
             r: s
           }) => (0, e.jsxs)("div", {
             className: `${n().dnsRecordRow} ${n().dnsRowCompact}`,
@@ -237,7 +164,7 @@
                     }) : s.name
                   }), (0, e.jsx)("span", {
                     className: n().domainsCopyBtn,
-                    onClick: () => st(s.nameCopy),
+                    onClick: () => sl(s.nameCopy),
                     children: r.A.copy
                   })]
                 })]
@@ -253,7 +180,7 @@
                     children: s.value
                   }), (0, e.jsx)("span", {
                     className: n().domainsCopyBtn,
-                    onClick: () => st(s.value),
+                    onClick: () => sl(s.value),
                     children: r.A.copy
                   })]
                 })]
@@ -271,12 +198,12 @@
             },
             visibleToasts: 2
           }), (0, e.jsx)(v.A, {
-            opened: U,
-            onClose: () => G(!1),
-            title: se[Q],
+            opened: G,
+            onClose: () => Q(!1),
+            title: sd[X],
             centered: !0,
-            size: "domainVisibility" === Q ? "450px" : "auto",
-            children: "dnsSetup" === Q ? sd && (a = sd.hostname, i = sd.cfManaged, o = sd.records, (0, e.jsxs)("div", {
+            size: "domainVisibility" === X ? "450px" : "auto",
+            children: "dnsSetup" === X ? so && (a = so.hostname, i = so.cfManaged, o = so.records, (0, e.jsxs)("div", {
               className: n().dnsModalBody,
               children: [(0, e.jsx)("div", {
                 className: n().dnsModalHeader,
@@ -289,7 +216,7 @@
                 style: {
                   marginTop: 4
                 },
-                children: o.map((s, a) => (0, e.jsx)(sv, {
+                children: o.map((s, a) => (0, e.jsx)(sp, {
                   r: s
                 }, a))
               }), (0, e.jsxs)("div", {
@@ -307,43 +234,74 @@
                   children: [m.A.domainNotice, " ", t("dashboard.imagehost.domains.dns.reminder")]
                 }), (0, e.jsxs)("span", {
                   className: n().checkDomainButton,
-                  onClick: () => sc(a),
-                  children: [B ? m.A.loading : m.A.refresh, B ? "" : t("dashboard.imagehost.domains.dns.check_button")]
+                  onClick: () => (async s => {
+                    V(!0);
+                    let a = await fetch(`${x}/api/dashboard/imagehost/domains/status`, {
+                        method: "POST",
+                        headers: {
+                          "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                          host: s
+                        })
+                      }),
+                      i = await a.json();
+                    if (a.ok) {
+                      let s = "active" === i.status && "active" === i.sslStatus,
+                        a = i.badge || !1;
+                      s ? (sr(), sm(), sn(null), Q(!1), c.oR.success(a ? t("dashboard.imagehost.domains.notifications.domain_active_badge") : t("dashboard.imagehost.domains.notifications.domain_active"))) : c.oR.info(t("dashboard.imagehost.domains.notifications.domain_pending"))
+                    } else i?.info ? c.oR.info(i.message) : c.oR.error(i.error);
+                    V(!1)
+                  })(a),
+                  children: [L ? m.A.loading : m.A.refresh, L ? "" : t("dashboard.imagehost.domains.dns.check_button")]
                 })]
               })]
-            })) : "deleteDomain" === Q && sd ? (0, e.jsx)("div", {
+            })) : "deleteDomain" === X && so ? (0, e.jsx)("div", {
               className: n().deleteDomainModalBody,
               children: (0, e.jsxs)("div", {
                 className: n().deleteDomainDescription,
                 children: [t("dashboard.imagehost.domains.modals.delete_domain_message", {
-                  hostname: sd.hostname
+                  hostname: so.hostname
                 }), (0, e.jsxs)("div", {
                   className: n().deleteDomainButtons,
                   children: [(0, e.jsx)("span", {
                     className: n().confirmDeleteButton,
                     onClick: s => {
-                      sh(s, sd.hostname)
+                      (async (s, a) => {
+                        O(!0), s.target.style.pointerEvents = "none";
+                        let i = await fetch(`${x}/api/dashboard/imagehost/domains/delete`, {
+                            method: "POST",
+                            headers: {
+                              "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                              host: a
+                            })
+                          }),
+                          e = await i.json();
+                        i.ok ? (c.oR.success(t("dashboard.imagehost.domains.notifications.domain_deleted")), sr(), Q(!1)) : c.oR.error(e.error), O(!1), s.target.style.pointerEvents = "auto"
+                      })(s, so.hostname)
                     },
-                    children: V ? m.A.loading : t("dashboard.imagehost.domains.modals.delete_button")
+                    children: $ ? m.A.loading : t("dashboard.imagehost.domains.modals.delete_button")
                   }), (0, e.jsx)("span", {
                     className: n().cancelDeleteButton,
-                    onClick: () => G(!1),
+                    onClick: () => Q(!1),
                     children: t("dashboard.imagehost.domains.modals.cancel_button")
                   })]
                 })]
               })
-            }) : "domainVisibility" === Q ? (0, e.jsxs)(e.Fragment, {
+            }) : "domainVisibility" === X ? (0, e.jsxs)(e.Fragment, {
               children: [(0, e.jsx)("div", {
                 className: n().domainVisibilityHeader,
                 children: (0, e.jsx)("h3", {
                   children: t("dashboard.imagehost.domains.visibility.current", {
-                    hostname: sa?.hostname,
-                    visibility: sa?.currentVisibility === "public" ? t("dashboard.imagehost.domains.visibility.public") : t("dashboard.imagehost.domains.visibility.private")
+                    hostname: si?.hostname,
+                    visibility: si?.currentVisibility === "public" ? t("dashboard.imagehost.domains.visibility.public") : t("dashboard.imagehost.domains.visibility.private")
                   })
                 })
               }), (0, e.jsx)("div", {
                 className: n().domainVisibilityBanner,
-                children: sa?.currentVisibility === "public" ? (0, e.jsxs)(e.Fragment, {
+                children: si?.currentVisibility === "public" ? (0, e.jsxs)(e.Fragment, {
                   children: [m.A.alert, " ", t("dashboard.imagehost.domains.visibility.private_notice")]
                 }) : (0, e.jsxs)(e.Fragment, {
                   children: [m.A.info, " ", t("dashboard.imagehost.domains.visibility.public_notice")]
@@ -351,14 +309,32 @@
               }), (0, e.jsxs)("div", {
                 className: n().visibilityButtonContainer,
                 children: [(0, e.jsx)("span", {
-                  onClick: () => sg(sa?.hostname, sa?.currentVisibility === "public" ? "private" : "public"),
-                  children: sa?.currentVisibility === "public" ? t("dashboard.imagehost.domains.visibility.change_to_private") : t("dashboard.imagehost.domains.visibility.change_to_public")
+                  onClick: () => (async (s, a) => {
+                    let i = await fetch(`${x}/api/dashboard/imagehost/domains/visibility`, {
+                        method: "POST",
+                        headers: {
+                          "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                          host: s,
+                          visibility: a
+                        })
+                      }),
+                      e = await i.json();
+                    if (i.ok) {
+                      let s = "public" === a ? t("dashboard.imagehost.domains.visibility.public") : t("dashboard.imagehost.domains.visibility.private");
+                      c.oR.success(t("dashboard.imagehost.domains.notifications.visibility_updated", {
+                        visibility: s
+                      })), sr(), Q(!1)
+                    } else c.oR.error(e.error)
+                  })(si?.hostname, si?.currentVisibility === "public" ? "private" : "public"),
+                  children: si?.currentVisibility === "public" ? t("dashboard.imagehost.domains.visibility.change_to_private") : t("dashboard.imagehost.domains.visibility.change_to_public")
                 }), (0, e.jsx)("span", {
-                  onClick: () => G(!1),
+                  onClick: () => Q(!1),
                   children: t("dashboard.imagehost.domains.modals.cancel_button")
                 })]
               })]
-            }) : "unsupportedDns" === Q && (0, e.jsxs)("div", {
+            }) : "unsupportedDns" === X && (0, e.jsxs)("div", {
               className: n().dnsModalBody,
               children: [(0, e.jsxs)("div", {
                 className: n().errorModalBanner,
@@ -366,7 +342,7 @@
                   className: n().errorModalBannerText,
                   children: [t("dashboard.imagehost.domains.unsupported.title"), (0, e.jsx)("span", {
                     children: t("dashboard.imagehost.domains.unsupported.description", {
-                      hostname: Y
+                      hostname: ss
                     })
                   })]
                 })]
@@ -384,12 +360,12 @@
                     margin: "6px 0 0 0"
                   },
                   children: t("dashboard.imagehost.domains.unsupported.subdomain_tip", {
-                    hostname: Y
+                    hostname: ss
                   })
                 })]
               }), (0, e.jsx)("span", {
                 className: n().closeErrorModalButton,
-                onClick: () => G(!1),
+                onClick: () => Q(!1),
                 children: t("dashboard.imagehost.domains.unsupported.close_button")
               })]
             })
@@ -426,9 +402,9 @@
                     id: "domainHost",
                     icon: m.A.link,
                     placeholder: t("dashboard.imagehost.domains.form.placeholder"),
-                    value: W,
+                    value: Z,
                     maxLength: 253,
-                    onChange: s => Z(s.target.value),
+                    onChange: s => q(s.target.value),
                     featureName: t("dashboard.imagehost.domains.form.domain_label")
                   }), (0, e.jsx)(u.A, {
                     id: "domainVisibilityHelp",
@@ -438,8 +414,8 @@
                       id: "domainVisibility",
                       icon: m.A.visibility,
                       placeholder: t("dashboard.imagehost.domains.form.visibility_placeholder"),
-                      value: q,
-                      onChangeFunction: s => K(s),
+                      value: K,
+                      onChangeFunction: s => U(s),
                       data: [{
                         value: "private",
                         label: t("dashboard.imagehost.domains.visibility.private")
@@ -450,9 +426,33 @@
                     })
                   }), (0, e.jsxs)("span", {
                     className: n().addDomainButton,
-                    onClick: sr,
-                    children: [J ? m.A.loading : m.A.addSign, " ", J ? t("dashboard.imagehost.domains.form.adding") : t("dashboard.imagehost.domains.form.add_button")]
-                  }), sn && !O && (0, e.jsxs)("div", {
+                    onClick: async () => {
+                      if (!Z.trim()) return c.oR.error(t("dashboard.imagehost.domains.notifications.domain_required"));
+                      if (!/^(?=.{1,253}$)(?!-)[A-Za-z0-9-]{1,63}(?<!-)(\.(?!-)[A-Za-z0-9-]{1,63}(?<!-))+\.?$/.test(Z)) return c.oR.error(t("dashboard.imagehost.domains.notifications.domain_invalid"));
+                      W(!0);
+                      let s = await fetch(`${x}/api/dashboard/imagehost/domains/add`, {
+                          method: "POST",
+                          headers: {
+                            "Content-Type": "application/json"
+                          },
+                          body: JSON.stringify({
+                            host: Z.trim(),
+                            visibility: K
+                          })
+                        }),
+                        a = await s.json();
+                      if (a?.unsupportedDns) {
+                        Y("unsupportedDns"), sa(Z.trim()), Q(!0), W(!1);
+                        return
+                      }
+                      s.ok ? (c.oR.success(t("dashboard.imagehost.domains.notifications.domain_added")), sr(), q(""), U("public"), sn({
+                        hostname: a.hostname,
+                        cfManaged: a.cf,
+                        records: a.dnsRecords
+                      }), Y("dnsSetup"), Q(!0)) : c.oR.error(a.error), W(!1)
+                    },
+                    children: [z ? m.A.loading : m.A.addSign, " ", z ? t("dashboard.imagehost.domains.form.adding") : t("dashboard.imagehost.domains.form.add_button")]
+                  }), st && !M && (0, e.jsxs)("div", {
                     className: n().pendingDomainsAlert,
                     children: [m.A.alert, " ", t("dashboard.imagehost.domains.add_section.pending_alert")]
                   })]
@@ -462,20 +462,20 @@
                 children: [(0, e.jsx)("h1", {
                   className: n().domainsLeftTitle,
                   children: t("dashboard.imagehost.domains.my_domains.title", {
-                    count: D.length
+                    count: T.length
                   })
                 }), (0, e.jsx)("h3", {
                   className: n().domainsLeftSub,
                   children: t("dashboard.imagehost.domains.my_domains.subtitle")
                 }), (0, e.jsxs)("div", {
                   className: n().domainsList,
-                  children: [O && (0, e.jsx)("div", {
+                  children: [M && (0, e.jsx)("div", {
                     className: n().domainsLoading,
                     children: m.A.loading
-                  }), !O && 0 === D.length && (0, e.jsx)("div", {
+                  }), !M && 0 === T.length && (0, e.jsx)("div", {
                     className: n().domainsEmpty,
                     children: t("dashboard.imagehost.domains.my_domains.empty")
-                  }), !O && D.map(s => {
+                  }), !M && T.map(s => {
                     var a;
                     return (0, e.jsxs)("div", {
                       className: n().domainCard,
@@ -513,7 +513,7 @@
                                 } [a.sslStatus] || "dashboard.imagehost.domains.status.ssl.unknown") : t("dashboard.imagehost.domains.status.active")
                               }), "active" === s.status && "active" === s.sslStatus && (0, e.jsx)("span", {
                                 className: n().usageCountBadge,
-                                children: t(y(N, "dashboard.imagehost.domains.my_domains.usage_badge", s.usageCount), {
+                                children: t(y(f, "dashboard.imagehost.domains.my_domains.usage_badge", s.usageCount), {
                                   count: s.usageCount
                                 })
                               }), (0, e.jsx)("span", {
@@ -524,18 +524,18 @@
                           }), "active" === s.status && "active" === s.sslStatus && (0, e.jsxs)("div", {
                             className: n().domainActions,
                             children: [(0, e.jsx)("span", {
-                              onClick: () => sp(s.domain),
+                              onClick: () => sc(s.domain),
                               children: m.A.applyDomain
                             }), (0, e.jsx)("span", {
                               onClick: () => {
-                                si({
+                                se({
                                   hostname: s.domain,
                                   currentVisibility: s.visibility
-                                }), X("domainVisibility"), G(!0)
+                                }), Y("domainVisibility"), Q(!0)
                               },
                               children: m.A.visibility
                             }), (0, e.jsx)("span", {
-                              onClick: () => sb(s.domain),
+                              onClick: () => sh(s.domain),
                               children: m.A.deleteDomain
                             })]
                           })]
@@ -550,16 +550,16 @@
                         children: [(0, e.jsxs)("span", {
                           className: n().domainDnsSetupButton,
                           onClick: () => {
-                            so({
+                            sn({
                               hostname: s.domain,
                               cfManaged: s.cfManaged,
                               records: s.dnsRecords
-                            }), X("dnsSetup"), G(!0)
+                            }), Y("dnsSetup"), Q(!0)
                           },
                           children: [m.A.dnsSetup, " ", t("dashboard.imagehost.domains.my_domains.open_dns")]
                         }), (0, e.jsx)("span", {
                           className: n().domainDeleteButton,
-                          onClick: () => sb(s.domain),
+                          onClick: () => sh(s.domain),
                           children: m.A.deleteDomain
                         })]
                       })]
@@ -574,8 +574,8 @@
                 children: [(0, e.jsx)("h1", {
                   children: t("dashboard.imagehost.domains.community.title")
                 }), (0, e.jsx)("h3", {
-                  children: t(y(N, "dashboard.imagehost.domains.community.subtitle", C.total + 1), {
-                    count: C.total + 1
+                  children: t(y(f, "dashboard.imagehost.domains.community.subtitle", S.total + 1), {
+                    count: S.total + 1
                   })
                 })]
               }), (0, e.jsx)("div", {
@@ -588,15 +588,15 @@
                       type: "text",
                       className: n().searchInput,
                       style: {
-                        paddingRight: "" !== P ? "40px" : "15px"
+                        paddingRight: "" !== E ? "40px" : "15px"
                       },
-                      value: P,
-                      onKeyDown: s => "Enter" === s.key && void(H(1), sl()),
-                      onChange: s => E(s.target.value.trim()),
+                      value: E,
+                      onKeyDown: s => "Enter" === s.key && void(I(1), sm()),
+                      onChange: s => F(s.target.value.trim()),
                       placeholder: t("dashboard.imagehost.domains.community.search_placeholder")
-                    }), "" !== P && (0, e.jsx)("span", {
+                    }), "" !== E && (0, e.jsx)("span", {
                       className: n().removeSearchButton,
-                      onClick: () => E(""),
+                      onClick: () => F(""),
                       children: m.A.removeSearch
                     })]
                   }), (0, e.jsx)("span", {
@@ -606,13 +606,13 @@
                 })
               }), (0, e.jsxs)("div", {
                 className: n().domainsList,
-                children: [w && (0, e.jsx)("div", {
+                children: [R && (0, e.jsx)("div", {
                   className: n().domainsLoading,
                   children: m.A.loading
-                }), !w && 0 === A.length && (0, e.jsx)("div", {
+                }), !R && 0 === k.length && (0, e.jsx)("div", {
                   className: n().domainsEmpty,
                   children: t("dashboard.imagehost.domains.community.empty")
-                }), !w && A.map(s => (0, e.jsxs)("div", {
+                }), !R && k.map(s => (0, e.jsxs)("div", {
                   className: n().domainCardList,
                   children: [(0, e.jsxs)("div", {
                     className: n().domainCardListLeft,
@@ -625,7 +625,7 @@
                         children: [(0, e.jsx)("span", {
                           children: t("dashboard.imagehost.domains.visibility.public")
                         }), (0, e.jsx)("span", {
-                          children: t(y(N, "dashboard.imagehost.domains.community.usage_badge", s.usageCount), {
+                          children: t(y(f, "dashboard.imagehost.domains.community.usage_badge", s.usageCount), {
                             count: s.usageCount
                           })
                         })]
@@ -634,17 +634,17 @@
                       })
                     })]
                   }), (0, e.jsx)("span", {
-                    className: `${n().applyDomainButton} ${f===s.domain?n().applied:""}`,
-                    onClick: () => sp(s.domain),
-                    children: f === s.domain ? t("dashboard.imagehost.domains.community.applied") : t("dashboard.imagehost.domains.community.apply_button")
+                    className: `${n().applyDomainButton} ${_===s.domain?n().applied:""}`,
+                    onClick: () => sc(s.domain),
+                    children: _ === s.domain ? t("dashboard.imagehost.domains.community.applied") : t("dashboard.imagehost.domains.community.apply_button")
                   })]
                 }, s.id))]
-              }), C.totalPages > 1 && (0, e.jsx)("div", {
+              }), S.totalPages > 1 && (0, e.jsx)("div", {
                 className: n().paginationWrapper,
                 children: (0, e.jsx)(b.A, {
-                  value: F,
-                  onChange: H,
-                  total: C.totalPages
+                  value: H,
+                  onChange: I,
+                  total: S.totalPages
                 })
               })]
             })]

@@ -31,7 +31,7 @@
           [G, U] = (0, t.useState)(""),
           [p, y] = (0, t.useState)(!1),
           v = (0, t.useMemo)(() => !!(f && _), [f, _]);
-        (0, t.useEffect)(() => {
+        return ((0, t.useEffect)(() => {
           (async () => {
             if (v) try {
               y(!0);
@@ -51,35 +51,7 @@
               y(!1)
             }
           })()
-        }, [f, v]);
-        let g = async () => {
-          if (v && !b && !h) try {
-            u(!0), S("");
-            let a = await fetch("/api/recovery/finalize", {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                  attemptId: f,
-                  token: _
-                })
-              }),
-              c = await a.json();
-            if (!a.ok) {
-              let a = c.error || e("auth.recovery.finalize.errors.unable_finalize");
-              if (a.toLowerCase().includes("new email is required")) return void S(e("auth.recovery.finalize.errors.missing_new_email"));
-              S(a);
-              return
-            }
-            m(!0)
-          } catch {
-            S(e("auth.recovery.finalize.errors.unable_finalize"))
-          } finally {
-            u(!1)
-          }
-        };
-        return v ? h ? (0, d.jsx)(i.A, {
+        }, [f, v]), v) ? h ? (0, d.jsx)(i.A, {
           title: e("auth.recovery.finalize.done_title"),
           subtitle: e("auth.recovery.finalize.done_subtitle"),
           children: (0, d.jsx)("div", {
@@ -169,7 +141,33 @@
               }), (0, d.jsx)("button", {
                 className: l().primaryButton,
                 type: "button",
-                onClick: g,
+                onClick: async () => {
+                  if (v && !b && !h) try {
+                    u(!0), S("");
+                    let a = await fetch("/api/recovery/finalize", {
+                        method: "POST",
+                        headers: {
+                          "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                          attemptId: f,
+                          token: _
+                        })
+                      }),
+                      c = await a.json();
+                    if (!a.ok) {
+                      let a = c.error || e("auth.recovery.finalize.errors.unable_finalize");
+                      if (a.toLowerCase().includes("new email is required")) return void S(e("auth.recovery.finalize.errors.missing_new_email"));
+                      S(a);
+                      return
+                    }
+                    m(!0)
+                  } catch {
+                    S(e("auth.recovery.finalize.errors.unable_finalize"))
+                  } finally {
+                    u(!1)
+                  }
+                },
                 disabled: b || p,
                 children: b ? e("auth.recovery.finalize.finalizing") : e("auth.recovery.finalize.confirm")
               })]
@@ -350,20 +348,20 @@
         subtitle: a,
         headerAction: c,
         children: n,
-        footer: r,
-        legal: s,
-        embedded: f = !1
+        footer: s,
+        legal: f,
+        embedded: l = !1
       }) {
         return (0, d.jsx)("div", {
-          className: f ? i().embeddedPage : i().page,
+          className: l ? i().embeddedPage : i().page,
           children: (0, d.jsxs)("div", {
-            className: f ? i().embeddedPanel : i().panel,
+            className: l ? i().embeddedPanel : i().panel,
             children: [c && (0, d.jsx)("div", {
               className: i().panelHeaderAction,
               children: c
             }), (0, d.jsxs)("div", {
               className: i().brand,
-              children: [!f && (0, d.jsx)(t.A, {
+              children: [!l && (0, d.jsx)(t.A, {
                 href: "/",
                 className: i().brandLink,
                 children: (0, d.jsx)("img", {
@@ -384,12 +382,12 @@
             }), (0, d.jsx)("div", {
               className: i().body,
               children: n
-            }), r && (0, d.jsx)("div", {
-              className: i().footer,
-              children: r
             }), s && (0, d.jsx)("div", {
-              className: i().legal,
+              className: i().footer,
               children: s
+            }), f && (0, d.jsx)("div", {
+              className: i().legal,
+              children: f
             })]
           })
         })
@@ -407,25 +405,25 @@
         href: e,
         asTag: a,
         locale: c,
-        children: n,
-        ...i
+        children: i,
+        ...r
       }) {
-        let r = c || (0, t.useLang)();
+        let s = c || (0, t.useLang)();
         if (e.startsWith("http://") || e.startsWith("https://") || e.startsWith("mailto:") || e.startsWith("tel:")) return (0, d.jsx)("a", {
           href: e,
-          ...i,
-          children: n
+          ...r,
+          children: i
         });
-        let s = "en" == r ? `${e.startsWith("/")?"":"/"}${e}` : `/${r}${e.startsWith("/")?"":"/"}${e}`;
+        let f = "en" == s ? `${e.startsWith("/")?"":"/"}${e}` : `/${s}${e.startsWith("/")?"":"/"}${e}`;
         return (0, d.jsx)("a", {
-          href: s,
-          ...i,
-          children: n
+          href: f,
+          ...r,
+          children: i
         })
       }
     }
   },
   e => {
-    e.O(0, [379, 1899, 6891, 8441, 3794, 7358], () => e(e.s = 10939)), _N_E = e.O()
+    e.O(0, [5311, 4933, 6891, 8441, 3794, 7358], () => e(e.s = 10939)), _N_E = e.O()
   }
 ]);

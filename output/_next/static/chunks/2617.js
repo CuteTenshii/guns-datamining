@@ -400,7 +400,7 @@
         };
 
       function m() {
-        if ("undefined" == typeof navigator) return "windows";
+        if ("u" < typeof navigator) return "windows";
         let e = navigator.userAgent.toLowerCase();
         return /iphone|ipad|ipod/.test(e) ? "ios" : /android/.test(e) ? "android" : /windows|win32|win64/.test(e) ? "windows" : /mac os x|macintosh/.test(e) ? "macos" : /linux|x11/.test(e) ? "linux" : "windows"
       }
@@ -410,23 +410,23 @@
       }) {
         let a = (0, f.kj)(),
           [d, o] = (0, t.useState)(m()),
-          [r, h] = (0, t.useState)(!1),
-          [N, S] = (0, t.useState)({
+          [r, N] = (0, t.useState)(!1),
+          [S, U] = (0, t.useState)({
             windows: "",
             macos: "",
             linux: ""
           }),
-          [U, G] = (0, t.useState)(null),
-          g = U?.config?.secret_key || "",
-          x = g ? g.slice(0, 5) + "************" : "",
-          w = (0, t.useMemo)(() => ({
+          [G, g] = (0, t.useState)(null),
+          x = G?.config?.secret_key || "",
+          w = x ? x.slice(0, 5) + "************" : "",
+          j = (0, t.useMemo)(() => ({
             windows: a("dashboard.imagehost.setup.platform_names.windows"),
             macos: a("dashboard.imagehost.setup.platform_names.macos"),
             linux: a("dashboard.imagehost.setup.platform_names.linux"),
             ios: a("dashboard.imagehost.setup.platform_names.ios"),
             android: a("dashboard.imagehost.setup.platform_names.android")
           }), [a]),
-          j = (0, t.useMemo)(() => ({
+          y = (0, t.useMemo)(() => ({
             windows: `${p}#windows-desktop-app`,
             macos: `${p}#macos-desktop-app`,
             linux: `${p}#linux-deb`,
@@ -434,18 +434,12 @@
             android: `${p}#android-xshare`
           }), []),
           v = a("dashboard.imagehost.setup.shared.optional_hotkey"),
-          y = a("dashboard.imagehost.setup.shared.use_app"),
-          C = a("dashboard.imagehost.setup.common.app_name"),
-          k = a("dashboard.imagehost.setup.common.xshare_name"),
-          A = a("dashboard.imagehost.setup.common.xshare_config"),
-          B = a("dashboard.imagehost.setup.common.ios_shortcut_name"),
-          L = async e => {
-            try {
-              await navigator.clipboard.writeText(e), l.oR.success(a("dashboard.imagehost.setup.copy_success"))
-            } catch {
-              l.oR.error(a("dashboard.imagehost.setup.copy_failed"))
-            }
-          }, T = ({
+          C = a("dashboard.imagehost.setup.shared.use_app"),
+          k = a("dashboard.imagehost.setup.common.app_name"),
+          A = a("dashboard.imagehost.setup.common.xshare_name"),
+          B = a("dashboard.imagehost.setup.common.xshare_config"),
+          L = a("dashboard.imagehost.setup.common.ios_shortcut_name"),
+          T = ({
             n: e,
             children: a
           }) => (0, s.jsxs)("div", {
@@ -457,7 +451,9 @@
               className: c().setupStepText,
               children: a
             })]
-          }), R = async () => {
+          });
+        return (0, t.useEffect)(() => {
+          (async () => {
             let e = await fetch("/api/dashboard/imagehost/data", {
                 method: "POST",
                 headers: {
@@ -465,8 +461,8 @@
                 }
               }),
               a = await e.json();
-            e.ok ? G(a) : l.oR.error(a.error)
-          }, I = async () => {
+            e.ok ? g(a) : l.oR.error(a.error)
+          })(), (async () => {
             let e = await fetch("/api/dashboard/imagehost/appDownloadUrls", {
                 method: "POST",
                 headers: {
@@ -475,10 +471,8 @@
               }),
               a = await e.json();
             if (!e.ok) return l.oR.error(a.error), null;
-            S(a)
-          };
-        return (0, t.useEffect)(() => {
-          R(), I()
+            U(a)
+          })()
         }, []), (0, s.jsxs)(s.Fragment, {
           children: [(0, s.jsx)(l.l$, {
             richColors: !0,
@@ -498,7 +492,7 @@
                 children: Object.keys(u).map(e => (0, s.jsxs)("button", {
                   onClick: () => o(e),
                   className: `${c().setupTab} ${d===e?c().setupTabActive:""}`,
-                  children: [w[e], e === m() && (0, s.jsx)("span", {
+                  children: [j[e], e === m() && (0, s.jsx)("span", {
                     className: c().setupAutoBadge,
                     children: a("dashboard.imagehost.setup.tabs.detected")
                   })]
@@ -512,16 +506,22 @@
                   className: c().setupKeyRow,
                   children: [(0, s.jsx)("span", {
                     className: c().setupKeyValue,
-                    children: r ? g : x
+                    children: r ? x : w
                   }), (0, s.jsxs)("div", {
                     className: c().setupKeyActions,
                     children: [(0, s.jsxs)("span", {
                       className: c().uploadKeyButton,
-                      onClick: () => h(e => !e),
+                      onClick: () => N(e => !e),
                       children: [r ? b.A.hidePassword : b.A.password, " ", r ? a("dashboard.imagehost.setup.upload_key.hide") : a("dashboard.imagehost.setup.upload_key.reveal")]
                     }), (0, s.jsxs)("span", {
                       className: c().uploadKeyButton,
-                      onClick: () => L(g),
+                      onClick: () => (async e => {
+                        try {
+                          await navigator.clipboard.writeText(e), l.oR.success(a("dashboard.imagehost.setup.copy_success"))
+                        } catch {
+                          l.oR.error(a("dashboard.imagehost.setup.copy_failed"))
+                        }
+                      })(x),
                       children: [b.A.copy, " ", a("dashboard.imagehost.setup.upload_key.copy")]
                     })]
                   })]
@@ -535,7 +535,7 @@
                   className: c().setupStepsHeader,
                   children: (0, s.jsx)("h2", {
                     children: a("dashboard.imagehost.setup.steps_header", {
-                      platform: w[d]
+                      platform: j[d]
                     })
                   })
                 }), (0, s.jsx)("div", {
@@ -548,9 +548,9 @@
                             n: 1,
                             children: a("dashboard.imagehost.setup.windows.step1", {
                               link: (0, s.jsxs)("a", {
-                                href: N?.windows,
+                                href: S?.windows,
                                 download: !0,
-                                children: [n.A.externalLink, " ", C]
+                                children: [n.A.externalLink, " ", k]
                               })
                             })
                           }), (0, s.jsx)(T, {
@@ -561,7 +561,7 @@
                             children: v
                           }), (0, s.jsx)(T, {
                             n: 4,
-                            children: y
+                            children: C
                           }), (0, s.jsxs)("div", {
                             className: c().setupButtonWrapper,
                             children: [(0, s.jsx)("div", {
@@ -581,12 +581,12 @@
                                 }, "windows-warning")
                               })
                             }), (0, s.jsxs)("a", {
-                              href: j.windows,
+                              href: y.windows,
                               target: "_blank",
                               rel: "noreferrer",
                               className: c().openDocsButton,
                               children: [n.A.link, " ", a("dashboard.imagehost.setup.buttons.open_guide", {
-                                platform: w.windows
+                                platform: j.windows
                               })]
                             })]
                           })]
@@ -597,9 +597,9 @@
                             n: 1,
                             children: a("dashboard.imagehost.setup.macos.step1", {
                               link: (0, s.jsxs)("a", {
-                                href: N?.macos,
+                                href: S?.macos,
                                 download: !0,
-                                children: [n.A.externalLink, " ", C]
+                                children: [n.A.externalLink, " ", k]
                               })
                             })
                           }), (0, s.jsx)(T, {
@@ -629,16 +629,16 @@
                             children: v
                           }), (0, s.jsx)(T, {
                             n: 5,
-                            children: y
+                            children: C
                           }), (0, s.jsx)("div", {
                             className: c().setupButtonWrapper,
                             children: (0, s.jsxs)("a", {
-                              href: j.macos,
+                              href: y.macos,
                               target: "_blank",
                               rel: "noreferrer",
                               className: c().openDocsButton,
                               children: [n.A.link, " ", a("dashboard.imagehost.setup.buttons.open_guide", {
-                                platform: w.macos
+                                platform: j.macos
                               })]
                             })
                           })]
@@ -649,9 +649,9 @@
                             n: 1,
                             children: a("dashboard.imagehost.setup.linux.step1", {
                               link: (0, s.jsxs)("a", {
-                                href: N?.linux,
+                                href: S?.linux,
                                 download: !0,
-                                children: [n.A.externalLink, " ", C]
+                                children: [n.A.externalLink, " ", k]
                               })
                             })
                           }), (0, s.jsx)(T, {
@@ -662,16 +662,16 @@
                             children: v
                           }), (0, s.jsx)(T, {
                             n: 4,
-                            children: y
+                            children: C
                           }), (0, s.jsx)("div", {
                             className: c().setupButtonWrapper,
                             children: (0, s.jsxs)("a", {
-                              href: j.linux,
+                              href: y.linux,
                               target: "_blank",
                               rel: "noreferrer",
                               className: c().openDocsButton,
                               children: [n.A.link, " ", a("dashboard.imagehost.setup.buttons.open_guide", {
-                                platform: w.linux
+                                platform: j.linux
                               })]
                             })
                           })]
@@ -684,7 +684,7 @@
                               link: (0, s.jsxs)("a", {
                                 href: "https://github.com/tsdko/xshare/releases/latest",
                                 target: "_blank",
-                                children: [n.A.externalLink, " ", k]
+                                children: [n.A.externalLink, " ", A]
                               })
                             })
                           }), (0, s.jsx)(T, {
@@ -693,7 +693,7 @@
                               config: (0, s.jsxs)("a", {
                                 onClick: () => {
                                   let e, a, d;
-                                  return e = new Blob([JSON.stringify({
+                                  e = new Blob([JSON.stringify({
                                     Version: "13.1.0",
                                     Name: "guns.lol - Image Host",
                                     DestinationType: "ImageUploader, FileUploader",
@@ -701,7 +701,7 @@
                                     RequestURL: "https://guns.lol/api/imagehost/upload",
                                     Body: "MultipartFormData",
                                     Arguments: {
-                                      key: g
+                                      key: x
                                     },
                                     FileFormName: "file",
                                     URL: "$json:link$",
@@ -710,9 +710,9 @@
                                     Data: ""
                                   }, null, 2)], {
                                     type: "application/json"
-                                  }), a = window.URL.createObjectURL(e), void((d = document.createElement("a")).href = a, d.download = "guns.lol_config.sxcu", d.click(), window.URL.revokeObjectURL(a))
+                                  }), a = window.URL.createObjectURL(e), (d = document.createElement("a")).href = a, d.download = "guns.lol_config.sxcu", d.click(), window.URL.revokeObjectURL(a)
                                 },
-                                children: [n.A.externalLink, " ", A]
+                                children: [n.A.externalLink, " ", B]
                               })
                             })
                           }), (0, s.jsx)(T, {
@@ -730,12 +730,12 @@
                           }), (0, s.jsx)("div", {
                             className: c().setupButtonWrapper,
                             children: (0, s.jsxs)("a", {
-                              href: j.android,
+                              href: y.android,
                               target: "_blank",
                               rel: "noreferrer",
                               className: c().openDocsButton,
                               children: [n.A.link, " ", a("dashboard.imagehost.setup.buttons.open_guide", {
-                                platform: w.android
+                                platform: j.android
                               })]
                             })
                           })]
@@ -750,12 +750,12 @@
                                 target: "_blank",
                                 children: [n.A.externalLink, " ", a("dashboard.imagehost.setup.common.ios_shortcut_label")]
                               }),
-                              name: B
+                              name: L
                             })
                           }), (0, s.jsx)(T, {
                             n: 2,
                             children: a("dashboard.imagehost.setup.ios.step2", {
-                              name: B
+                              name: L
                             })
                           }), (0, s.jsx)(T, {
                             n: 3,
@@ -769,12 +769,12 @@
                           }), (0, s.jsx)("div", {
                             className: c().setupButtonWrapper,
                             children: (0, s.jsxs)("a", {
-                              href: j.ios,
+                              href: y.ios,
                               target: "_blank",
                               rel: "noreferrer",
                               className: c().openDocsButton,
                               children: [n.A.link, " ", a("dashboard.imagehost.setup.buttons.open_guide", {
-                                platform: w.ios
+                                platform: j.ios
                               })]
                             })
                           })]

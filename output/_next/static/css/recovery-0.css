@@ -1,0 +1,264 @@
+.GUNS__5e-0d557c88-14dbf77c-7c8b9b18 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 7px
+}
+
+.GUNS__9e-8c8ed7a0-91daed06-042363f1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px;
+  border: 2px solid #1c1c1c;
+  border-radius: 17px;
+  background: #171717;
+  text-decoration: none;
+  transition: border-color .22s ease, transform .22s ease, background-color .22s ease
+}
+
+.GUNS__9e-8c8ed7a0-91daed06-042363f1:hover {
+  border-color: #232323;
+  transform: translateY(-1px);
+  background: #1c1c1c
+}
+
+.GUNS__fa-870888a3-41ced431-69976c61 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: #141414;
+  color: #cfcfcf
+}
+
+.GUNS__fa-870888a3-41ced431-69976c61 svg {
+  width: 16px;
+  height: 16px
+}
+
+.GUNS__9e-8c8ed7a0-91daed06-042363f1 h2 {
+  margin: 0;
+  color: #f4f4f4;
+  font-size: 14px;
+  font-weight: 550
+}
+
+.GUNS__5b-761a0f57-0a72a245-a5e5862d {
+  display: flex;
+  flex-direction: column;
+  gap: 15px
+}
+
+.GUNS__5f-c11e9e70-ea9f1f93-c52fcac0 {
+  margin: 0;
+  color: #a5a5a5;
+  font-size: 14px
+}
+
+.GUNS__b3-5cfe527f-09a26f8a-f0ec6c79 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px
+}
+
+.GUNS__45-5784a138-6fe270ee-e343f6b4 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px
+}
+
+.GUNS__46-63ee2a12-ff58e5db-11bce2b8 {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border: 2px solid #1a1a1a;
+  border-radius: 15px;
+  padding: 10px 12px;
+  background-color: #151515;
+  color: #dddddd;
+  font-size: 14px
+}
+
+.GUNS__49-1a6948fa-d82bdf5c-8402712f {
+  color: #969696;
+  text-transform: capitalize
+}
+
+.GUNS__9e-2c55b8fb-1dc10264-aa77dc4f {
+  color: #93d8a3
+}
+
+.GUNS__4b-cd81bbff-2989e18b-5b9e71f9 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px
+}
+
+.GUNS__f5-0d50b4ab-01b24d47-e574ae4f {
+  border: 2px solid #1b1b1b;
+  border-radius: 15px;
+  background-color: #151515;
+  color: #dadada;
+  padding: 11px 12px;
+  font-size: 14px;
+  line-height: 1.45
+}
+
+.GUNS__b1-0f468169-94496de0-7c6ff945 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px
+}
+
+.GUNS__01-e71f52ef-fbee82c6-1d2aeef2 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 2px solid #1a1a1a;
+  border-radius: 16px;
+  background: #151515;
+  padding: 14px
+}
+
+.GUNS__3d-08fdbffa-110c55c5-8fbe9390 {
+  margin: 0;
+  color: #f2f2f2;
+  font-size: 16px;
+  font-weight: 580
+}
+
+.GUNS__3d-0ba865cd-642c9fd3-12030801 {
+  margin: 0;
+  color: #bcbcbc;
+  font-size: 14px;
+  line-height: 1.5
+}
+
+.GUNS__29-1973ca05-a4da642b-543c63ee {
+  margin: 0;
+  color: #9c9c9c;
+  font-size: 13px
+}
+
+.GUNS__b7-3b22f219-221eddcb-8f7ee495 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px
+}
+
+@media (max-width:500px) {
+  .GUNS__9e-8c8ed7a0-91daed06-042363f1 {
+    padding: 9px 11px
+  }
+}
+
+.GUNS__c7-bc3b8b45-b7d9da39-153ca154 {
+  text-decoration: none;
+  text-align: center
+}
+
+.GUNS__db-c1663c2f-5f435fa0-95665a7c {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: center
+}
+
+.GUNS__b9-0f02e1f1-aed2f6d3-ac115989 {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 2px solid #1a1a1a;
+  border-radius: 15px;
+  background-color: #151515;
+  padding: 12px
+}
+
+.GUNS__b9-0f02e1f1-aed2f6d3-ac115989 h1 {
+  margin: 0;
+  color: #f4f4f4;
+  font-size: 16.5px;
+  font-weight: 600
+}
+
+.GUNS__b9-0f02e1f1-aed2f6d3-ac115989 h3 {
+  margin: 0;
+  color: #a5a5a5;
+  font-size: 13px;
+  font-weight: 500
+}
+
+.GUNS__9b-69a82901-05de711d-a828b6fc {
+  margin-top: 10px;
+  border: 2px solid #1b1b1b;
+  border-radius: 15px;
+  background-color: #151515;
+  padding: 11px 12px
+}
+
+.GUNS__9b-69a82901-05de711d-a828b6fc h1 {
+  margin: 0;
+  color: #f2f2f2;
+  font-size: 14px;
+  font-weight: 450
+}
+
+.GUNS__0b-f161207f-83247a2c-b8b11e9e {
+  border: 2px solid #1b1b1b;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #161616, #141414);
+  padding: 12px
+}
+
+.GUNS__c1-05cea06d-d9937a86-20e7bd9b {
+  margin: 0;
+  color: #f1f1f1;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -.01em
+}
+
+.GUNS__29-fa41f9c4-1d789709-0230cd43 {
+  margin: 10px 0 0;
+  color: #a8a8a8;
+  font-size: 14px
+}
+
+.GUNS__57-7eb3557c-7df3f6b1-dd8aa5a1 {
+  list-style: none;
+  margin: 11px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px
+}
+
+.GUNS__2e-1a67a3d9-3c6f81c2-ede6f7ef {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #e2e2e2;
+  font-size: 14px
+}
+
+.GUNS__93-5ee561b7-7dc20d7c-9af3a106 {
+  color: #fafafa;
+  font-size: 16px;
+  line-height: 1.2;
+  transform: translateY(-1px)
+}
+
+.GUNS__d4-0f2b7dc1-d271521b-9c261c3b {
+  color: #d8befa;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 520
+}
+
+.GUNS__d4-0f2b7dc1-d271521b-9c261c3b:hover {
+  color: #e5d2ff
+}

@@ -188,12 +188,12 @@
       }) {
         let s = (0, d.kj)(),
           [a, r] = (0, n.useState)(),
-          [l, c] = (0, n.useState)(""),
-          h = (s, a) => {
+          [c, h] = (0, n.useState)(""),
+          p = (s, a) => {
             e({
               step: 1,
               data: {
-                selection: "other" === s ? l : s
+                selection: "other" === s ? c : s
               }
             }), r(a)
           };
@@ -210,25 +210,25 @@
             className: o().boxes,
             children: [(0, t.jsx)("div", {
               className: `${o().box} ${1===a&&o().selectedBox}`,
-              onClick: () => h("searchEngine", 1),
+              onClick: () => p("searchEngine", 1),
               children: (0, t.jsxs)("span", {
                 children: [i.internet, " ", s("dashboard.onboarding.step1.options.search_engine")]
               })
             }), (0, t.jsx)("div", {
               className: `${o().box} ${2===a&&o().selectedBox}`,
-              onClick: () => h("socialMediaProfile", 2),
+              onClick: () => p("socialMediaProfile", 2),
               children: (0, t.jsxs)("span", {
                 children: [i.profile, " ", s("dashboard.onboarding.step1.options.social_profile")]
               })
             }), (0, t.jsx)("div", {
               className: `${o().box} ${3===a&&o().selectedBox}`,
-              onClick: () => h("friend", 3),
+              onClick: () => p("friend", 3),
               children: (0, t.jsxs)("span", {
                 children: [i.friend, " ", s("dashboard.onboarding.step1.options.friend")]
               })
             }), (0, t.jsx)("div", {
               className: `${o().box} ${4===a&&o().selectedBox}`,
-              onClick: () => h("other", 4),
+              onClick: () => p("other", 4),
               children: (0, t.jsxs)("span", {
                 children: [i.other, " ", s("dashboard.onboarding.step1.options.other")]
               })
@@ -236,9 +236,9 @@
               className: o().otherInput,
               placeholder: s("dashboard.onboarding.step1.other_placeholder"),
               type: "text",
-              value: l,
+              value: c,
               onChange: s => {
-                c(s.target.value), 4 === a && e({
+                h(s.target.value), 4 === a && e({
                   step: 1,
                   data: {
                     selection: s.target.value
@@ -255,8 +255,8 @@
       }) {
         let s = (0, d.kj)(),
           [a, r] = (0, n.useState)(),
-          [l, c] = (0, n.useState)(""),
-          h = (s, a) => {
+          [l, h] = (0, n.useState)(""),
+          p = (s, a) => {
             e({
               step: 2,
               data: {
@@ -281,25 +281,25 @@
             className: o().boxes,
             children: [(0, t.jsx)("div", {
               className: `${o().box} ${1===a&&o().selectedBox}`,
-              onClick: () => h("personalUse", 1),
+              onClick: () => p("personalUse", 1),
               children: (0, t.jsxs)("span", {
                 children: [i.personal, " ", s("dashboard.onboarding.step2.options.personal")]
               })
             }), (0, t.jsx)("div", {
               className: `${o().box} ${2===a&&o().selectedBox}`,
-              onClick: () => h("brandPromotion", 2),
+              onClick: () => p("brandPromotion", 2),
               children: (0, t.jsxs)("span", {
                 children: [i.brand, " ", s("dashboard.onboarding.step2.options.brand")]
               })
             }), (0, t.jsx)("div", {
               className: `${o().box} ${3===a&&o().selectedBox}`,
-              onClick: () => h("contentSharing", 3),
+              onClick: () => p("contentSharing", 3),
               children: (0, t.jsxs)("span", {
                 children: [i.share, " ", s("dashboard.onboarding.step2.options.content_sharing")]
               })
             }), (0, t.jsx)("div", {
               className: `${o().box} ${4===a&&o().selectedBox}`,
-              onClick: () => h("other", 4),
+              onClick: () => p("other", 4),
               children: (0, t.jsxs)("span", {
                 children: [i.other, " ", s("dashboard.onboarding.step2.options.other")]
               })
@@ -309,7 +309,7 @@
               type: "text",
               value: l,
               onChange: s => {
-                c(s.target.value), 4 === a && e({
+                h(s.target.value), 4 === a && e({
                   step: 2,
                   data: {
                     selection: s.target.value
@@ -515,48 +515,10 @@
           [r, h] = (0, n.useState)(e.onboarding_step),
           [p, g] = (0, n.useState)(),
           x = '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-dasharray="15" stroke-dashoffset="15" stroke-linecap="round" stroke-width="2" d="M12 3C16.9706 3 21 7.02944 21 12"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="15;0"></animate><animateTransform attributeName="transform" dur="1.5s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg>',
-          j = (0, n.useMemo)(() => e => `${4!==e?s("dashboard.onboarding.buttons.continue"):s("dashboard.onboarding.buttons.finish")} <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12h16m0 0l-6-6m6 6l-6 6"></path></svg>`, [s]),
-          _ = j(r),
-          [w, N] = (0, n.useState)(_),
-          [k, S] = (0, n.useState)(s("dashboard.onboarding.buttons.skip")),
-          C = async () => {
-            try {
-              S(x);
-              let e = await fetch("https://guns.lol/api/dashboard/onboarding", {
-                  method: "POST",
-                  body: JSON.stringify({
-                    data: {
-                      _s: 0
-                    },
-                    step: r,
-                    skip: r
-                  })
-                }),
-                s = await e.json();
-              e.ok ? 4 !== r ? setTimeout(function() {
-                h(s.step), N(j(s.step))
-              }, 600) : location.href = "/account" : (b.oR.error(s.error), setTimeout(function() {
-                N(j(s.step))
-              }, 600))
-            } finally {
-              setTimeout(function() {
-                S(s("dashboard.onboarding.buttons.skip"))
-              }, 600)
-            }
-          }, T = async () => {
-            if (!p || !p?.data?.selection && a.includes(r)) return b.oR.error(s("dashboard.onboarding.errors.selection_required"));
-            N(x);
-            let e = await fetch("https://guns.lol/api/dashboard/onboarding", {
-                method: "POST",
-                body: JSON.stringify(p)
-              }),
-              t = await e.json();
-            e.ok ? (4 !== r ? setTimeout(function() {
-              h(t.step), N(j(t.step))
-            }, 600) : location.href = "/account", g(void 0)) : (b.oR.error(t.error), setTimeout(function() {
-              N(j(t.step))
-            }, 600))
-          };
+          _ = (0, n.useMemo)(() => e => `${4!==e?s("dashboard.onboarding.buttons.continue"):s("dashboard.onboarding.buttons.finish")} <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12h16m0 0l-6-6m6 6l-6 6"></path></svg>`, [s]),
+          w = _(r),
+          [N, k] = (0, n.useState)(w),
+          [S, C] = (0, n.useState)(s("dashboard.onboarding.buttons.skip"));
         return (0, t.jsxs)(t.Fragment, {
           children: [(0, t.jsx)(b.l$, {
             richColors: !0,
@@ -609,14 +571,51 @@
                 }), (0, t.jsxs)("div", {
                   className: o().onboardingButtons,
                   children: [(0, t.jsx)("span", {
-                    onClick: T,
+                    onClick: async () => {
+                      if (!p || !p?.data?.selection && a.includes(r)) return b.oR.error(s("dashboard.onboarding.errors.selection_required"));
+                      k(x);
+                      let e = await fetch("https://guns.lol/api/dashboard/onboarding", {
+                          method: "POST",
+                          body: JSON.stringify(p)
+                        }),
+                        t = await e.json();
+                      e.ok ? (4 !== r ? setTimeout(function() {
+                        h(t.step), k(_(t.step))
+                      }, 600) : location.href = "/account", g(void 0)) : (b.oR.error(t.error), setTimeout(function() {
+                        k(_(t.step))
+                      }, 600))
+                    },
                     dangerouslySetInnerHTML: {
-                      __html: w
+                      __html: N
                     }
                   }), a.includes(r) && (0, t.jsx)("span", {
-                    onClick: C,
+                    onClick: async () => {
+                      try {
+                        C(x);
+                        let e = await fetch("https://guns.lol/api/dashboard/onboarding", {
+                            method: "POST",
+                            body: JSON.stringify({
+                              data: {
+                                _s: 0
+                              },
+                              step: r,
+                              skip: r
+                            })
+                          }),
+                          s = await e.json();
+                        e.ok ? 4 !== r ? setTimeout(function() {
+                          h(s.step), k(_(s.step))
+                        }, 600) : location.href = "/account" : (b.oR.error(s.error), setTimeout(function() {
+                          k(_(s.step))
+                        }, 600))
+                      } finally {
+                        setTimeout(function() {
+                          C(s("dashboard.onboarding.buttons.skip"))
+                        }, 600)
+                      }
+                    },
                     dangerouslySetInnerHTML: {
-                      __html: k
+                      __html: S
                     }
                   })]
                 })]
@@ -765,16 +764,16 @@
         value: e,
         timeout: s = 2e3,
         children: a,
-        spanClassName: r,
-        opts: o
+        spanClassName: o,
+        opts: i
       }) {
-        let [i, d] = (0, n.useState)(!1), l = (0, n.useRef)(null);
+        let [d, l] = (0, n.useState)(!1), c = (0, n.useRef)(null);
         (0, n.useEffect)(() => () => {
-          l.current && clearTimeout(l.current)
+          c.current && clearTimeout(c.current)
         }, []);
-        let c = (0, n.useMemo)(() => "undefined" != typeof navigator && !!navigator.clipboard, [!0]),
-          h = (0, n.useCallback)(async () => {
-            if ("undefined" == typeof document) return !1;
+        let h = (0, n.useMemo)(() => "u" > typeof navigator && !!navigator.clipboard, [!0]),
+          p = (0, n.useCallback)(async () => {
+            if ("u" < typeof document) return !1;
             try {
               let s = document.createElement("textarea");
               s.value = e, s.style.position = "fixed", s.style.opacity = "0", document.body.appendChild(s), s.focus(), s.select();
@@ -784,33 +783,33 @@
               return !1
             }
           }, [e]),
-          p = (0, n.useCallback)(async () => {
-            if (c && window.isSecureContext && navigator.clipboard) try {
+          m = (0, n.useCallback)(async () => {
+            if (h && window.isSecureContext && navigator.clipboard) try {
               return await navigator.clipboard.writeText(e), !0
             } catch {}
-            return await h()
-          }, [h, !0, c, e]),
-          m = (0, n.useCallback)(async () => {
-            await p() && (d(!0), l.current && clearTimeout(l.current), l.current = setTimeout(() => d(!1), s))
-          }, [p, s]),
-          g = (0, t.jsx)("span", {
+            return await p()
+          }, [p, !0, h, e]),
+          g = (0, n.useCallback)(async () => {
+            await m() && (l(!0), c.current && clearTimeout(c.current), c.current = setTimeout(() => l(!1), s))
+          }, [m, s]),
+          u = (0, t.jsx)("span", {
             onClick: () => {
-              m()
+              g()
             },
-            className: r,
+            className: o,
             tabIndex: 0,
             onKeyDown: e => {
-              ("Enter" === e.key || " " === e.key) && (e.preventDefault(), m())
+              ("Enter" === e.key || " " === e.key) && (e.preventDefault(), g())
             },
-            children: i ? o?.copiedIcon ?? o?.copiedText ?? "Copied" : o?.copyIcon ?? o?.copyText ?? "Copy"
+            children: d ? i?.copiedIcon ?? i?.copiedText ?? "Copied" : i?.copyIcon ?? i?.copyText ?? "Copy"
           });
         return "function" == typeof a ? (0, t.jsx)(t.Fragment, {
           children: a({
-            copied: i,
-            copy: m,
-            isSupported: c
+            copied: d,
+            copy: g,
+            isSupported: h
           })
-        }) : g
+        }) : u
       }
     }
   }

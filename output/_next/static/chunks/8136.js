@@ -115,22 +115,22 @@
         icon: a,
         placeholder: t,
         data: n,
-        value: o,
-        defaultValue: m = null,
-        onChangeFunction: p,
-        dropdownMaxHeight: c = 240,
-        dropdownClassName: h,
-        className: u,
-        disabled: v,
-        name: g,
-        required: f,
-        id: b,
-        onFocus: x,
-        onBlur: j,
-        onKeyDown: y,
-        ..._
+        value: m,
+        defaultValue: p = null,
+        onChangeFunction: c,
+        dropdownMaxHeight: h = 240,
+        dropdownClassName: u,
+        className: v,
+        disabled: g,
+        name: f,
+        required: b,
+        id: x,
+        onFocus: j,
+        onBlur: y,
+        onKeyDown: _,
+        ...N
       }) {
-        let N = (0, l.useMemo)(() => Array.isArray(n) ? n.map(e => "string" == typeof e ? {
+        let A = (0, l.useMemo)(() => Array.isArray(n) ? n.map(e => "string" == typeof e ? {
             value: e,
             label: e
           } : e?.value === void 0 || e?.value === null ? null : {
@@ -138,22 +138,22 @@
             label: e.label ?? e.value,
             disabled: e.disabled ?? !1
           }).filter(e => !!e) : [], [n]),
-          A = void 0 !== o,
-          [T, w] = (0, l.useState)(m ?? null),
-          [S, C] = (0, l.useState)(!1),
-          [k, $] = (0, l.useState)(!1),
-          [R, M] = (0, l.useState)(-1),
-          O = (0, l.useRef)(null),
+          T = void 0 !== m,
+          [w, S] = (0, l.useState)(p ?? null),
+          [C, k] = (0, l.useState)(!1),
+          [$, R] = (0, l.useState)(!1),
+          [M, O] = (0, l.useState)(-1),
           q = (0, l.useRef)(null),
           F = (0, l.useRef)(null),
           I = (0, l.useRef)(null),
-          [L, B] = (0, l.useState)(null),
-          [E, D] = (0, l.useState)(!1),
-          W = (0, l.useId)(),
-          U = b ?? W,
-          P = `${U}-dropdown`,
-          V = (0, l.useCallback)(() => {
-            let e = q.current;
+          L = (0, l.useRef)(null),
+          [B, E] = (0, l.useState)(null),
+          [D, W] = (0, l.useState)(!1),
+          U = (0, l.useId)(),
+          P = x ?? U,
+          V = `${P}-dropdown`,
+          H = (0, l.useCallback)(() => {
+            let e = F.current;
             if (!e) return;
             let a = e.getBoundingClientRect(),
               t = window.visualViewport,
@@ -161,58 +161,58 @@
               r = t?.offsetTop ?? 0,
               l = t?.width ?? window.innerWidth,
               i = r + (t?.height ?? window.innerHeight),
-              n = I.current,
-              d = F.current,
+              n = L.current,
+              d = I.current,
               o = n && d ? Math.max(12, n.offsetHeight - d.clientHeight) : 16,
-              m = d?.scrollHeight ?? Math.max(40, 40 * N.length),
-              p = Math.min(m, c) + o,
-              h = Math.max(0, i - a.bottom - 9 - 8),
+              m = d?.scrollHeight ?? Math.max(40, 40 * A.length),
+              p = Math.min(m, h) + o,
+              c = Math.max(0, i - a.bottom - 9 - 8),
               u = Math.max(0, a.top - r - 9 - 8),
-              v = p > h && u > h ? "top" : "bottom",
-              g = Math.max(40, Math.min(c, ("top" === v ? u : h) - o)),
+              v = p > c && u > c ? "top" : "bottom",
+              g = Math.max(40, Math.min(h, ("top" === v ? u : c) - o)),
               f = Math.min(m, g) + o,
               b = Math.min(a.width, Math.max(0, l - 16));
-            B({
+            E({
               left: Math.min(Math.max(a.left, s + 8), Math.max(s + 8, s + l - 8 - b)),
               top: Math.min("top" === v ? Math.max(r + 8, a.top - 9 - f) : a.bottom + 9, Math.max(r + 8, i - 8 - f)),
               width: b,
               listMaxHeight: g,
               placement: v
             })
-          }, [c, N.length]);
+          }, [h, A.length]);
         (0, l.useEffect)(() => {
-          A || w(m ?? null)
-        }, [m, A]), (0, l.useEffect)(() => {
-          D(!0)
+          T || S(p ?? null)
+        }, [p, T]), (0, l.useEffect)(() => {
+          W(!0)
         }, []);
-        let H = A ? o ?? null : T,
-          z = null == H ? "" : String(H),
-          G = N.find(e => e.value === H) ?? null,
-          J = !!G || null != H && "" != `${H}`;
+        let z = T ? m ?? null : w,
+          G = null == z ? "" : String(z),
+          J = A.find(e => e.value === z) ?? null,
+          Z = !!J || null != z && "" != `${z}`;
         (0, l.useEffect)(() => {
-          S ? M(G && !G.disabled ? N.findIndex(e => e.value === G.value) : N.findIndex(e => !e.disabled)) : M(-1)
-        }, [S, N, G]), (0, l.useEffect)(() => {
-          if (!S) return;
-          V();
-          let e = window.requestAnimationFrame(V);
-          return window.addEventListener("resize", V), window.addEventListener("scroll", V, !0), window.visualViewport?.addEventListener("resize", V), window.visualViewport?.addEventListener("scroll", V), () => {
-            window.cancelAnimationFrame(e), window.removeEventListener("resize", V), window.removeEventListener("scroll", V, !0), window.visualViewport?.removeEventListener("resize", V), window.visualViewport?.removeEventListener("scroll", V)
+          C ? O(J && !J.disabled ? A.findIndex(e => e.value === J.value) : A.findIndex(e => !e.disabled)) : O(-1)
+        }, [C, A, J]), (0, l.useEffect)(() => {
+          if (!C) return;
+          H();
+          let e = window.requestAnimationFrame(H);
+          return window.addEventListener("resize", H), window.addEventListener("scroll", H, !0), window.visualViewport?.addEventListener("resize", H), window.visualViewport?.addEventListener("scroll", H), () => {
+            window.cancelAnimationFrame(e), window.removeEventListener("resize", H), window.removeEventListener("scroll", H, !0), window.visualViewport?.removeEventListener("resize", H), window.visualViewport?.removeEventListener("scroll", H)
           }
-        }, [S, V]), (0, l.useEffect)(() => {
-          if (!S) return;
+        }, [C, H]), (0, l.useEffect)(() => {
+          if (!C) return;
           let e = e => {
             let a = e.target,
-              t = O.current?.contains(a),
-              s = I.current?.contains(a);
-            t || s || C(!1)
+              t = q.current?.contains(a),
+              s = L.current?.contains(a);
+            t || s || k(!1)
           };
           return document.addEventListener("mousedown", e), document.addEventListener("touchstart", e), () => {
             document.removeEventListener("mousedown", e), document.removeEventListener("touchstart", e)
           }
-        }, [S]), (0, l.useEffect)(() => {
-          if (!S || R < 0) return;
-          let e = F.current,
-            a = e?.children[R];
+        }, [C]), (0, l.useEffect)(() => {
+          if (!C || M < 0) return;
+          let e = I.current,
+            a = e?.children[M];
           if (e && a) {
             let t = a.offsetTop,
               s = t + a.offsetHeight,
@@ -220,46 +220,46 @@
               l = r + e.clientHeight;
             t < r ? e.scrollTop = t : s > l && (e.scrollTop = s - e.clientHeight)
           }
-        }, [R, S]);
-        let Z = e => {
-            let a = N[e];
+        }, [M, C]);
+        let K = e => {
+            let a = A[e];
             if (a && !a.disabled) {
               var t;
-              t = a.value, A || w(t), p?.(t), C(!1)
+              t = a.value, T || S(t), c?.(t), k(!1)
             }
           },
-          K = e => {
-            if (!N.length || !N.some(e => !e.disabled)) return;
-            let a = R;
-            for (let t = 0; t < N.length; t += 1)
-              if (a = (a + e + N.length) % N.length, !N[a].disabled) {
-                M(a);
+          Q = e => {
+            if (!A.length || !A.some(e => !e.disabled)) return;
+            let a = M;
+            for (let t = 0; t < A.length; t += 1)
+              if (a = (a + e + A.length) % A.length, !A[a].disabled) {
+                O(a);
                 break
               }
           },
-          Q = G?.label ?? (J ? String(H ?? "") : t),
-          X = (0, s.jsx)("div", {
-            ref: I,
-            className: (0, r.A)(d().dropdown, h),
-            "data-open": S,
-            "data-placement": L?.placement ?? "bottom",
-            id: P,
+          X = J?.label ?? (Z ? String(z ?? "") : t),
+          Y = (0, s.jsx)("div", {
+            ref: L,
+            className: (0, r.A)(d().dropdown, u),
+            "data-open": C,
+            "data-placement": B?.placement ?? "bottom",
+            id: V,
             style: {
               position: "fixed",
-              width: L?.width,
-              left: L?.left,
-              top: L?.top
+              width: B?.width,
+              left: B?.left,
+              top: B?.top
             },
-            children: N.length > 0 ? (0, s.jsx)("ul", {
-              ref: F,
+            children: A.length > 0 ? (0, s.jsx)("ul", {
+              ref: I,
               className: d().optionList,
               style: {
-                maxHeight: L?.listMaxHeight ?? c
+                maxHeight: B?.listMaxHeight ?? h
               },
-              children: N.map((e, a) => {
-                let t = `${P}-option-${a}`,
-                  r = a === R,
-                  l = e.value === H;
+              children: A.map((e, a) => {
+                let t = `${V}-option-${a}`,
+                  r = a === M,
+                  l = e.value === z;
                 return (0, s.jsx)("li", {
                   id: t,
                   "data-highlighted": r,
@@ -268,9 +268,9 @@
                   className: d().option,
                   onMouseDown: e => e.preventDefault(),
                   onMouseEnter: () => {
-                    e.disabled || M(a)
+                    e.disabled || O(a)
                   },
-                  onClick: () => Z(a),
+                  onClick: () => K(a),
                   children: (0, s.jsx)("span", {
                     children: e.label
                   })
@@ -281,54 +281,54 @@
               children: "No options available"
             })
           }),
-          Y = E && "undefined" != typeof document ? (0, i.createPortal)(X, document.body) : null,
-          ee = "string" == typeof e ? e : void 0;
+          ee = D && "u" > typeof document ? (0, i.createPortal)(Y, document.body) : null,
+          ea = "string" == typeof e ? e : void 0;
         return (0, s.jsxs)("div", {
           className: d().container,
-          ref: O,
-          "data-dashboard-feature-label": ee,
+          ref: q,
+          "data-dashboard-feature-label": ea,
           children: [e && (0, s.jsx)("div", {
             className: d().label,
             children: e
-          }), g && (0, s.jsx)("input", {
+          }), f && (0, s.jsx)("input", {
             type: "hidden",
-            name: g,
-            value: z,
-            required: f
+            name: f,
+            value: G,
+            required: b
           }), (0, s.jsxs)("div", {
-            className: (0, r.A)(d().shell, u),
-            "data-open": S,
-            "data-focused": k,
-            "data-disabled": v,
-            ref: q,
+            className: (0, r.A)(d().shell, v),
+            "data-open": C,
+            "data-focused": $,
+            "data-disabled": g,
+            ref: F,
             children: [a && (0, s.jsx)("span", {
               className: d().iconSlot,
               children: a
             }), (0, s.jsx)("button", {
-              ..._,
-              id: U,
+              ...N,
+              id: P,
               type: "button",
               className: (0, r.A)(d().trigger, a ? d().triggerWithIcon : void 0),
               onFocus: e => {
-                $(!0), x?.(e)
+                R(!0), j?.(e)
               },
               onBlur: e => {
                 let a = e.relatedTarget;
-                a && O.current?.contains(a) || ($(!1), C(!1)), j?.(e)
+                a && q.current?.contains(a) || (R(!1), k(!1)), y?.(e)
               },
               onClick: () => {
-                v || C(e => {
+                g || k(e => {
                   let a = !e;
-                  return !e && a && V(), a
+                  return !e && a && H(), a
                 })
               },
               onKeyDown: e => {
-                v || ("ArrowDown" === e.key ? (e.preventDefault(), S ? K(1) : (V(), C(!0))) : "ArrowUp" === e.key ? (e.preventDefault(), S ? K(-1) : (V(), C(!0))) : "Enter" === e.key || " " === e.key ? (e.preventDefault(), S ? R >= 0 && Z(R) : (V(), C(!0))) : "Escape" === e.key ? S && (e.preventDefault(), C(!1)) : "Tab" === e.key && C(!1)), y?.(e)
+                g || ("ArrowDown" === e.key ? (e.preventDefault(), C ? Q(1) : (H(), k(!0))) : "ArrowUp" === e.key ? (e.preventDefault(), C ? Q(-1) : (H(), k(!0))) : "Enter" === e.key || " " === e.key ? (e.preventDefault(), C ? M >= 0 && K(M) : (H(), k(!0))) : "Escape" === e.key ? C && (e.preventDefault(), k(!1)) : "Tab" === e.key && k(!1)), _?.(e)
               },
-              disabled: v,
+              disabled: g,
               children: (0, s.jsx)("span", {
-                className: (0, r.A)(d().value, !J && d().placeholder),
-                children: Q || t || "Select an option"
+                className: (0, r.A)(d().value, !Z && d().placeholder),
+                children: X || t || "Select an option"
               })
             }), (0, s.jsxs)("span", {
               className: d().chevrons,
@@ -338,7 +338,7 @@
                 children: "▼"
               })]
             })]
-          }), Y]
+          }), ee]
         })
       }
     },
@@ -372,24 +372,24 @@
         let a = (0, f.kj)(),
           [t, l] = (0, r.useState)(""),
           [n, d] = (0, r.useState)("trending"),
-          [o, y] = (0, r.useState)(null),
-          [_, N] = (0, r.useState)(1),
-          [A, T] = (0, r.useState)(!0),
-          [w, S] = (0, r.useState)({
+          [o, _] = (0, r.useState)(null),
+          [N, A] = (0, r.useState)(1),
+          [T, w] = (0, r.useState)(!0),
+          [S, C] = (0, r.useState)({
             search: "",
             sort: "",
             templateAuthor: ""
           }),
-          [C, k] = (0, r.useState)(!1),
-          [$, R] = (0, r.useState)(!1),
-          [M, O] = (0, r.useState)(""),
-          [q, F] = (0, r.useState)(""),
-          [I, L] = (0, r.useState)(null),
-          B = e.username,
-          E = new Date().getTime(),
-          [D, W] = (0, r.useState)(e.favorite_templates || []),
-          [U, P] = (0, r.useState)(!0),
-          V = {
+          [k, $] = (0, r.useState)(!1),
+          [R, M] = (0, r.useState)(!1),
+          [O, q] = (0, r.useState)(""),
+          [F, I] = (0, r.useState)(""),
+          [L, B] = (0, r.useState)(null),
+          E = e.username,
+          D = new Date().getTime(),
+          [W, U] = (0, r.useState)(e.favorite_templates || []),
+          [P, V] = (0, r.useState)(!0),
+          H = {
             name: "",
             id: "",
             premiumOnly: !1,
@@ -399,13 +399,13 @@
               avatar: ""
             }
           },
-          [H, z] = (0, r.useState)(V),
-          [G] = (0, j.A)(t, 600);
+          [z, G] = (0, r.useState)(H),
+          [J] = (0, j.A)(t, 600);
         (0, r.useEffect)(() => {
-          C && G !== w.search && K(void 0, G)
-        }, [C, G, w.search]);
-        let J = (0, r.useMemo)(() => "applyTemplate" === M ? H.premiumOnly && !e.premium ? a("dashboard.templates.shared.modal.apply.premium_only_title") : a("dashboard.templates.shared.modal.apply.title") : "authorFilter" === M ? a("dashboard.templates.library.modal.author_filter.title") : a("dashboard.templates.shared.modal.apply.title"), [M, H.premiumOnly, e.premium, a]),
-          Z = (0, r.useMemo)(() => [{
+          k && J !== S.search && Q(void 0, J)
+        }, [k, J, S.search]);
+        let Z = (0, r.useMemo)(() => "applyTemplate" === O ? z.premiumOnly && !e.premium ? a("dashboard.templates.shared.modal.apply.premium_only_title") : a("dashboard.templates.shared.modal.apply.title") : "authorFilter" === O ? a("dashboard.templates.library.modal.author_filter.title") : a("dashboard.templates.shared.modal.apply.title"), [O, z.premiumOnly, e.premium, a]),
+          K = (0, r.useMemo)(() => [{
             label: a("dashboard.templates.library.sort.options.newest"),
             value: "newest"
           }, {
@@ -421,11 +421,11 @@
             label: a("dashboard.templates.library.sort.options.premium"),
             value: "premium"
           }], [a]),
-          K = async (e, a) => {
+          Q = async (e, a) => {
             let s = "string" == typeof e ? e : n,
               r = "string" == typeof a ? a : t;
-            if (r === w.search && s === w.sort && (I?.username || "") === w.templateAuthor) return;
-            T(!0), N(1);
+            if (r === S.search && s === S.sort && (L?.username || "") === S.templateAuthor) return;
+            w(!0), A(1);
             let l = await fetch("https://guns.lol/api/dashboard/templates/library", {
                 method: "POST",
                 headers: {
@@ -435,41 +435,20 @@
                   page: 1,
                   sort: s,
                   search: r,
-                  templateAuthor: I?.username
+                  templateAuthor: L?.username
                 })
               }),
               i = await l.json();
-            l.ok ? (P(!(i.templates.length < 10)), y(i.templates)) : c.oR.error(i.error), setTimeout(() => {
-              T(!1)
-            }, 500), S({
+            l.ok ? (V(!(i.templates.length < 10)), _(i.templates)) : c.oR.error(i.error), setTimeout(() => {
+              w(!1)
+            }, 500), C({
               search: r,
               sort: s,
-              templateAuthor: I?.username || ""
+              templateAuthor: L?.username || ""
             })
-          }, Q = async e => {
-            e.target.style.pointerEvents = "none", e.target.innerHTML = (0, h.qV)(m.A.loading);
-            try {
-              let e = await fetch("https://guns.lol/api/dashboard/templates/library?type=scroll_loading", {
-                  method: "POST",
-                  headers: {
-                    "Content-Type": "application/json"
-                  },
-                  body: JSON.stringify({
-                    page: _ + 1,
-                    sort: n,
-                    search: t,
-                    templateAuthor: I?.username
-                  })
-                }),
-                a = await e.json();
-              e.ok ? (y(e => [...e, ...a.templates]), P(a.hasMore), N(e => e + 1)) : c.oR.error(a.error)
-            } finally {
-              e.target.style.pointerEvents = "auto", e.target.innerHTML = `${(0,h.qV)(m.A.loadMore)} ${a("dashboard.templates.shared.actions.load_more")}`
-            }
           };
-        (0, r.useEffect)(() => {
-          C || e();
-          async function e() {
+        return (0, r.useEffect)(() => {
+          k || async function() {
             let e = await fetch("https://guns.lol/api/dashboard/templates/library", {
                 method: "POST",
                 headers: {
@@ -482,72 +461,37 @@
                 })
               }),
               a = await e.json();
-            e.ok ? (P(!(a.templates.length < 10)), y(a.templates)) : c.oR.error(a.error), T(!1), k(!0)
-          }
-        }, [n, t, o]);
-        let X = async e => {
-          let a = await fetch("https://guns.lol/api/dashboard/templates/favorite", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({
-                templateId: e
-              })
-            }),
-            t = await a.json();
-          a.ok ? (c.oR.success(t.message), W(t.favorite_templates), "favorite" === t.type ? o?.filter(a => {
-            a.id === e && (a.favorites += 1)
-          }) : o?.filter(a => {
-            a.id === e && a.favorites > 0 && (a.favorites -= 1)
-          })) : c.oR.error(t.error)
-        }, Y = async () => {
-          if ("" === q) return void c.oR.error(a("dashboard.templates.library.modal.author_filter.errors.username_required"));
-          let e = await fetch("https://guns.lol/api/dashboard/templates/templateAuthor", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({
-                username: q
-              })
-            }),
-            t = await e.json();
-          e.ok ? L({
-            username: t.username,
-            avatar: t.avatar,
-            displayName: t.display_name
-          }) : c.oR.error(t.error)
-        };
-        return (0, s.jsxs)(s.Fragment, {
+            e.ok ? (V(!(a.templates.length < 10)), _(a.templates)) : c.oR.error(a.error), w(!1), $(!0)
+          }()
+        }, [n, t, o]), (0, s.jsxs)(s.Fragment, {
           children: [(0, s.jsx)(b.A, {
-            opened: $,
-            onClose: () => R(!1),
-            size: H.premiumOnly && !e.premium ? "auto" : "500px",
-            title: J,
+            opened: R,
+            onClose: () => M(!1),
+            size: z.premiumOnly && !e.premium ? "auto" : "500px",
+            title: Z,
             centered: !0,
-            children: "applyTemplate" === M ? (0, s.jsx)(u.A, {
-              selectedTemplate: H,
+            children: "applyTemplate" === O ? (0, s.jsx)(u.A, {
+              selectedTemplate: z,
               userDetails: e,
-              closeModal: () => R(!1)
-            }) : "authorFilter" === M && (0, s.jsx)("div", {
+              closeModal: () => M(!1)
+            }) : "authorFilter" === O && (0, s.jsx)("div", {
               className: i().authorFilterContainer,
-              children: I ? (0, s.jsxs)("div", {
+              children: L ? (0, s.jsxs)("div", {
                 className: i().templateAuthorFilterInformationContainer,
                 children: [(0, s.jsxs)("div", {
                   className: i().templateAuthorFilterInformation,
                   children: [(0, s.jsx)("img", {
-                    src: I.avatar,
+                    src: L.avatar,
                     alt: "Avatar"
                   }), (0, s.jsxs)("div", {
                     className: i().templateAuthorFilterInformationText,
                     children: [(0, s.jsx)("h1", {
-                      children: I.displayName || I.username
+                      children: L.displayName || L.username
                     }), (0, s.jsx)("a", {
-                      href: `/${I.username}`,
+                      href: `/${L.username}`,
                       target: "_blank",
                       children: a("dashboard.templates.library.modal.author_filter.profile_link", {
-                        username: I.username
+                        username: L.username
                       })
                     })]
                   })]
@@ -555,13 +499,13 @@
                   className: i().authorFilterContainerButtonContainer,
                   children: [(0, s.jsx)("span", {
                     onClick: () => {
-                      K(), R(!1)
+                      Q(), M(!1)
                     },
                     className: i().authorFilterContainerButton,
                     children: a("dashboard.templates.library.modal.author_filter.search_templates_button")
                   }), (0, s.jsx)("span", {
                     onClick: () => {
-                      F(""), L(null)
+                      I(""), B(null)
                     },
                     className: i().authorFilterContainerButtonClose,
                     children: a("dashboard.templates.library.modal.author_filter.remove_button")
@@ -572,18 +516,35 @@
                   featureName: a("dashboard.templates.library.modal.author_filter.input_label"),
                   icon: m.A.defaultAvatar,
                   placeholder: a("dashboard.templates.library.modal.author_filter.input_placeholder"),
-                  value: q,
+                  value: F,
                   onChangeFunction: e => {
-                    F(e.target.value)
+                    I(e.target.value)
                   }
                 }), (0, s.jsxs)("div", {
                   className: i().authorFilterContainerButtonContainer,
                   children: [(0, s.jsx)("span", {
-                    onClick: Y,
+                    onClick: async () => {
+                      if ("" === F) return void c.oR.error(a("dashboard.templates.library.modal.author_filter.errors.username_required"));
+                      let e = await fetch("https://guns.lol/api/dashboard/templates/templateAuthor", {
+                          method: "POST",
+                          headers: {
+                            "Content-Type": "application/json"
+                          },
+                          body: JSON.stringify({
+                            username: F
+                          })
+                        }),
+                        t = await e.json();
+                      e.ok ? B({
+                        username: t.username,
+                        avatar: t.avatar,
+                        displayName: t.display_name
+                      }) : c.oR.error(t.error)
+                    },
                     className: i().authorFilterContainerButton,
                     children: a("dashboard.templates.library.modal.author_filter.search_button")
                   }), (0, s.jsx)("span", {
-                    onClick: () => R(!1),
+                    onClick: () => M(!1),
                     className: i().authorFilterContainerButtonClose,
                     children: a("dashboard.templates.actions.close")
                   })]
@@ -605,7 +566,7 @@
                   value: t,
                   maxLength: 40,
                   onKeyPress: e => {
-                    "Enter" === e.key && (e.preventDefault(), K())
+                    "Enter" === e.key && (e.preventDefault(), Q())
                   },
                   onChange: e => {
                     l(e.target.value)
@@ -622,7 +583,7 @@
                 content: a("dashboard.templates.library.search.button"),
                 children: (0, s.jsx)("span", {
                   className: i().searchButton,
-                  onClick: K,
+                  onClick: Q,
                   children: m.A.search
                 })
               })]
@@ -630,24 +591,24 @@
               className: i().filterWrapper,
               children: [(0, s.jsx)(p.A, {
                 onChangeFunction: e => {
-                  d(e), K(e)
+                  d(e), Q(e)
                 },
                 value: n,
-                data: Z,
+                data: K,
                 icon: m.A.sortBy,
                 placeholder: a("dashboard.templates.library.sort.placeholder"),
                 className: i().filterSelectInput
               }), (0, s.jsx)("span", {
                 className: i().userFilter,
                 onClick: () => {
-                  z(V), O("authorFilter"), R(!0)
+                  G(H), q("authorFilter"), M(!0)
                 },
-                children: q ? m.A.userFilterActive : m.A.userFilter
+                children: F ? m.A.userFilterActive : m.A.userFilter
               })]
             })]
           }), (0, s.jsx)("div", {
             className: i().templateLibrary,
-            children: A ? (0, s.jsx)("div", {
+            children: T ? (0, s.jsx)("div", {
               className: i().loadingContainer,
               children: m.A.loading
             }) : (0, s.jsx)(s.Fragment, {
@@ -670,11 +631,27 @@
                         children: [m.A.premium, " ", a("dashboard.templates.shared.badges.premium")]
                       })
                     }), (0, s.jsx)(g.A, {
-                      content: D.includes(e.id) ? a("dashboard.templates.shared.tooltips.unfavorite") : a("dashboard.templates.shared.tooltips.favorite"),
+                      content: W.includes(e.id) ? a("dashboard.templates.shared.tooltips.unfavorite") : a("dashboard.templates.shared.tooltips.favorite"),
                       children: (0, s.jsx)("span", {
-                        onClick: () => X(e.id),
+                        onClick: () => (async e => {
+                          let a = await fetch("https://guns.lol/api/dashboard/templates/favorite", {
+                              method: "POST",
+                              headers: {
+                                "Content-Type": "application/json"
+                              },
+                              body: JSON.stringify({
+                                templateId: e
+                              })
+                            }),
+                            t = await a.json();
+                          a.ok ? (c.oR.success(t.message), U(t.favorite_templates), "favorite" === t.type ? o?.filter(a => {
+                            a.id === e && (a.favorites += 1)
+                          }) : o?.filter(a => {
+                            a.id === e && a.favorites > 0 && (a.favorites -= 1)
+                          })) : c.oR.error(t.error)
+                        })(e.id),
                         className: i().favoriteTemplate,
-                        children: D.includes(e.id) ? m.A.favoritedTemplate : m.A.favoriteTemplate
+                        children: W.includes(e.id) ? m.A.favoritedTemplate : m.A.favoriteTemplate
                       })
                     })]
                   }), (0, s.jsxs)("div", {
@@ -729,7 +706,7 @@
                         className: i().useTemplateButton,
                         onClick: () => {
                           var a, t, s, r, l, i;
-                          return a = e.id, t = e.name, s = e.premium_only, r = e.image, l = e.user_information.username, i = e.user_information.avatar, void(O("applyTemplate"), z({
+                          a = e.id, t = e.name, s = e.premium_only, r = e.image, l = e.user_information.username, i = e.user_information.avatar, q("applyTemplate"), G({
                             name: t,
                             id: a,
                             premiumOnly: s,
@@ -738,7 +715,7 @@
                               username: l,
                               avatar: i
                             }
-                          }), R(!0))
+                          }), M(!0)
                         },
                         children: a("dashboard.templates.shared.actions.use_template")
                       }), (0, s.jsx)(x.A, {
@@ -757,7 +734,7 @@
                         content: a("dashboard.templates.shared.tooltips.preview"),
                         children: (0, s.jsx)("a", {
                           target: "_blank",
-                          href: `/${B}?templatePreview=true&templateId=${e.id}&t=${E}`,
+                          href: `/${E}?templatePreview=true&templateId=${e.id}&t=${D}`,
                           children: m.A.previewEye
                         })
                       })]
@@ -773,11 +750,31 @@
                 })]
               })
             })
-          }), !A && (0, s.jsx)("div", {
+          }), !T && (0, s.jsx)("div", {
             className: i().loadMoreContainer,
-            children: U && (0, s.jsxs)("span", {
+            children: P && (0, s.jsxs)("span", {
               className: i().loadMore,
-              onClick: Q,
+              onClick: async e => {
+                e.target.style.pointerEvents = "none", e.target.innerHTML = (0, h.qV)(m.A.loading);
+                try {
+                  let e = await fetch("https://guns.lol/api/dashboard/templates/library?type=scroll_loading", {
+                      method: "POST",
+                      headers: {
+                        "Content-Type": "application/json"
+                      },
+                      body: JSON.stringify({
+                        page: N + 1,
+                        sort: n,
+                        search: t,
+                        templateAuthor: L?.username
+                      })
+                    }),
+                    a = await e.json();
+                  e.ok ? (_(e => [...e, ...a.templates]), V(a.hasMore), A(e => e + 1)) : c.oR.error(a.error)
+                } finally {
+                  e.target.style.pointerEvents = "auto", e.target.innerHTML = `${(0,h.qV)(m.A.loadMore)} ${a("dashboard.templates.shared.actions.load_more")}`
+                }
+              },
               children: [m.A.loadMore, " ", a("dashboard.templates.shared.actions.load_more")]
             })
           })]
@@ -797,7 +794,7 @@
           o = e.config.avatar,
           p = e.premium ? 20 : 10,
           [j, y] = (0, r.useState)(!1),
-          [T, w] = (0, r.useState)({
+          [w, S] = (0, r.useState)({
             name: "",
             id: "",
             type: "",
@@ -808,10 +805,10 @@
             file: null,
             unlisted_template_id: ""
           }),
-          [S, C] = (0, r.useState)(T.is_private ? "private" : T.is_unlisted ? "unlisted" : "public"),
-          [k, $] = (0, r.useState)(!0),
-          [R, M] = (0, r.useState)(""),
-          [O, q] = (0, r.useState)({
+          [C, k] = (0, r.useState)(w.is_private ? "private" : w.is_unlisted ? "unlisted" : "public"),
+          [$, R] = (0, r.useState)(!0),
+          [M, O] = (0, r.useState)(""),
+          [q, F] = (0, r.useState)({
             name: "",
             id: "",
             premiumOnly: !1,
@@ -827,148 +824,52 @@
                 method: "POST"
               }),
               a = await e.json();
-            e.ok ? d(a.templates) : c.oR.error(a.error), $(!1)
+            e.ok ? d(a.templates) : c.oR.error(a.error), R(!1)
           })()
         }, []);
-        let F = async e => {
-          e.target.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path stroke-dasharray="60" stroke-dashoffset="60" stroke-opacity=".3" d="M12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="1.3s" values="60;0"></animate></path><path stroke-dasharray="15" stroke-dashoffset="15" d="M12 3C16.9706 3 21 7.02944 21 12"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="15;0"></animate><animateTransform attributeName="transform" dur="1.5s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></g></svg>', e.target.style.pointerEvents = "none";
-          try {
-            let e = await fetch("https://guns.lol/api/dashboard/templates/delete", {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                  templateId: T.id
-                })
-              }),
-              a = await e.json();
-            e.ok ? (d(n.filter(e => e.id !== T.id)), c.oR.success(a.message), y(!1)) : c.oR.error(a.error)
-          } finally {
-            e.target.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M7 21q-.825 0-1.412-.587T5 19V6q-.425 0-.712-.288T4 5q0-.425.288-.712T5 4h4q0-.425.288-.712T10 3h4q.425 0 .713.288T15 4h4q.425 0 .713.288T20 5q0 .425-.288.713T19 6v13q0 .825-.587 1.413T17 21zm3-4q.425 0 .713-.288T11 16V9q0-.425-.288-.712T10 8q-.425 0-.712.288T9 9v7q0 .425.288.713T10 17m4 0q.425 0 .713-.288T15 16V9q0-.425-.288-.712T14 8q-.425 0-.712.288T13 9v7q0 .425.288.713T14 17"></path></svg> ${a("dashboard.templates.uploads.actions.delete")}`, e.target.style.pointerEvents = "auto"
-          }
-        }, I = {
+        let I = {
           delete: a("dashboard.templates.uploads.modals.delete.title"),
           visibility: a("dashboard.templates.uploads.modals.visibility.title"),
           edit: a("dashboard.templates.uploads.modals.edit.title")
-        }, L = async e => {
-          var t;
-          let s;
-          e.target.disabled = !0;
-          let r = e.target.files?.[0];
-          if (!r) return e.target.disabled = !1, e.target.value = "", c.oR.error(a("dashboard.templates.uploads.errors.preview_required"));
-          let l = N.nB.templateImage,
-            i = N.o2.templateImage,
-            n = B(r.name);
-          return l.includes(n) ? r.size > 1e6 * i ? (e.target.disabled = !1, e.target.value = "", c.oR.error(a("dashboard.templates.uploads.errors.file_too_large", {
-            size: i
-          }))) : void(w(e => ({
-            ...e,
-            file: r
-          })), t = r, (s = new FileReader).onload = function(e) {
-            let a = e.target.result;
-            w(e => ({
-              ...e,
-              image: a
-            }))
-          }, s.readAsDataURL(t)) : (e.target.disabled = !1, e.target.value = "", c.oR.error(a("dashboard.templates.uploads.errors.invalid_file_type")))
         };
 
-        function B(e) {
+        function L(e) {
           return "." + e.substring(e.lastIndexOf(".") + 1)
         }
-        let E = async () => {
-          if ("" === T.name.trim()) return c.oR.error(a("dashboard.templates.uploads.errors.name_required"));
-          if (T.name.length > 30) return c.oR.error(a("dashboard.templates.uploads.errors.name_too_long"));
-          if (0 === T.tags.length) return c.oR.error(a("dashboard.templates.uploads.errors.tags_required"));
-          if ("" === T.image) return c.oR.error(a("dashboard.templates.uploads.errors.preview_required"));
-          if (T.tags.length > 10) return c.oR.error(a("dashboard.templates.uploads.errors.max_tags"));
-          let e = new FormData;
-          e.append("templateId", T.id), e.append("name", T.name), e.append("tags", JSON.stringify(T.tags)), T.file && e.append("image", T.file);
-          let t = await fetch("https://guns.lol/api/dashboard/templates/edit", {
-              method: "POST",
-              body: e
-            }),
-            s = await t.json(),
-            r = s.template;
-          t.ok ? (d(n.map(e => e.id === T.id ? {
-            ...e,
-            name: r.name,
-            image: r.image,
-            tags: r.tags
-          } : e)), c.oR.success(a("dashboard.templates.uploads.success.updated")), y(!1), w({
-            name: "",
-            id: "",
-            type: "",
-            is_private: !1,
-            is_unlisted: !1,
-            tags: [],
-            image: "",
-            file: null,
-            unlisted_template_id: ""
-          })) : c.oR.error(s.error)
-        }, D = () => {
-          if ("" === R) return c.oR.error(a("dashboard.templates.uploads.errors.tag_required"));
-          if (R.length > 15) return c.oR.error(a("dashboard.templates.uploads.errors.tag_too_long"));
-          if (R.length < 3) return c.oR.error(a("dashboard.templates.uploads.errors.tag_too_short"));
-          if (T.tags.length >= 10) return c.oR.error(a("dashboard.templates.uploads.errors.max_tags"));
-          if (T.tags.includes(R)) return c.oR.error(a("dashboard.templates.uploads.errors.tag_exists"));
-          if (!/^[a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]*$/.test(R)) return c.oR.error(a("dashboard.templates.uploads.errors.tag_invalid_chars"));
-          let e = R.replace(/\s+/g, "");
-          w(a => ({
-            ...a,
-            tags: [...a.tags, e]
-          })), M("")
-        }, W = async () => {
-          let e = await fetch("https://guns.lol/api/dashboard/templates/visibility", {
-              method: "POST",
-              body: JSON.stringify({
-                templateId: T.id,
-                visibility: S
-              })
-            }),
-            a = await e.json(),
-            t = a.unlistedId || "";
-          e.ok ? (d(n.map(e => e.id === T.id ? {
-            ...e,
-            is_private: "private" === S,
-            is_unlisted: "unlisted" === S,
-            unlisted_template_id: t
-          } : e)), w(e => ({
-            ...e,
-            unlisted_template_id: t
-          })), c.oR.success(a.message), "unlisted" !== S && (y(!1), w({
-            name: "",
-            id: "",
-            type: "",
-            is_private: !1,
-            is_unlisted: !1,
-            tags: [],
-            image: "",
-            file: null,
-            unlisted_template_id: ""
-          }))) : c.oR.error(a.error)
-        }, U = {
-          public: a("dashboard.templates.uploads.visibility.public"),
-          private: a("dashboard.templates.uploads.visibility.private"),
-          unlisted: a("dashboard.templates.uploads.visibility.unlisted")
-        };
+        let B = () => {
+            if ("" === M) return c.oR.error(a("dashboard.templates.uploads.errors.tag_required"));
+            if (M.length > 15) return c.oR.error(a("dashboard.templates.uploads.errors.tag_too_long"));
+            if (M.length < 3) return c.oR.error(a("dashboard.templates.uploads.errors.tag_too_short"));
+            if (w.tags.length >= 10) return c.oR.error(a("dashboard.templates.uploads.errors.max_tags"));
+            if (w.tags.includes(M)) return c.oR.error(a("dashboard.templates.uploads.errors.tag_exists"));
+            if (!/^[a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]*$/.test(M)) return c.oR.error(a("dashboard.templates.uploads.errors.tag_invalid_chars"));
+            let e = M.replace(/\s+/g, "");
+            S(a => ({
+              ...a,
+              tags: [...a.tags, e]
+            })), O("")
+          },
+          E = {
+            public: a("dashboard.templates.uploads.visibility.public"),
+            private: a("dashboard.templates.uploads.visibility.private"),
+            unlisted: a("dashboard.templates.uploads.visibility.unlisted")
+          };
         return (0, s.jsxs)(s.Fragment, {
-          children: ["use" === T.type ? (0, s.jsx)(b.A, {
+          children: ["use" === w.type ? (0, s.jsx)(b.A, {
             opened: j,
             onClose: () => y(!1),
-            size: O.premiumOnly && !e.premium ? "auto" : "500px",
-            title: O.premiumOnly && !e.premium ? a("dashboard.templates.shared.modal.apply.premium_only_title") : a("dashboard.templates.shared.modal.apply.title"),
+            size: q.premiumOnly && !e.premium ? "auto" : "500px",
+            title: q.premiumOnly && !e.premium ? a("dashboard.templates.shared.modal.apply.premium_only_title") : a("dashboard.templates.shared.modal.apply.title"),
             centered: !0,
             children: (0, s.jsx)(u.A, {
-              selectedTemplate: O,
+              selectedTemplate: q,
               userDetails: e,
               closeModal: () => y(!1)
             })
           }) : (0, s.jsx)(b.A, {
             opened: j,
             onClose: () => {
-              y(!1), w({
+              y(!1), S({
                 name: "",
                 id: "",
                 type: "",
@@ -980,10 +881,10 @@
                 unlisted_template_id: ""
               })
             },
-            title: I[T.type],
+            title: I[w.type],
             centered: !0,
             size: "450px",
-            children: "visibility" === T.type ? (0, s.jsxs)("div", {
+            children: "visibility" === w.type ? (0, s.jsxs)("div", {
               className: i().visibilityContainer,
               children: [(0, s.jsx)("h3", {
                 className: i().visibilityDescription,
@@ -996,12 +897,12 @@
                   element: (0, s.jsxs)("span", {
                     className: i().visibilityCurrentValue,
                     onClick: () => {
-                      "public" === S ? C("private") : "private" === S ? C("unlisted") : C("public")
+                      "public" === C ? k("private") : "private" === C ? k("unlisted") : k("public")
                     },
-                    children: [m.A.templateVisibility, " ", U[S]]
+                    children: [m.A.templateVisibility, " ", E[C]]
                   })
                 })
-              }), "unlisted" === S && T.unlisted_template_id && (0, s.jsxs)("div", {
+              }), "unlisted" === C && w.unlisted_template_id && (0, s.jsxs)("div", {
                 className: i().unlistedLinkContainer,
                 children: [(0, s.jsx)("h1", {
                   className: i().unlistedLinkText,
@@ -1010,9 +911,9 @@
                   className: i().unlistedLinkBox,
                   children: [(0, s.jsx)("span", {
                     className: i().unlistedLink,
-                    children: `guns.lol/templates/u/${T.unlisted_template_id}`
+                    children: `guns.lol/templates/u/${w.unlisted_template_id}`
                   }), (0, s.jsx)(x.A, {
-                    value: `https://guns.lol/templates/u/${T.unlisted_template_id}`,
+                    value: `https://guns.lol/templates/u/${w.unlisted_template_id}`,
                     children: ({
                       copied: e,
                       copy: a
@@ -1025,26 +926,72 @@
                 })]
               }), (0, s.jsx)("span", {
                 className: i().visibilityButton,
-                onClick: W,
+                onClick: async () => {
+                  let e = await fetch("https://guns.lol/api/dashboard/templates/visibility", {
+                      method: "POST",
+                      body: JSON.stringify({
+                        templateId: w.id,
+                        visibility: C
+                      })
+                    }),
+                    a = await e.json(),
+                    t = a.unlistedId || "";
+                  e.ok ? (d(n.map(e => e.id === w.id ? {
+                    ...e,
+                    is_private: "private" === C,
+                    is_unlisted: "unlisted" === C,
+                    unlisted_template_id: t
+                  } : e)), S(e => ({
+                    ...e,
+                    unlisted_template_id: t
+                  })), c.oR.success(a.message), "unlisted" !== C && (y(!1), S({
+                    name: "",
+                    id: "",
+                    type: "",
+                    is_private: !1,
+                    is_unlisted: !1,
+                    tags: [],
+                    image: "",
+                    file: null,
+                    unlisted_template_id: ""
+                  }))) : c.oR.error(a.error)
+                },
                 children: a("dashboard.templates.uploads.actions.change_visibility")
               })]
-            }) : "delete" === T.type ? (0, s.jsxs)(s.Fragment, {
+            }) : "delete" === w.type ? (0, s.jsxs)(s.Fragment, {
               children: [(0, s.jsx)("h3", {
                 className: i().confirmationMessage,
                 children: a("dashboard.templates.uploads.modals.delete.confirmation", {
-                  name: T.name
+                  name: w.name
                 })
               }), (0, s.jsxs)("div", {
                 className: i().confirmationContainer,
                 children: [(0, s.jsxs)("span", {
-                  onClick: e => F(e),
+                  onClick: e => (async e => {
+                    e.target.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path stroke-dasharray="60" stroke-dashoffset="60" stroke-opacity=".3" d="M12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="1.3s" values="60;0"></animate></path><path stroke-dasharray="15" stroke-dashoffset="15" d="M12 3C16.9706 3 21 7.02944 21 12"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="15;0"></animate><animateTransform attributeName="transform" dur="1.5s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></g></svg>', e.target.style.pointerEvents = "none";
+                    try {
+                      let e = await fetch("https://guns.lol/api/dashboard/templates/delete", {
+                          method: "POST",
+                          headers: {
+                            "Content-Type": "application/json"
+                          },
+                          body: JSON.stringify({
+                            templateId: w.id
+                          })
+                        }),
+                        a = await e.json();
+                      e.ok ? (d(n.filter(e => e.id !== w.id)), c.oR.success(a.message), y(!1)) : c.oR.error(a.error)
+                    } finally {
+                      e.target.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M7 21q-.825 0-1.412-.587T5 19V6q-.425 0-.712-.288T4 5q0-.425.288-.712T5 4h4q0-.425.288-.712T10 3h4q.425 0 .713.288T15 4h4q.425 0 .713.288T20 5q0 .425-.288.713T19 6v13q0 .825-.587 1.413T17 21zm3-4q.425 0 .713-.288T11 16V9q0-.425-.288-.712T10 8q-.425 0-.712.288T9 9v7q0 .425.288.713T10 17m4 0q.425 0 .713-.288T15 16V9q0-.425-.288-.712T14 8q-.425 0-.712.288T13 9v7q0 .425.288.713T14 17"></path></svg> ${a("dashboard.templates.uploads.actions.delete")}`, e.target.style.pointerEvents = "auto"
+                    }
+                  })(e),
                   children: [m.A.deleteButton, " ", a("dashboard.templates.uploads.actions.delete")]
                 }), (0, s.jsx)("span", {
                   onClick: () => y(!1),
                   children: a("dashboard.templates.uploads.actions.cancel")
                 })]
               })]
-            }) : "edit" === T.type && (0, s.jsxs)("div", {
+            }) : "edit" === w.type && (0, s.jsxs)("div", {
               className: i().createTemplateContainerWrapper,
               children: [(0, s.jsx)("h3", {
                 className: i().createTemplateText,
@@ -1058,7 +1005,7 @@
                     children: a("dashboard.templates.uploads.edit.preview_title")
                   }), (0, s.jsx)("div", {
                     className: i().previewUpload,
-                    children: "" === T.image ? (0, s.jsxs)(s.Fragment, {
+                    children: "" === w.image ? (0, s.jsxs)(s.Fragment, {
                       children: [(0, s.jsxs)("div", {
                         className: i().uploadCardText,
                         children: [m.A.image, (0, s.jsx)("h1", {
@@ -1068,17 +1015,38 @@
                         type: "file",
                         accept: A.vJ.templateImage.map(e => e).join(", "),
                         onChange: e => {
-                          L(e)
+                          (async e => {
+                            var t;
+                            let s;
+                            e.target.disabled = !0;
+                            let r = e.target.files?.[0];
+                            if (!r) return e.target.disabled = !1, e.target.value = "", c.oR.error(a("dashboard.templates.uploads.errors.preview_required"));
+                            let l = N.nB.templateImage,
+                              i = N.o2.templateImage,
+                              n = L(r.name);
+                            return l.includes(n) ? r.size > 1e6 * i ? (e.target.disabled = !1, e.target.value = "", c.oR.error(a("dashboard.templates.uploads.errors.file_too_large", {
+                              size: i
+                            }))) : void(S(e => ({
+                              ...e,
+                              file: r
+                            })), t = r, (s = new FileReader).onload = function(e) {
+                              let a = e.target.result;
+                              S(e => ({
+                                ...e,
+                                image: a
+                              }))
+                            }, s.readAsDataURL(t)) : (e.target.disabled = !1, e.target.value = "", c.oR.error(a("dashboard.templates.uploads.errors.invalid_file_type")))
+                          })(e)
                         }
                       })]
                     }) : (0, s.jsxs)(s.Fragment, {
                       children: [(0, s.jsxs)("div", {
                         className: i().fileBadge,
                         children: [(0, s.jsx)("span", {
-                          children: B(T.file?.name || T.image).toUpperCase()
+                          children: L(w.file?.name || w.image).toUpperCase()
                         }), (0, s.jsx)("span", {
                           onClick: function() {
-                            w(e => ({
+                            S(e => ({
                               ...e,
                               image: "",
                               file: null
@@ -1087,7 +1055,7 @@
                           children: m.A.deleteFile
                         })]
                       }), (0, s.jsx)("img", {
-                        src: T.image,
+                        src: w.image,
                         alt: "File",
                         className: i().uploadCardImage
                       })]
@@ -1097,9 +1065,9 @@
                   featureName: a("dashboard.templates.uploads.edit.name_label"),
                   icon: m.A.templateName,
                   placeholder: a("dashboard.templates.uploads.edit.name_placeholder"),
-                  value: T.name,
+                  value: w.name,
                   onChangeFunction: e => {
-                    w(a => ({
+                    S(a => ({
                       ...a,
                       name: e.target.value
                     }))
@@ -1117,22 +1085,22 @@
                       children: [(0, s.jsx)(v.A, {
                         icon: m.A.tags,
                         placeholder: a("dashboard.templates.uploads.edit.tags_placeholder"),
-                        value: R,
+                        value: M,
                         onChangeFunction: e => {
-                          M(e.target.value)
+                          O(e.target.value)
                         },
                         onKeyPress: e => {
-                          "Enter" === e.key && (e.preventDefault(), D())
+                          "Enter" === e.key && (e.preventDefault(), B())
                         },
                         maxLength: 15
                       }), (0, s.jsx)("span", {
                         className: i().addTag,
-                        onClick: D,
+                        onClick: B,
                         children: m.A.addSign
                       })]
-                    }), T.tags.length > 0 && (0, s.jsx)("div", {
+                    }), w.tags.length > 0 && (0, s.jsx)("div", {
                       className: i().templateTagsList,
-                      children: T.tags.map((e, a) => (0, s.jsxs)("div", {
+                      children: w.tags.map((e, a) => (0, s.jsxs)("div", {
                         className: i().tag,
                         children: [(0, s.jsx)("span", {
                           className: i().tagName,
@@ -1140,7 +1108,7 @@
                         }), (0, s.jsx)("span", {
                           onClick: () => {
                             let e;
-                            return e = T.tags.filter((e, t) => t !== a), void w(a => ({
+                            e = w.tags.filter((e, t) => t !== a), S(a => ({
                               ...a,
                               tags: e
                             }))
@@ -1153,14 +1121,44 @@
                   })]
                 }), (0, s.jsxs)("span", {
                   className: i().createTemplateButton,
-                  onClick: E,
+                  onClick: async () => {
+                    if ("" === w.name.trim()) return c.oR.error(a("dashboard.templates.uploads.errors.name_required"));
+                    if (w.name.length > 30) return c.oR.error(a("dashboard.templates.uploads.errors.name_too_long"));
+                    if (0 === w.tags.length) return c.oR.error(a("dashboard.templates.uploads.errors.tags_required"));
+                    if ("" === w.image) return c.oR.error(a("dashboard.templates.uploads.errors.preview_required"));
+                    if (w.tags.length > 10) return c.oR.error(a("dashboard.templates.uploads.errors.max_tags"));
+                    let e = new FormData;
+                    e.append("templateId", w.id), e.append("name", w.name), e.append("tags", JSON.stringify(w.tags)), w.file && e.append("image", w.file);
+                    let t = await fetch("https://guns.lol/api/dashboard/templates/edit", {
+                        method: "POST",
+                        body: e
+                      }),
+                      s = await t.json(),
+                      r = s.template;
+                    t.ok ? (d(n.map(e => e.id === w.id ? {
+                      ...e,
+                      name: r.name,
+                      image: r.image,
+                      tags: r.tags
+                    } : e)), c.oR.success(a("dashboard.templates.uploads.success.updated")), y(!1), S({
+                      name: "",
+                      id: "",
+                      type: "",
+                      is_private: !1,
+                      is_unlisted: !1,
+                      tags: [],
+                      image: "",
+                      file: null,
+                      unlisted_template_id: ""
+                    })) : c.oR.error(s.error)
+                  },
                   children: [m.A.editTemplate, " ", a("dashboard.templates.uploads.edit.save_button")]
                 })]
               })]
             })
           }), (0, s.jsx)("div", {
             className: i().uploadedTemplatesWrapper,
-            children: k ? (0, s.jsx)("div", {
+            children: $ ? (0, s.jsx)("div", {
               className: i().loadingContainer,
               children: m.A.loading
             }) : (0, s.jsxs)(s.Fragment, {
@@ -1254,7 +1252,7 @@
                           className: i().useTemplateButton,
                           onClick: () => {
                             var a, s, r, l, i;
-                            return a = t.id, s = t.name, r = t.premium_only, l = t.image, i = e.username, void(w({
+                            a = t.id, s = t.name, r = t.premium_only, l = t.image, i = e.username, S({
                               name: s,
                               id: a,
                               type: "use",
@@ -1264,7 +1262,7 @@
                               image: "",
                               file: null,
                               unlisted_template_id: ""
-                            }), q({
+                            }), F({
                               name: s,
                               id: a,
                               premiumOnly: r,
@@ -1273,7 +1271,7 @@
                                 username: i,
                                 avatar: o
                               }
-                            }), y(!0))
+                            }), y(!0)
                           },
                           children: a("dashboard.templates.shared.actions.use_template")
                         }), (0, s.jsx)(x.A, {
@@ -1300,7 +1298,7 @@
                         }), (0, s.jsx)("span", {
                           onClick: () => {
                             var e, a;
-                            return e = t.id, a = t.name, void(w({
+                            e = t.id, a = t.name, S({
                               name: a,
                               id: e,
                               is_private: !1,
@@ -1310,14 +1308,14 @@
                               type: "edit",
                               file: null,
                               unlisted_template_id: ""
-                            }), y(!0))
+                            }), y(!0)
                           },
                           className: i().editTemplate,
                           children: m.A.editTemplate
                         }), (0, s.jsx)("span", {
                           onClick: () => {
                             var e, a, s, r;
-                            return e = t.id, a = t.name, s = t.is_private, void(w({
+                            e = t.id, a = t.name, s = t.is_private, S({
                               name: a,
                               id: e,
                               type: "visibility",
@@ -1327,14 +1325,14 @@
                               image: "",
                               file: null,
                               unlisted_template_id: t.unlisted_template_id
-                            }), C(s ? "private" : r ? "unlisted" : "public"), y(!0))
+                            }), k(s ? "private" : r ? "unlisted" : "public"), y(!0)
                           },
                           className: i().templateVisibility,
                           children: t.is_private ? m.A.public : m.A.private
                         }), (0, s.jsx)("span", {
                           onClick: () => {
                             var e;
-                            return e = t.id, void(w({
+                            e = t.id, S({
                               name: t.name,
                               id: e,
                               type: "delete",
@@ -1344,7 +1342,7 @@
                               image: "",
                               file: null,
                               unlisted_template_id: ""
-                            }), y(!0))
+                            }), y(!0)
                           },
                           className: i().deleteTemplate,
                           children: m.A.deleteButton
@@ -1380,7 +1378,7 @@
           }),
           N = e.username,
           A = new Date().getTime();
-        (0, r.useEffect)(() => {
+        return (0, r.useEffect)(() => {
           (async () => {
             let e = await fetch("https://guns.lol/api/dashboard/templates/favorites", {
                 method: "POST"
@@ -1388,21 +1386,7 @@
               a = await e.json();
             e.ok ? j(a.templates) : c.oR.error(a.error), p(!1)
           })()
-        }, []);
-        let T = async e => {
-          let a = await fetch("https://guns.lol/api/dashboard/templates/favorite", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({
-                templateId: e
-              })
-            }),
-            t = await a.json();
-          a.ok ? (c.oR.success(t.message), "unfavorite" === t.type && j(v.filter(a => a.id !== e))) : c.oR.error(t.error)
-        };
-        return (0, s.jsxs)(s.Fragment, {
+        }, []), (0, s.jsxs)(s.Fragment, {
           children: [(0, s.jsx)(b.A, {
             opened: n,
             onClose: () => d(!1),
@@ -1447,7 +1431,19 @@
                       }), (0, s.jsx)(g.A, {
                         content: a("dashboard.templates.shared.tooltips.unfavorite"),
                         children: (0, s.jsx)("span", {
-                          onClick: () => T(e.id),
+                          onClick: () => (async e => {
+                            let a = await fetch("https://guns.lol/api/dashboard/templates/favorite", {
+                                method: "POST",
+                                headers: {
+                                  "Content-Type": "application/json"
+                                },
+                                body: JSON.stringify({
+                                  templateId: e
+                                })
+                              }),
+                              t = await a.json();
+                            a.ok ? (c.oR.success(t.message), "unfavorite" === t.type && j(v.filter(a => a.id !== e))) : c.oR.error(t.error)
+                          })(e.id),
                           className: i().favoriteTemplate,
                           children: m.A.favoritedTemplate
                         })
@@ -1504,7 +1500,7 @@
                           className: i().useTemplateButton,
                           onClick: () => {
                             var a, t, s, r;
-                            return a = e.id, t = e.name, s = e.premium_only, r = e.image, void(_({
+                            a = e.id, t = e.name, s = e.premium_only, r = e.image, _({
                               name: t,
                               id: a,
                               premiumOnly: s,
@@ -1513,7 +1509,7 @@
                                 username: e.user_information.username,
                                 avatar: e.user_information.avatar
                               }
-                            }), d(!0))
+                            }), d(!0)
                           },
                           children: a("dashboard.templates.shared.actions.use_template")
                         }), (0, s.jsx)(x.A, {
@@ -1566,7 +1562,7 @@
           y = e.username,
           _ = new Date().getTime(),
           [N, A] = (0, r.useState)(e.favorite_templates || []);
-        (0, r.useEffect)(() => {
+        return (0, r.useEffect)(() => {
           (async () => {
             let e = await fetch("https://guns.lol/api/dashboard/templates/lastUsed", {
                 method: "POST"
@@ -1574,25 +1570,7 @@
               a = await e.json();
             e.ok ? p(a.templates) : c.oR.error(a.error), d(!1)
           })()
-        }, []);
-        let T = async e => {
-          let a = await fetch("https://guns.lol/api/dashboard/templates/favorite", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({
-                templateId: e
-              })
-            }),
-            t = await a.json();
-          a.ok ? (c.oR.success(t.message), A(t.favorite_templates), "favorite" === t.type ? o?.filter(a => {
-            a.id === e && (a.favorites += 1)
-          }) : o?.filter(a => {
-            a.id === e && a.favorites > 0 && (a.favorites -= 1)
-          })) : c.oR.error(t.error)
-        };
-        return (0, s.jsxs)(s.Fragment, {
+        }, []), (0, s.jsxs)(s.Fragment, {
           children: [(0, s.jsx)(b.A, {
             opened: t,
             onClose: () => l(!1),
@@ -1637,7 +1615,23 @@
                       }), (0, s.jsx)(g.A, {
                         content: N.includes(e.id) ? a("dashboard.templates.shared.tooltips.unfavorite") : a("dashboard.templates.shared.tooltips.favorite"),
                         children: (0, s.jsx)("span", {
-                          onClick: () => T(e.id),
+                          onClick: () => (async e => {
+                            let a = await fetch("https://guns.lol/api/dashboard/templates/favorite", {
+                                method: "POST",
+                                headers: {
+                                  "Content-Type": "application/json"
+                                },
+                                body: JSON.stringify({
+                                  templateId: e
+                                })
+                              }),
+                              t = await a.json();
+                            a.ok ? (c.oR.success(t.message), A(t.favorite_templates), "favorite" === t.type ? o?.filter(a => {
+                              a.id === e && (a.favorites += 1)
+                            }) : o?.filter(a => {
+                              a.id === e && a.favorites > 0 && (a.favorites -= 1)
+                            })) : c.oR.error(t.error)
+                          })(e.id),
                           className: i().favoriteTemplate,
                           children: N.includes(e.id) ? m.A.favoritedTemplate : m.A.favoriteTemplate
                         })
@@ -1694,7 +1688,7 @@
                           className: i().useTemplateButton,
                           onClick: () => {
                             var a, t, s, r;
-                            return a = e.id, t = e.name, s = e.premium_only, r = e.image, void(j({
+                            a = e.id, t = e.name, s = e.premium_only, r = e.image, j({
                               name: t,
                               id: a,
                               premiumOnly: s,
@@ -1703,7 +1697,7 @@
                                 username: e.user_information.username,
                                 avatar: e.user_information.avatar
                               }
-                            }), l(!0))
+                            }), l(!0)
                           },
                           children: a("dashboard.templates.shared.actions.use_template")
                         }), (0, s.jsx)(x.A, {
@@ -1756,30 +1750,15 @@
           [z, G] = (0, r.useState)(""),
           [J, Z] = (0, r.useState)(""),
           K = (t.premium !== N.$h || "string" != typeof t.audio && t.audio.length > 2 || "typewriter" === t.username_effects) && e.premium,
-          [Q, X] = (0, r.useState)(K),
-          Y = async e => {
-            var t;
-            let s;
-            e.target.disabled = !0;
-            let r = e.target.files?.[0];
-            if (!r) return e.target.disabled = !1, e.target.value = "", c.oR.error(a("dashboard.templates.errors.preview_required"));
-            let l = N.o2.templateImage,
-              i = N.nB.templateImage,
-              n = ee(r.name);
-            return i.includes(n) ? r.size > 1024 * l * 1024 ? (e.target.disabled = !1, e.target.value = "", c.oR.error(a("dashboard.templates.errors.file_too_large", {
-              size: l
-            }))) : void(F(r), t = r, (s = new FileReader).onload = function(e) {
-              L(e.target.result)
-            }, s.readAsDataURL(t)) : (e.target.disabled = !1, e.target.value = "", c.oR.error(a("dashboard.templates.errors.invalid_file_type")))
-          };
+          [Q, X] = (0, r.useState)(K);
 
-        function ee(e) {
+        function Y(e) {
           return "." + e.substring(e.lastIndexOf(".") + 1)
         }(0, r.useEffect)(() => {
           let e;
           null !== n && (e = l.current[n], $(e?.offsetTop ?? 0), C(e?.offsetLeft ?? 0), g(e?.clientWidth ? e?.clientWidth - 24 : 0))
         }, [n]);
-        let ea = [{
+        let ee = [{
             label: a("dashboard.navigation.routes.templates.template_library"),
             value: "library"
           }, {
@@ -1792,43 +1771,23 @@
             label: a("dashboard.navigation.routes.templates.my_uploads"),
             value: "uploads"
           }],
-          et = {
+          ea = {
             0: "library",
             1: "favorite",
             2: "lastUsed",
             3: "uploads"
           },
-          es = () => "" === D ? c.oR.error(a("dashboard.templates.errors.tag_required")) : D.length > 15 ? c.oR.error(a("dashboard.templates.errors.tag_too_long")) : D.length < 3 ? c.oR.error(a("dashboard.templates.errors.tag_too_short")) : U.length >= 10 ? c.oR.error(a("dashboard.templates.errors.max_tags")) : U.includes(D) ? c.oR.error(a("dashboard.templates.errors.tag_exists")) : /^[a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]*$/.test(D) ? void(P([...U, D.replace(/\s+/g, "")]), W("")) : c.oR.error(a("dashboard.templates.errors.tag_invalid_chars")),
-          er = async e => {
-            e.target.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path stroke-dasharray="60" stroke-dashoffset="60" stroke-opacity=".3" d="M12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="1.3s" values="60;0"></animate></path><path stroke-dasharray="15" stroke-dashoffset="15" d="M12 3C16.9706 3 21 7.02944 21 12"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="15;0"></animate><animateTransform attributeName="transform" dur="1.5s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></g></svg>', e.target.style.pointerEvents = "none";
-            try {
-              if ("" === B) return c.oR.error(a("dashboard.templates.errors.name_required"));
-              if (B.length > 30) return c.oR.error(a("dashboard.templates.errors.name_too_long"));
-              if (0 === U.length) return c.oR.error(a("dashboard.templates.errors.tags_required"));
-              if (U.length > 10) return c.oR.error(a("dashboard.templates.errors.max_tags"));
-              if (!q) return c.oR.error(a("dashboard.templates.errors.preview_required"));
-              if (!/^[a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/? ]*$/.test(B)) return c.oR.error(a("dashboard.templates.errors.name_invalid_chars"));
-              let e = new FormData;
-              e.append("name", B), e.append("tags", JSON.stringify(U)), e.append("image", q), e.append("premium_only", Q.toString()), e.append("visibility", V);
-              let t = await fetch("https://guns.lol/api/dashboard/templates/create", {
-                  method: "POST",
-                  body: e
-                }),
-                s = await t.json(),
-                r = s.isUnlisted;
-              if (t.ok) {
-                if (r) {
-                  Z(s.unlistedTemplateId), G("unlistedTemplate"), el(), c.oR.success(s.message);
-                  return
-                }
-                c.oR.success(s.message), M(!1), el(), location.reload()
-              } else c.oR.error(s.error)
-            } finally {
-              e.target.innerHTML = ` <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M11 17h2v-4h4v-2h-4V7h-2v4H7v2h4zm1 5q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22"></path></svg> ${ed}`, setTimeout(() => {
-                e.target.style.pointerEvents = "all"
-              }, 1e3)
-            }
-          }, el = () => {
+          et = () => {
+            if ("" === D) return c.oR.error(a("dashboard.templates.errors.tag_required"));
+            if (D.length > 15) return c.oR.error(a("dashboard.templates.errors.tag_too_long"));
+            if (D.length < 3) return c.oR.error(a("dashboard.templates.errors.tag_too_short"));
+            if (U.length >= 10) return c.oR.error(a("dashboard.templates.errors.max_tags"));
+            if (U.includes(D)) return c.oR.error(a("dashboard.templates.errors.tag_exists"));
+            if (!/^[a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]*$/.test(D)) return c.oR.error(a("dashboard.templates.errors.tag_invalid_chars"));
+            let e = D.replace(/\s+/g, "");
+            P([...U, e]), W("")
+          },
+          es = () => {
             E(""), W(""), P([]), L(""), F(""), X(K), H("public")
           };
         (0, r.useEffect)(() => {
@@ -1837,7 +1796,7 @@
           let a = e.replace("#", "");
           "favorite" === a ? h(1) : "lastUsed" === a ? h(2) : "uploads" === a && h(3)
         }, []);
-        let ei = (0, r.useMemo)(() => [{
+        let er = (0, r.useMemo)(() => [{
             value: "public",
             label: a("dashboard.templates.visibility.options.public")
           }, {
@@ -1847,10 +1806,10 @@
             value: "unlisted",
             label: a("dashboard.templates.visibility.options.unlisted")
           }], [a]),
-          en = a("dashboard.templates.visibility.help"),
-          ed = a("dashboard.templates.actions.create"),
-          eo = a("dashboard.templates.actions.close"),
-          em = (0, r.useMemo)(() => ({
+          el = a("dashboard.templates.visibility.help"),
+          ei = a("dashboard.templates.actions.create"),
+          en = a("dashboard.templates.actions.close"),
+          ed = (0, r.useMemo)(() => ({
             createTemplate: a("dashboard.templates.modal.create.title"),
             unlistedTemplate: a("dashboard.templates.modal.unlisted.title")
           }), [a]);
@@ -1867,7 +1826,7 @@
           }), (0, s.jsx)(b.A, {
             opened: R,
             onClose: () => M(!1),
-            title: em[z],
+            title: ed[z],
             centered: !0,
             size: "500px",
             children: "createTemplate" === z ? (0, s.jsx)(s.Fragment, {
@@ -1895,14 +1854,28 @@
                           type: "file",
                           accept: A.vJ.templateImage.map(e => e).join(", "),
                           onChange: e => {
-                            Y(e)
+                            (async e => {
+                              var t;
+                              let s;
+                              e.target.disabled = !0;
+                              let r = e.target.files?.[0];
+                              if (!r) return e.target.disabled = !1, e.target.value = "", c.oR.error(a("dashboard.templates.errors.preview_required"));
+                              let l = N.o2.templateImage,
+                                i = N.nB.templateImage,
+                                n = Y(r.name);
+                              return i.includes(n) ? r.size > 1024 * l * 1024 ? (e.target.disabled = !1, e.target.value = "", c.oR.error(a("dashboard.templates.errors.file_too_large", {
+                                size: l
+                              }))) : void(F(r), t = r, (s = new FileReader).onload = function(e) {
+                                L(e.target.result)
+                              }, s.readAsDataURL(t)) : (e.target.disabled = !1, e.target.value = "", c.oR.error(a("dashboard.templates.errors.invalid_file_type")))
+                            })(e)
                           }
                         })]
                       }) : (0, s.jsxs)(s.Fragment, {
                         children: [(0, s.jsxs)("div", {
                           className: i().fileBadge,
                           children: [(0, s.jsx)("span", {
-                            children: ee(q.name).toUpperCase()
+                            children: Y(q.name).toUpperCase()
                           }), (0, s.jsx)("span", {
                             onClick: function() {
                               L(""), F("")
@@ -1942,12 +1915,12 @@
                             W(e.target.value)
                           },
                           onKeyPress: e => {
-                            "Enter" === e.key && (e.preventDefault(), es())
+                            "Enter" === e.key && (e.preventDefault(), et())
                           },
                           maxLength: 15
                         }), (0, s.jsx)("span", {
                           className: i().addTag,
-                          onClick: es,
+                          onClick: et,
                           children: m.A.addSign
                         })]
                       }), U.length > 0 && (0, s.jsx)("div", {
@@ -1969,10 +1942,10 @@
                     })]
                   }), (0, s.jsx)(_.A, {
                     featureName: a("dashboard.templates.visibility.label"),
-                    helpDescription: en,
+                    helpDescription: el,
                     element: (0, s.jsx)(p.A, {
                       value: V,
-                      data: ei,
+                      data: er,
                       onChangeFunction: e => {
                         H(e)
                       },
@@ -1997,8 +1970,37 @@
                     })]
                   }), (0, s.jsxs)("span", {
                     className: i().createTemplateButton,
-                    onClick: er,
-                    children: [m.A.addSign, " ", ed]
+                    onClick: async e => {
+                      e.target.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path stroke-dasharray="60" stroke-dashoffset="60" stroke-opacity=".3" d="M12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="1.3s" values="60;0"></animate></path><path stroke-dasharray="15" stroke-dashoffset="15" d="M12 3C16.9706 3 21 7.02944 21 12"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="15;0"></animate><animateTransform attributeName="transform" dur="1.5s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></g></svg>', e.target.style.pointerEvents = "none";
+                      try {
+                        if ("" === B) return c.oR.error(a("dashboard.templates.errors.name_required"));
+                        if (B.length > 30) return c.oR.error(a("dashboard.templates.errors.name_too_long"));
+                        if (0 === U.length) return c.oR.error(a("dashboard.templates.errors.tags_required"));
+                        if (U.length > 10) return c.oR.error(a("dashboard.templates.errors.max_tags"));
+                        if (!q) return c.oR.error(a("dashboard.templates.errors.preview_required"));
+                        if (!/^[a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/? ]*$/.test(B)) return c.oR.error(a("dashboard.templates.errors.name_invalid_chars"));
+                        let e = new FormData;
+                        e.append("name", B), e.append("tags", JSON.stringify(U)), e.append("image", q), e.append("premium_only", Q.toString()), e.append("visibility", V);
+                        let t = await fetch("https://guns.lol/api/dashboard/templates/create", {
+                            method: "POST",
+                            body: e
+                          }),
+                          s = await t.json(),
+                          r = s.isUnlisted;
+                        if (t.ok) {
+                          if (r) {
+                            Z(s.unlistedTemplateId), G("unlistedTemplate"), es(), c.oR.success(s.message);
+                            return
+                          }
+                          c.oR.success(s.message), M(!1), es(), location.reload()
+                        } else c.oR.error(s.error)
+                      } finally {
+                        e.target.innerHTML = ` <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M11 17h2v-4h4v-2h-4V7h-2v4H7v2h4zm1 5q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22"></path></svg> ${ei}`, setTimeout(() => {
+                          e.target.style.pointerEvents = "all"
+                        }, 1e3)
+                      }
+                    },
+                    children: [m.A.addSign, " ", ei]
                   })]
                 })]
               }) : (0, s.jsxs)("div", {
@@ -2039,9 +2041,9 @@
               }), (0, s.jsx)("span", {
                 className: i().unlistedTemplateButton,
                 onClick: () => {
-                  M(!1), el(), G(""), Z("")
+                  M(!1), es(), G(""), Z("")
                 },
-                children: eo
+                children: en
               })]
             })
           }), (0, s.jsx)("style", {
@@ -2087,10 +2089,10 @@
                 children: (0, s.jsx)("span", {
                   className: i().tabUnderline
                 })
-              }), ea.map((e, a) => {
+              }), ee.map((e, a) => {
                 let t = n === a;
                 return 0 !== a ? (0, s.jsx)("a", {
-                  href: `#${et[a]}`,
+                  href: `#${ea[a]}`,
                   children: (0, s.jsx)("span", {
                     ref: e => l.current[a] = e,
                     onClick: () => h(a),
@@ -2111,15 +2113,15 @@
               onClick: () => {
                 G("createTemplate"), M(!0)
               },
-              children: [m.A.addSign, " ", ed]
+              children: [m.A.addSign, " ", ei]
             })]
-          }), "library" === et[n] ? (0, s.jsx)(y, {
+          }), "library" === ea[n] ? (0, s.jsx)(y, {
             userDetails: e
-          }) : "favorite" === et[n] ? (0, s.jsx)(w, {
+          }) : "favorite" === ea[n] ? (0, s.jsx)(w, {
             userDetails: e
-          }) : "lastUsed" === et[n] ? (0, s.jsx)(S, {
+          }) : "lastUsed" === ea[n] ? (0, s.jsx)(S, {
             userDetails: e
-          }) : "uploads" === et[n] && (0, s.jsx)(T, {
+          }) : "uploads" === ea[n] && (0, s.jsx)(T, {
             userDetails: e
           })]
         })

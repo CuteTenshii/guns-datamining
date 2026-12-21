@@ -48,23 +48,9 @@
           $(Math.floor(Date.now() / 1e3))
         }, []);
         let C = e.template;
-        (0, l.useEffect)(() => {
+        return (0, l.useEffect)(() => {
           C?.error !== void 0 && h.replace("/templates")
-        }, [C, h]);
-        let O = async e => {
-          let a = await fetch("https://guns.lol/api/dashboard/templates/favorite", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({
-                templateId: e
-              })
-            }),
-            t = await a.json();
-          a.ok ? (i.oR.success(t.message), y(t.favorite_templates), "favorite" === t.type ? C.favorites += 1 : C.favorites -= 1) : i.oR.error(t.error)
-        };
-        return (0, s.jsxs)(s.Fragment, {
+        }, [C, h]), (0, s.jsxs)(s.Fragment, {
           children: [(0, s.jsx)("style", {
             children: `
                 .${o().mainContent} {
@@ -126,7 +112,19 @@
                     }), !C.is_unlisted && !C.is_private && (0, s.jsx)(x.A, {
                       content: N.includes(C.id) ? m("dashboard.templates.shared.tooltips.unfavorite") : m("dashboard.templates.shared.tooltips.favorite"),
                       children: (0, s.jsx)("span", {
-                        onClick: () => O(C.id),
+                        onClick: () => (async e => {
+                          let a = await fetch("https://guns.lol/api/dashboard/templates/favorite", {
+                              method: "POST",
+                              headers: {
+                                "Content-Type": "application/json"
+                              },
+                              body: JSON.stringify({
+                                templateId: e
+                              })
+                            }),
+                            t = await a.json();
+                          a.ok ? (i.oR.success(t.message), y(t.favorite_templates), "favorite" === t.type ? C.favorites += 1 : C.favorites -= 1) : i.oR.error(t.error)
+                        })(C.id),
                         className: d().favoriteTemplate,
                         children: N.includes(C.id) ? p.A.favoritedTemplate : p.A.favoriteTemplate
                       })
@@ -183,7 +181,7 @@
                         className: d().useTemplateButton,
                         onClick: () => {
                           var e, a, t, s, r;
-                          return e = k ? C.unlisted_template_id : C.id, a = C.name, t = C.premium_only, s = C.image, r = C.user_information.username, void(S({
+                          e = k ? C.unlisted_template_id : C.id, a = C.name, t = C.premium_only, s = C.image, r = C.user_information.username, S({
                             name: a,
                             id: e,
                             premiumOnly: t,
@@ -193,7 +191,7 @@
                               avatar: C.user_information.avatar
                             },
                             isUnlisted: C.is_unlisted
-                          }), g(!0))
+                          }), g(!0)
                         },
                         children: "Use Template"
                       }), (0, s.jsx)(x.A, {

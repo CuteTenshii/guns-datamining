@@ -76,8 +76,9 @@
               value: "name_desc",
               label: a("dashboard.imagehost.gallery.sort.name_desc")
             }], [a]),
-            el = (0, t.useCallback)(e => /\.(mp4|mov|avi|m4v|webm|mkv)$/i.test(e), []),
-            et = async () => {
+            el = (0, t.useCallback)(e => /\.(mp4|mov|avi|m4v|webm|mkv)$/i.test(e), []);
+          (0, t.useEffect)(() => {
+            (async () => {
               let e = await fetch("/api/dashboard/imagehost/data?latestDomain=true", {
                   method: "POST",
                   headers: {
@@ -86,11 +87,9 @@
                 }),
                 a = await e.json();
               e.ok ? (o(a.totalFiles || 0), j(a.config?.domain || "i.guns.lol")) : d.oR.error(a.error)
-            };
-          (0, t.useEffect)(() => {
-            et()
+            })()
           }, []);
-          let eo = (0, t.useCallback)(async e => {
+          let et = (0, t.useCallback)(async e => {
               S(!0);
               let a = await fetch(`${x}/api/dashboard/imagehost/files`, {
                   method: "POST",
@@ -105,7 +104,7 @@
               if (!a.ok) return S(!1), d.oR.error(s.error);
               _(s.files || []), k("number" == typeof s.total ? s.total : 0), S(!1)
             }, [E, O, R]),
-            er = (0, t.useCallback)(async () => {
+            eo = (0, t.useCallback)(async () => {
               let e = await fetch(`${x}/api/dashboard/imagehost/folders`, {
                   method: "POST"
                 }),
@@ -113,63 +112,12 @@
               if (!e.ok) return d.oR.error(a.error);
               T(a.folders || [])
             }, []),
-            ei = async e => {
-              if (V) return;
-              X(!0);
-              let s = await fetch(`${x}/api/dashboard/imagehost/deleteFile`, {
-                  method: "POST",
-                  body: JSON.stringify({
-                    fileId: e
-                  })
-                }),
-                l = await s.json();
-              if (!s.ok) return X(!1), d.oR.error(l.error);
-              d.oR.success(a("dashboard.imagehost.gallery.notifications.file_deleted")), eo(F), er(), X(!1), W(!1)
-            }, ed = async e => {
-              let a = Object.entries(L).filter(([, e]) => e).map(([e]) => e);
-              if (!a.length) return;
-              let s = await fetch(`${x}/api/dashboard/imagehost/folders/moveFiles`, {
-                  method: "POST",
-                  body: JSON.stringify({
-                    fileIds: a,
-                    folderId: e
-                  })
-                }),
-                l = await s.json();
-              if (!s.ok) return d.oR.error(l.error);
-              d.oR.success(l.message), eo(F), z({}), er()
-            }, en = async () => {
-              let e = M.trim();
-              if (!e) return d.oR.error(a("dashboard.imagehost.gallery.notifications.folder_empty_name"));
-              if (H) return;
-              Q(!0);
-              let s = await fetch(`${x}/api/dashboard/imagehost/folders/create`, {
-                  method: "POST",
-                  body: JSON.stringify({
-                    name: e
-                  })
-                }),
-                l = await s.json();
-              if (!s.ok) {
-                d.oR.error(l.error), Q(!1);
-                return
-              }
-              P(""), er(), d.oR.success(a("dashboard.imagehost.gallery.notifications.folder_created")), Q(!1), W(!1)
-            }, ec = async e => {
-              let s = await fetch(`${x}/api/dashboard/imagehost/folders/delete`, {
-                  method: "POST",
-                  body: JSON.stringify({
-                    folderId: e
-                  })
-                }),
-                l = await s.json();
-              s.ok ? (z({}), d.oR.success(a("dashboard.imagehost.gallery.notifications.folder_deleted")), er(), E === e && B("ROOT"), W(!1)) : d.oR.error(l.error)
-            }, eh = (0, t.useMemo)(() => Math.max(1, Math.ceil((C || 0) / 12)), [C]);
+            er = (0, t.useMemo)(() => Math.max(1, Math.ceil((C || 0) / 12)), [C]);
           return (0, t.useEffect)(() => {
-            er()
-          }, [er]), (0, t.useEffect)(() => {
-            eo(F)
-          }, [F, Y, E, R, eo]), (0, t.useEffect)(() => {
+            eo()
+          }, [eo]), (0, t.useEffect)(() => {
+            et(F)
+          }, [F, Y, E, R, et]), (0, t.useEffect)(() => {
             A(1)
           }, [E, R]), (0, l.jsxs)(l.Fragment, {
             children: [(0, l.jsx)(d.l$, {
@@ -196,7 +144,19 @@
                 }), (0, l.jsxs)("div", {
                   className: r().confirmationContainer,
                   children: [(0, l.jsx)("span", {
-                    onClick: () => ei(G.fileId),
+                    onClick: () => (async e => {
+                      if (V) return;
+                      X(!0);
+                      let s = await fetch(`${x}/api/dashboard/imagehost/deleteFile`, {
+                          method: "POST",
+                          body: JSON.stringify({
+                            fileId: e
+                          })
+                        }),
+                        l = await s.json();
+                      if (!s.ok) return X(!1), d.oR.error(l.error);
+                      d.oR.success(a("dashboard.imagehost.gallery.notifications.file_deleted")), et(F), eo(), X(!1), W(!1)
+                    })(G.fileId),
                     style: {
                       pointerEvents: V ? "none" : "auto",
                       opacity: V ? .6 : 1
@@ -219,7 +179,24 @@
                   onChange: e => P(e.target.value)
                 }), (0, l.jsxs)("span", {
                   className: r().createFolderButtonModal,
-                  onClick: en,
+                  onClick: async () => {
+                    let e = M.trim();
+                    if (!e) return d.oR.error(a("dashboard.imagehost.gallery.notifications.folder_empty_name"));
+                    if (H) return;
+                    Q(!0);
+                    let s = await fetch(`${x}/api/dashboard/imagehost/folders/create`, {
+                        method: "POST",
+                        body: JSON.stringify({
+                          name: e
+                        })
+                      }),
+                      l = await s.json();
+                    if (!s.ok) {
+                      d.oR.error(l.error), Q(!1);
+                      return
+                    }
+                    P(""), eo(), d.oR.success(a("dashboard.imagehost.gallery.notifications.folder_created")), Q(!1), W(!1)
+                  },
                   children: [H ? i.A.loading : i.A.addSign, " ", !H && a("dashboard.imagehost.gallery.modals.create_folder_button")]
                 })]
               }) : "deleteFolder" === Z && (0, l.jsxs)(l.Fragment, {
@@ -232,7 +209,16 @@
                 }), (0, l.jsxs)("div", {
                   className: r().confirmationContainer,
                   children: [(0, l.jsx)("span", {
-                    onClick: () => ec(U.folderId),
+                    onClick: () => (async e => {
+                      let s = await fetch(`${x}/api/dashboard/imagehost/folders/delete`, {
+                          method: "POST",
+                          body: JSON.stringify({
+                            folderId: e
+                          })
+                        }),
+                        l = await s.json();
+                      s.ok ? (z({}), d.oR.success(a("dashboard.imagehost.gallery.notifications.folder_deleted")), eo(), E === e && B("ROOT"), W(!1)) : d.oR.error(l.error)
+                    })(U.folderId),
                     style: {
                       pointerEvents: V ? "none" : "auto",
                       opacity: V ? .6 : 1
@@ -318,14 +304,14 @@
                         value: O,
                         maxLength: 40,
                         onKeyPress: e => {
-                          "Enter" === e.key && (A(1), eo(1))
+                          "Enter" === e.key && (A(1), et(1))
                         },
                         onChange: e => w(e.target.value),
                         placeholder: a("dashboard.imagehost.gallery.search.placeholder")
                       }), "" !== O && (0, l.jsx)("span", {
                         className: r().removeSearchButton,
                         onClick: () => {
-                          w(""), A(1), eo(1)
+                          w(""), A(1), et(1)
                         },
                         children: i.A.removeSearch
                       })]
@@ -342,7 +328,20 @@
                         count: Object.values(L).filter(e => e).length
                       }) : a("dashboard.imagehost.gallery.select.move_placeholder"),
                       value: null,
-                      onChangeFunction: e => ed(e),
+                      onChangeFunction: e => (async e => {
+                        let a = Object.entries(L).filter(([, e]) => e).map(([e]) => e);
+                        if (!a.length) return;
+                        let s = await fetch(`${x}/api/dashboard/imagehost/folders/moveFiles`, {
+                            method: "POST",
+                            body: JSON.stringify({
+                              fileIds: a,
+                              folderId: e
+                            })
+                          }),
+                          l = await s.json();
+                        if (!s.ok) return d.oR.error(l.error);
+                        d.oR.success(l.message), et(F), z({}), eo()
+                      })(e),
                       data: I.filter(e => e.id !== E).length > 0 ? I.filter(e => e.id !== E).map(e => ({
                         value: e.id,
                         label: a("dashboard.imagehost.gallery.select.move_to", {
@@ -440,12 +439,12 @@
                     className: r().resultsNotFound,
                     children: a("dashboard.imagehost.gallery.files.results_empty")
                   })]
-                }), !N && v.length > 0 && eh > 1 && (0, l.jsx)("div", {
+                }), !N && v.length > 0 && er > 1 && (0, l.jsx)("div", {
                   className: r().paginationWrapper,
                   children: (0, l.jsx)(u.A, {
                     value: F,
                     onChange: A,
-                    total: eh
+                    total: er
                   })
                 })]
               })]

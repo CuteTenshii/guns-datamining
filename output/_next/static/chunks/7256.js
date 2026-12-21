@@ -35,7 +35,7 @@
           t.forEach(t => t(e))
         }, t)
       }
-      let i = "undefined" != typeof window && void 0 !== window.document && void 0 !== window.document.createElement;
+      let i = "u" > typeof window && void 0 !== window.document && void 0 !== window.document.createElement;
 
       function a(e) {
         let t = Object.prototype.toString.call(e);
@@ -721,12 +721,12 @@
       class ea {
         constructor(e, t) {
           this.rect = void 0, this.width = void 0, this.height = void 0, this.top = void 0, this.bottom = void 0, this.right = void 0, this.left = void 0;
-          const n = H(t),
+          let n = H(t),
             r = er(n);
-          for (const [t, l, i] of(this.rect = {
+          for (let [t, l, i] of(this.rect = {
               ...e
             }, this.width = e.width, this.height = e.height, ei))
-            for (const e of l) Object.defineProperty(this, e, {
+            for (let e of l) Object.defineProperty(this, e, {
               get: () => {
                 let l = i(n),
                   a = r[t] - l;
@@ -798,7 +798,7 @@
       class eh {
         constructor(e) {
           this.props = void 0, this.autoScrollEnabled = !1, this.referenceCoordinates = void 0, this.listeners = void 0, this.windowListeners = void 0, this.props = e;
-          const {
+          let {
             event: {
               target: t
             }
@@ -987,7 +987,7 @@
             } = (0, S.zk)(e);
             return e instanceof t ? e : (0, S.TW)(e)
           }(e.event.target)), this.props = void 0, this.events = void 0, this.autoScrollEnabled = !0, this.document = void 0, this.activated = !1, this.initialCoordinates = void 0, this.timeoutId = null, this.listeners = void 0, this.documentListeners = void 0, this.windowListeners = void 0, this.props = e, this.events = t;
-          const {
+          let {
             event: l
           } = e, {
             target: i
@@ -1099,7 +1099,7 @@
       };
       class eb extends ev {
         constructor(e) {
-          const {
+          let {
             event: t
           } = e;
           super(e, em, (0, S.TW)(t.target))
@@ -1209,7 +1209,7 @@
           callback: t,
           disabled: n
         } = e, r = (0, S._q)(t), l = (0, D.useMemo)(() => {
-          if (n || "undefined" == typeof window || void 0 === window.ResizeObserver) return;
+          if (n || "u" < typeof window || void 0 === window.ResizeObserver) return;
           let {
             ResizeObserver: e
           } = window;
@@ -1242,7 +1242,7 @@
               callback: t,
               disabled: n
             } = e, r = (0, S._q)(t), l = (0, D.useMemo)(() => {
-              if (n || "undefined" == typeof window || void 0 === window.MutationObserver) return;
+              if (n || "u" < typeof window || void 0 === window.MutationObserver) return;
               let {
                 MutationObserver: e
               } = window;
@@ -1864,11 +1864,11 @@
               droppableContainers: eb,
               pointerCoordinates: e9
             }) : null,
-            tr = function(e, t) {
+            tr = function(e) {
               if (!e || 0 === e.length) return null;
-              let [n] = e;
-              return n.id
-            }(tn, 0),
+              let [t] = e;
+              return t.id
+            }(tn),
             [tl, ti] = (0, D.useState)(null),
             ta = (o = e0 ? e3 : (0, S.WQ)(e3, e8), u = null != (l = null == tl ? void 0 : tl.rect) ? l : null, {
               ...o,
@@ -2003,11 +2003,11 @@
             tc = (0, D.useMemo)(() => L.reduce((e, t) => {
               let {
                 sensor: n
-              } = t;
-              return [...e, ...n.activators.map(e => ({
+              } = t, r = n.activators.map(e => ({
                 eventName: e.eventName,
                 handler: ts(e.handler, t)
-              }))]
+              }));
+              return [...e, ...r]
             }, []), [L, ts]);
           (0, D.useEffect)(() => {
             if (!S.Sw) return;

@@ -103,65 +103,65 @@
         onChangeFunction: a,
         value: d,
         placeholder: r,
-        icon: _,
-        prefix: n,
-        prefixLength: i,
-        viewPassword: b,
-        onKeyPress: o,
-        isImageUrl: l,
-        iconInside: u,
-        type: N = "text",
-        ...S
+        icon: n,
+        prefix: i,
+        prefixLength: b,
+        viewPassword: o,
+        onKeyPress: l,
+        isImageUrl: u,
+        iconInside: N,
+        type: S = "text",
+        ...U
       }) {
-        let [U, G] = (0, t.useState)(!!b), {
-          onInput: p,
-          onChange: h,
-          maxLength: m,
-          ...v
-        } = S, g = m ?? (b || "password" === N ? 72 : void 0);
+        let [G, p] = (0, t.useState)(!!o), {
+          onInput: h,
+          onChange: m,
+          maxLength: v,
+          ...g
+        } = U, x = v ?? (o || "password" === S ? 72 : void 0);
         return (0, t.useEffect)(() => {
-          G(!!b)
-        }, [b]), (0, c.jsxs)("div", {
+          p(!!o)
+        }, [o]), (0, c.jsxs)("div", {
           className: s().inputContainerWrapper,
           "data-dashboard-feature-label": "string" == typeof e ? e : void 0,
           children: [e && (0, c.jsx)("h1", {
             className: s().featureName,
             children: e
           }), (0, c.jsxs)("div", {
-            className: `${s().inputWrapperDiv} ${n&&s().inputWrapperURL} ${u&&s().inputWrapperIconInside}`,
+            className: `${s().inputWrapperDiv} ${i&&s().inputWrapperURL} ${N&&s().inputWrapperIconInside}`,
             children: [(0, c.jsxs)("span", {
               className: s().inputWrapperSpan,
               style: {
-                position: n || u ? "absolute" : "static"
+                position: i || N ? "absolute" : "static"
               },
-              children: [l ? (0, c.jsx)("img", {
-                src: _,
+              children: [u ? (0, c.jsx)("img", {
+                src: n,
                 alt: "icon",
                 className: s().inputWrapperIconImage
-              }) : _, n && (0, c.jsx)("h1", {
-                children: n
+              }) : n, i && (0, c.jsx)("h1", {
+                children: i
               })]
-            }), b && (0, c.jsx)("p", {
+            }), o && (0, c.jsx)("p", {
               onClick: () => {
-                G(!U)
+                p(!G)
               },
-              children: U ? f.A.hidePassword : f.A.views
+              children: G ? f.A.hidePassword : f.A.views
             }), (0, c.jsx)("input", {
               autoCorrect: "off",
-              type: b ? U ? "password" : "text" : N,
-              onKeyDown: o,
+              type: o ? G ? "password" : "text" : S,
+              onKeyDown: l,
               value: d,
               style: {
-                paddingLeft: n ? i : "",
-                paddingRight: b ? 47 : ""
+                paddingLeft: i ? b : "",
+                paddingRight: o ? 47 : ""
               },
               placeholder: r,
               className: s().inputWrapperInput,
               onInput: e => {
-                p?.(e), h?.(e), a?.(e)
+                h?.(e), m?.(e), a?.(e)
               },
-              maxLength: g,
-              ...v
+              maxLength: x,
+              ...g
             })]
           })]
         })
@@ -240,20 +240,20 @@
         subtitle: a,
         headerAction: d,
         children: r,
-        footer: f,
-        legal: _,
-        embedded: n = !1
+        footer: _,
+        legal: n,
+        embedded: i = !1
       }) {
         return (0, c.jsx)("div", {
-          className: n ? s().embeddedPage : s().page,
+          className: i ? s().embeddedPage : s().page,
           children: (0, c.jsxs)("div", {
-            className: n ? s().embeddedPanel : s().panel,
+            className: i ? s().embeddedPanel : s().panel,
             children: [d && (0, c.jsx)("div", {
               className: s().panelHeaderAction,
               children: d
             }), (0, c.jsxs)("div", {
               className: s().brand,
-              children: [!n && (0, c.jsx)(t.A, {
+              children: [!i && (0, c.jsx)(t.A, {
                 href: "/",
                 className: s().brandLink,
                 children: (0, c.jsx)("img", {
@@ -274,12 +274,12 @@
             }), (0, c.jsx)("div", {
               className: s().body,
               children: r
-            }), f && (0, c.jsx)("div", {
-              className: s().footer,
-              children: f
             }), _ && (0, c.jsx)("div", {
-              className: s().legal,
+              className: s().footer,
               children: _
+            }), n && (0, c.jsx)("div", {
+              className: s().legal,
+              children: n
             })]
           })
         })
@@ -297,20 +297,20 @@
         href: e,
         asTag: a,
         locale: d,
-        children: r,
-        ...s
+        children: s,
+        ...f
       }) {
-        let f = d || (0, t.useLang)();
+        let _ = d || (0, t.useLang)();
         if (e.startsWith("http://") || e.startsWith("https://") || e.startsWith("mailto:") || e.startsWith("tel:")) return (0, c.jsx)("a", {
           href: e,
-          ...s,
-          children: r
+          ...f,
+          children: s
         });
-        let _ = "en" == f ? `${e.startsWith("/")?"":"/"}${e}` : `/${f}${e.startsWith("/")?"":"/"}${e}`;
+        let n = "en" == _ ? `${e.startsWith("/")?"":"/"}${e}` : `/${_}${e.startsWith("/")?"":"/"}${e}`;
         return (0, c.jsx)("a", {
-          href: _,
-          ...s,
-          children: r
+          href: n,
+          ...f,
+          children: s
         })
       }
     },
@@ -338,37 +338,36 @@
           [i, o] = (0, t.useState)(""),
           [u, N] = (0, t.useState)(!1),
           [S, U] = (0, t.useState)(""),
-          [G, p] = (0, t.useState)(""),
-          h = async c => {
-            if (c.preventDefault(), !i.trim()) return void U(e("auth.recovery.start.errors.identifier_required"));
-            try {
-              N(!0), U(""), p("");
-              let c = await fetch("/api/recovery/start", {
-                  method: "POST",
-                  headers: {
-                    "Content-Type": "application/json"
-                  },
-                  body: JSON.stringify({
-                    recoveryType: d,
-                    identifier: i.trim()
-                  })
-                }),
-                t = await c.json();
-              if (!c.ok) return void U(t.error || e("auth.recovery.start.errors.unable_start"));
-              if (!t.attemptId) return void p(t.message);
-              let r = `/recovery/start/evidence?attempt=${encodeURIComponent(t.attemptId)}`;
-              a.push(r)
-            } catch {
-              U(e("auth.recovery.start.errors.unable_start"))
-            } finally {
-              N(!1)
-            }
-          };
+          [G, p] = (0, t.useState)("");
         return (0, c.jsx)(s.A, {
           title: e("auth.recovery.start.title"),
           subtitle: e("auth.recovery.start.subtitle"),
           children: (0, c.jsxs)("form", {
-            onSubmit: h,
+            onSubmit: async c => {
+              if (c.preventDefault(), !i.trim()) return void U(e("auth.recovery.start.errors.identifier_required"));
+              try {
+                N(!0), U(""), p("");
+                let c = await fetch("/api/recovery/start", {
+                    method: "POST",
+                    headers: {
+                      "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                      recoveryType: d,
+                      identifier: i.trim()
+                    })
+                  }),
+                  t = await c.json();
+                if (!c.ok) return void U(t.error || e("auth.recovery.start.errors.unable_start"));
+                if (!t.attemptId) return void p(t.message);
+                let r = `/recovery/start/evidence?attempt=${encodeURIComponent(t.attemptId)}`;
+                a.push(r)
+              } catch {
+                U(e("auth.recovery.start.errors.unable_start"))
+              } finally {
+                N(!1)
+              }
+            },
             children: [(0, c.jsx)(f.A, {
               featureName: e("auth.recovery.start.identifier_label"),
               value: i,
@@ -407,6 +406,6 @@
     }
   },
   e => {
-    e.O(0, [379, 1899, 6891, 5886, 8441, 3794, 7358], () => e(e.s = 23937)), _N_E = e.O()
+    e.O(0, [5311, 1901, 4933, 6891, 5886, 8441, 3794, 7358], () => e(e.s = 23937)), _N_E = e.O()
   }
 ]);

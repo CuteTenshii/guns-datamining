@@ -119,13 +119,6 @@ html {
   animation-duration: .32s
 }
 
-@media (prefers-reduced-motion:reduce) {
-  [data-vaul-drawer][data-vaul-drawer] {
-    animation-duration: 1ms !important;
-    transition-duration: 1ms !important
-  }
-}
-
 body {
   height: 100%;
   min-height: 100%

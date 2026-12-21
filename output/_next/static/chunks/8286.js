@@ -151,13 +151,14 @@
           U = t.storageLimit || 0,
           g = t.storageLeftFormatted || "0MB",
           G = U ? Math.min(S / U * 100, 100).toFixed(0) : 0,
-          j = t.config?.domain,
-          [v, C] = (0, c.useState)(!1),
-          [y, B] = (0, c.useState)([]),
-          [k, A] = (0, c.useState)(!1),
-          [T, w] = (0, c.useState)(!1),
-          [L, D] = (0, c.useState)({}),
-          W = async () => {
+          v = t.config?.domain,
+          [C, y] = (0, c.useState)(!1),
+          [B, k] = (0, c.useState)([]),
+          [A, T] = (0, c.useState)(!1),
+          [w, L] = (0, c.useState)(!1),
+          [D, W] = (0, c.useState)({});
+        (0, c.useEffect)(() => {
+          (async () => {
             let e = await fetch("/api/dashboard/imagehost/data?latestDomain=true", {
                 method: "POST",
                 headers: {
@@ -166,7 +167,7 @@
               }),
               a = await e.json();
             e.ok ? n(a) : r.oR.error(a.error)
-          }, F = async () => {
+          })(), (async () => {
             let e = await fetch("/api/dashboard/imagehost/dailyUploads", {
                 method: "POST",
                 headers: {
@@ -174,29 +175,14 @@
                 }
               }),
               a = await e.json();
-            e.ok ? B(a.dailyUploads) : r.oR.error(a.error)
-          };
-        (0, c.useEffect)(() => {
-          W(), F()
+            e.ok ? k(a.dailyUploads) : r.oR.error(a.error)
+          })()
         }, []);
-        let R = async e => {
-          let d = e.target.files?.[0];
-          if (!d) return;
-          if (v) return void r.oR.error(a("dashboard.imagehost.upload.in_progress"));
-          C(!0), e.target.disabled = !0;
-          let s = new FormData;
-          s.append("file", d);
-          let c = await fetch("/api/dashboard/imagehost/upload", {
-              method: "POST",
-              body: s
-            }),
-            t = await c.json();
-          c.ok ? (D(t), A(!0), r.oR.success(a("dashboard.imagehost.upload.success"))) : r.oR.error(t.error), C(!1), e.target.value = "", e.target.disabled = !1
-        }, M = /^(mp4|mov|avi|m4v|webm|mkv)$/i.test(L?.extension || "");
+        let F = /^(mp4|mov|avi|m4v|webm|mkv)$/i.test(D?.extension || "");
         return (0, s.jsxs)(s.Fragment, {
           children: [(0, s.jsx)(m.A, {
-            opened: T,
-            onClose: () => w(!1),
+            opened: w,
+            onClose: () => L(!1),
             title: a("dashboard.imagehost.storage_purchase.modal_title"),
             centered: !0,
             size: "auto",
@@ -204,8 +190,8 @@
               currentExtraStorageGb: t.extraStorageGb || 0
             })
           }), (0, s.jsx)(m.A, {
-            opened: k,
-            onClose: () => A(!1),
+            opened: A,
+            onClose: () => T(!1),
             title: a("dashboard.imagehost.modal.title"),
             centered: !0,
             size: "450px",
@@ -213,30 +199,30 @@
               className: i().uploadResultContainer,
               children: [(0, s.jsxs)("div", {
                 className: i().uploadPreview,
-                children: [M ? (0, s.jsx)("video", {
-                  src: L?.url,
+                children: [F ? (0, s.jsx)("video", {
+                  src: D?.url,
                   controls: !0
                 }) : (0, s.jsx)("img", {
-                  src: L?.url,
-                  alt: L?.file_name
+                  src: D?.url,
+                  alt: D?.file_name
                 }), (0, s.jsxs)("div", {
                   className: i().uploadFileInfo,
                   children: [(0, s.jsx)("h1", {
-                    children: L?.file_name
+                    children: D?.file_name
                   }), (0, s.jsxs)("h3", {
-                    children: [new Date(1e3 * L?.upload_date).toLocaleString("en-US", {
+                    children: [new Date(1e3 * D?.upload_date).toLocaleString("en-US", {
                       day: "2-digit",
                       month: "short",
                       year: "numeric",
                       hour: "2-digit",
                       minute: "2-digit"
-                    }), " •", " ", ((L?.file_size ?? 0) / 1048576).toFixed(2), " MB"]
+                    }), " •", " ", ((D?.file_size ?? 0) / 1048576).toFixed(2), " MB"]
                   })]
                 })]
               }), (0, s.jsxs)("div", {
                 className: i().uploadActions,
                 children: [(0, s.jsxs)("a", {
-                  href: `https://${j}/${L?.key}`,
+                  href: `https://${v}/${D?.key}`,
                   target: "_blank",
                   rel: "noreferrer",
                   className: `${i().uploadButton} ${i().primary}`,
@@ -244,7 +230,7 @@
                 }), (0, s.jsxs)("span", {
                   className: i().uploadButton,
                   onClick: () => {
-                    navigator.clipboard.writeText(`https://${j}/${L?.key}`), r.oR.success(a("dashboard.imagehost.modal.copy_success"))
+                    navigator.clipboard.writeText(`https://${v}/${D?.key}`), r.oR.success(a("dashboard.imagehost.modal.copy_success"))
                   },
                   children: [o.A.link, " ", a("dashboard.imagehost.modal.copy_link")]
                 }), (0, s.jsxs)("a", {
@@ -299,7 +285,7 @@
                   }), (0, s.jsxs)("div", {
                     className: i().cardBottom,
                     children: [(0, s.jsx)("h1", {
-                      children: j
+                      children: v
                     }), (0, s.jsx)("h3", {
                       children: a("dashboard.imagehost.overview.cards.domain_description")
                     })]
@@ -324,7 +310,7 @@
                       }), (0, s.jsx)("button", {
                         type: "button",
                         className: i().buyStorageButton,
-                        onClick: () => w(!0),
+                        onClick: () => L(!0),
                         children: a("dashboard.imagehost.overview.cards.buy_storage")
                       })]
                     })]
@@ -394,8 +380,21 @@
                           type: "file",
                           className: i().fileUploadInput,
                           accept: h.vJ.imagehostUpload.map(e => e).join(", "),
-                          onChange: R
-                        }), v ? (0, s.jsxs)("h1", {
+                          onChange: async e => {
+                            let d = e.target.files?.[0];
+                            if (!d) return;
+                            if (C) return void r.oR.error(a("dashboard.imagehost.upload.in_progress"));
+                            y(!0), e.target.disabled = !0;
+                            let s = new FormData;
+                            s.append("file", d);
+                            let c = await fetch("/api/dashboard/imagehost/upload", {
+                                method: "POST",
+                                body: s
+                              }),
+                              t = await c.json();
+                            c.ok ? (W(t), T(!0), r.oR.success(a("dashboard.imagehost.upload.success"))) : r.oR.error(t.error), y(!1), e.target.value = "", e.target.disabled = !1
+                          }
+                        }), C ? (0, s.jsxs)("h1", {
                           children: [o.A.loading, " ", a("dashboard.imagehost.upload.loading")]
                         }) : (0, s.jsxs)("h1", {
                           children: [o.A.image, " ", a("dashboard.imagehost.upload.prompt")]
@@ -415,7 +414,7 @@
                       children: a("dashboard.imagehost.usage.chart.subtitle")
                     })]
                   }), (0, s.jsx)(x, {
-                    dailyData: y
+                    dailyData: B
                   })]
                 })]
               })]

@@ -13,11 +13,11 @@
         children: t,
         ...u
       }) {
-        let [n, s] = (0, a.useState)(null);
+        let [s, f] = (0, a.useState)(null);
         return ((0, a.useEffect)(() => {
-          s(atob(e))
-        }, []), n) ? (0, l.jsx)("a", {
-          href: `mailto:${n}`,
+          f(atob(e))
+        }, []), s) ? (0, l.jsx)("a", {
+          href: `mailto:${s}`,
           ...u,
           children: t
         }) : null

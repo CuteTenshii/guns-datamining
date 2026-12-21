@@ -265,20 +265,20 @@
         subtitle: a,
         headerAction: c,
         children: _,
-        footer: s,
-        legal: r,
-        embedded: b = !1
+        footer: r,
+        legal: b,
+        embedded: i = !1
       }) {
         return (0, d.jsx)("div", {
-          className: b ? f().embeddedPage : f().page,
+          className: i ? f().embeddedPage : f().page,
           children: (0, d.jsxs)("div", {
-            className: b ? f().embeddedPanel : f().panel,
+            className: i ? f().embeddedPanel : f().panel,
             children: [c && (0, d.jsx)("div", {
               className: f().panelHeaderAction,
               children: c
             }), (0, d.jsxs)("div", {
               className: f().brand,
-              children: [!b && (0, d.jsx)(t.A, {
+              children: [!i && (0, d.jsx)(t.A, {
                 href: "/",
                 className: f().brandLink,
                 children: (0, d.jsx)("img", {
@@ -299,12 +299,12 @@
             }), (0, d.jsx)("div", {
               className: f().body,
               children: _
-            }), s && (0, d.jsx)("div", {
-              className: f().footer,
-              children: s
             }), r && (0, d.jsx)("div", {
-              className: f().legal,
+              className: f().footer,
               children: r
+            }), b && (0, d.jsx)("div", {
+              className: f().legal,
+              children: b
             })]
           })
         })
@@ -322,25 +322,25 @@
         href: e,
         asTag: a,
         locale: c,
-        children: _,
-        ...f
+        children: f,
+        ...s
       }) {
-        let s = c || (0, t.useLang)();
+        let r = c || (0, t.useLang)();
         if (e.startsWith("http://") || e.startsWith("https://") || e.startsWith("mailto:") || e.startsWith("tel:")) return (0, d.jsx)("a", {
           href: e,
-          ...f,
-          children: _
+          ...s,
+          children: f
         });
-        let r = "en" == s ? `${e.startsWith("/")?"":"/"}${e}` : `/${s}${e.startsWith("/")?"":"/"}${e}`;
+        let b = "en" == r ? `${e.startsWith("/")?"":"/"}${e}` : `/${r}${e.startsWith("/")?"":"/"}${e}`;
         return (0, d.jsx)("a", {
-          href: r,
-          ...f,
-          children: _
+          href: b,
+          ...s,
+          children: f
         })
       }
     }
   },
   e => {
-    e.O(0, [379, 1899, 6891, 8441, 3794, 7358], () => e(e.s = 1011)), _N_E = e.O()
+    e.O(0, [5311, 4933, 6891, 8441, 3794, 7358], () => e(e.s = 1011)), _N_E = e.O()
   }
 ]);

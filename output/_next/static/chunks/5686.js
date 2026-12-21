@@ -244,7 +244,7 @@
         top: t,
         left: e,
         right: r,
-        bottom: i
+        bottom: s
       }) {
         return {
           x: {
@@ -253,7 +253,7 @@
           },
           y: {
             min: t,
-            max: i
+            max: s
           }
         }
       }
@@ -494,7 +494,7 @@
       r.d(e, {
         B: () => i
       });
-      let i = "undefined" != typeof window
+      let i = "u" > typeof window
     },
     25708: (t, e, r) => {
       r.d(e, {
@@ -592,8 +592,8 @@
       function i(t, {
         style: e,
         vars: r
-      }, i, s) {
-        for (let n in Object.assign(t.style, e, s && s.getProjectionStyles(i)), r) t.style.setProperty(n, r[n])
+      }, s, n) {
+        for (let i in Object.assign(t.style, e, n && n.getProjectionStyles(s)), r) t.style.setProperty(i, r[i])
       }
     },
     29065: (t, e, r) => {
@@ -868,245 +868,6 @@
       let i = t => 1e3 * t,
         s = t => t / 1e3
     },
-    39189: (t, e, r) => {
-      r.d(e, {
-        U: () => n
-      });
-      var i = r(24846),
-        s = r(48698);
-
-      function n() {
-        if (s.r.current = !0, i.B)
-          if (window.matchMedia) {
-            let t = window.matchMedia("(prefers-reduced-motion)"),
-              e = () => s.O.current = t.matches;
-            t.addListener(e), e()
-          } else s.O.current = !1
-      }
-    },
-    39473: (t, e, r) => {
-      r.d(e, {
-        B: () => k
-      });
-      var i = r(72614),
-        s = r(80304),
-        n = r(24236),
-        a = r(40344),
-        o = r(68298),
-        l = r(39189),
-        u = r(48698),
-        h = r(78608),
-        d = r(23641),
-        p = r(51688),
-        c = r(63160),
-        f = r(16066),
-        m = r(54675),
-        v = r(42908),
-        g = r(75117);
-      let y = [...v.T, m.y, p.f];
-      var b = r(52493),
-        x = r(90049),
-        w = r(27475),
-        S = r(33453),
-        T = r(62537),
-        V = r(95080);
-      let A = ["AnimationStart", "AnimationComplete", "Update", "BeforeLayoutMeasure", "LayoutMeasure", "LayoutAnimationStart", "LayoutAnimationComplete"];
-      class k {
-        scrapeMotionValuesFromProps(t, e, r) {
-          return {}
-        }
-        constructor({
-          parent: t,
-          props: e,
-          presenceContext: r,
-          reducedMotionConfig: s,
-          blockInitialAnimation: n,
-          visualState: a
-        }, o = {}) {
-          this.current = null, this.children = new Set, this.isVariantNode = !1, this.isControllingVariants = !1, this.shouldReduceMotion = null, this.values = new Map, this.KeyframeResolver = S.h, this.features = {}, this.valueSubscriptions = new Map, this.prevMotionValues = {}, this.events = {}, this.propEventSubscriptions = {}, this.notifyUpdate = () => this.notify("Update", this.latestValues), this.render = () => {
-            this.current && (this.triggerBuild(), this.renderInstance(this.current, this.renderState, this.props.style, this.projection))
-          }, this.renderScheduledAt = 0, this.scheduleRender = () => {
-            let t = i.k.now();
-            this.renderScheduledAt < t && (this.renderScheduledAt = t, V.Gt.render(this.render, !1, !0))
-          };
-          const {
-            latestValues: l,
-            renderState: u,
-            onUpdate: h
-          } = a;
-          this.onUpdate = h, this.latestValues = l, this.baseTarget = {
-            ...l
-          }, this.initialValues = e.initial ? {
-            ...l
-          } : {}, this.renderState = u, this.parent = t, this.props = e, this.presenceContext = r, this.depth = t ? t.depth + 1 : 0, this.reducedMotionConfig = s, this.options = o, this.blockInitialAnimation = !!n, this.isControllingVariants = (0, w.e)(e), this.isVariantNode = (0, w.O)(e), this.isVariantNode && (this.variantChildren = new Set), this.manuallyAnimateOnMount = !!(t && t.current);
-          const {
-            willChange: d,
-            ...p
-          } = this.scrapeMotionValuesFromProps(e, {}, this);
-          for (const t in p) {
-            const e = p[t];
-            void 0 !== l[t] && (0, c.S)(e) && e.set(l[t], !1)
-          }
-        }
-        mount(t) {
-          this.current = t, x.C.set(t, this), this.projection && !this.projection.instance && this.projection.mount(t), this.parent && this.isVariantNode && !this.isControllingVariants && (this.removeFromVariantTree = this.parent.addVariantChild(this)), this.values.forEach((t, e) => this.bindToMotionValue(e, t)), u.r.current || (0, l.U)(), this.shouldReduceMotion = "never" !== this.reducedMotionConfig && ("always" === this.reducedMotionConfig || u.O.current), this.parent && this.parent.children.add(this), this.update(this.props, this.presenceContext)
-        }
-        unmount() {
-          for (let t in x.C.delete(this.current), this.projection && this.projection.unmount(), (0, V.WG)(this.notifyUpdate), (0, V.WG)(this.render), this.valueSubscriptions.forEach(t => t()), this.valueSubscriptions.clear(), this.removeFromVariantTree && this.removeFromVariantTree(), this.parent && this.parent.children.delete(this), this.events) this.events[t].clear();
-          for (let t in this.features) {
-            let e = this.features[t];
-            e && (e.unmount(), e.isMounted = !1)
-          }
-          this.current = null
-        }
-        bindToMotionValue(t, e) {
-          let r;
-          this.valueSubscriptions.has(t) && this.valueSubscriptions.get(t)();
-          let i = b.f.has(t),
-            s = e.on("change", e => {
-              this.latestValues[t] = e, this.props.onUpdate && V.Gt.preRender(this.notifyUpdate), i && this.projection && (this.projection.isTransformDirty = !0)
-            }),
-            n = e.on("renderRequest", this.scheduleRender);
-          window.MotionCheckAppearSync && (r = window.MotionCheckAppearSync(this, t, e)), this.valueSubscriptions.set(t, () => {
-            s(), n(), r && r(), e.owner && e.stop()
-          })
-        }
-        sortNodePosition(t) {
-          return this.current && this.sortInstanceNodePosition && this.type === t.type ? this.sortInstanceNodePosition(this.current, t.current) : 0
-        }
-        updateFeatures() {
-          let t = "animation";
-          for (t in s.B) {
-            let e = s.B[t];
-            if (!e) continue;
-            let {
-              isEnabled: r,
-              Feature: i
-            } = e;
-            if (!this.features[t] && i && r(this.props) && (this.features[t] = new i(this)), this.features[t]) {
-              let e = this.features[t];
-              e.isMounted ? e.update() : (e.mount(), e.isMounted = !0)
-            }
-          }
-        }
-        triggerBuild() {
-          this.build(this.renderState, this.latestValues, this.props)
-        }
-        measureViewportBox() {
-          return this.current ? this.measureInstanceViewportBox(this.current, this.props) : (0, n.ge)()
-        }
-        getStaticValue(t) {
-          return this.latestValues[t]
-        }
-        setStaticValue(t, e) {
-          this.latestValues[t] = e
-        }
-        update(t, e) {
-          (t.transformTemplate || this.props.transformTemplate) && this.scheduleRender(), this.prevProps = this.props, this.props = t, this.prevPresenceContext = this.presenceContext, this.presenceContext = e;
-          for (let e = 0; e < A.length; e++) {
-            let r = A[e];
-            this.propEventSubscriptions[r] && (this.propEventSubscriptions[r](), delete this.propEventSubscriptions[r]);
-            let i = t["on" + r];
-            i && (this.propEventSubscriptions[r] = this.on(r, i))
-          }
-          this.prevMotionValues = function(t, e, r) {
-            for (let i in e) {
-              let s = e[i],
-                n = r[i];
-              if ((0, c.S)(s)) t.addValue(i, s);
-              else if ((0, c.S)(n)) t.addValue(i, (0, d.OQ)(s, {
-                owner: t
-              }));
-              else if (n !== s)
-                if (t.hasValue(i)) {
-                  let e = t.getValue(i);
-                  !0 === e.liveStyle ? e.jump(s) : e.hasAnimated || e.set(s)
-                } else {
-                  let e = t.getStaticValue(i);
-                  t.addValue(i, (0, d.OQ)(void 0 !== e ? e : s, {
-                    owner: t
-                  }))
-                }
-            }
-            for (let i in r) void 0 === e[i] && t.removeValue(i);
-            return e
-          }(this, this.scrapeMotionValuesFromProps(t, this.prevProps, this), this.prevMotionValues), this.handleChildMotionValue && this.handleChildMotionValue(), this.onUpdate && this.onUpdate(this)
-        }
-        getProps() {
-          return this.props
-        }
-        getVariant(t) {
-          return this.props.variants ? this.props.variants[t] : void 0
-        }
-        getDefaultTransition() {
-          return this.props.transition
-        }
-        getTransformPagePoint() {
-          return this.props.transformPagePoint
-        }
-        getClosestVariantNode() {
-          return this.isVariantNode ? this : this.parent ? this.parent.getClosestVariantNode() : void 0
-        }
-        addVariantChild(t) {
-          let e = this.getClosestVariantNode();
-          if (e) return e.variantChildren && e.variantChildren.add(t), () => e.variantChildren.delete(t)
-        }
-        addValue(t, e) {
-          let r = this.values.get(t);
-          e !== r && (r && this.removeValue(t), this.bindToMotionValue(t, e), this.values.set(t, e), this.latestValues[t] = e.get())
-        }
-        removeValue(t) {
-          this.values.delete(t);
-          let e = this.valueSubscriptions.get(t);
-          e && (e(), this.valueSubscriptions.delete(t)), delete this.latestValues[t], this.removeValueFromRenderState(t, this.renderState)
-        }
-        hasValue(t) {
-          return this.values.has(t)
-        }
-        getValue(t, e) {
-          if (this.props.values && this.props.values[t]) return this.props.values[t];
-          let r = this.values.get(t);
-          return void 0 === r && void 0 !== e && (r = (0, d.OQ)(null === e ? void 0 : e, {
-            owner: this
-          }), this.addValue(t, r)), r
-        }
-        readValue(t, e) {
-          var r;
-          let i = void 0 === this.latestValues[t] && this.current ? null != (r = this.getBaseTargetFromProps(this.props, t)) ? r : this.readValueFromInstance(this.current, t, this.options) : this.latestValues[t];
-          if (null != i) {
-            if ("string" == typeof i && ((0, a.i)(i) || (0, o.$)(i))) i = parseFloat(i);
-            else {
-              let r;
-              r = i, !y.find((0, g.w)(r)) && p.f.test(e) && (i = (0, f.J)(t, e))
-            }
-            this.setBaseTarget(t, (0, c.S)(i) ? i.get() : i)
-          }
-          return (0, c.S)(i) ? i.get() : i
-        }
-        setBaseTarget(t, e) {
-          this.baseTarget[t] = e
-        }
-        getBaseTarget(t) {
-          var e;
-          let r, {
-            initial: i
-          } = this.props;
-          if ("string" == typeof i || "object" == typeof i) {
-            let s = (0, T.a)(this.props, i, null == (e = this.presenceContext) ? void 0 : e.custom);
-            s && (r = s[t])
-          }
-          if (i && void 0 !== r) return r;
-          let s = this.getBaseTargetFromProps(this.props, t);
-          return void 0 === s || (0, c.S)(s) ? void 0 !== this.initialValues[t] && void 0 === r ? void 0 : this.baseTarget[t] : s
-        }
-        on(t, e) {
-          return this.events[t] || (this.events[t] = new h.v), this.events[t].add(e)
-        }
-        notify(t, ...e) {
-          this.events[t] && this.events[t].notify(...e)
-        }
-      }
-    },
     39600: (t, e, r) => {
       r.d(e, {
         po: () => n,
@@ -1303,10 +1064,10 @@
         C = r(45701),
         E = r(48873);
 
-      function O(t, e) {
+      function $(t, e) {
         return r => r > 0 ? e : t
       }
-      let $ = (t, e, r) => {
+      let O = (t, e, r) => {
           let i = t * t,
             s = r * (e * e - i) + i;
           return s < 0 ? 0 : Math.sqrt(s)
@@ -1343,11 +1104,11 @@
       let R = (t, e) => {
         let r = B(t),
           i = B(e);
-        if (!r || !i) return O(t, e);
+        if (!r || !i) return $(t, e);
         let s = {
           ...r
         };
-        return t => (s.red = $(r.red, i.red, t), s.green = $(r.green, i.green, t), s.blue = $(r.blue, i.blue, t), s.alpha = (0, M.k)(r.alpha, i.alpha, t), C.B.transform(s))
+        return t => (s.red = O(r.red, i.red, t), s.green = O(r.green, i.green, t), s.blue = O(r.blue, i.blue, t), s.alpha = (0, M.k)(r.alpha, i.alpha, t), C.B.transform(s))
       };
       var W = r(37237),
         N = r(54675),
@@ -1359,10 +1120,10 @@
       }
 
       function q(t) {
-        return "number" == typeof t ? K : "string" == typeof t ? (0, L.p)(t) ? O : N.y.test(t) ? R : X : Array.isArray(t) ? U : "object" == typeof t ? N.y.test(t) ? R : D : O
+        return "number" == typeof t ? K : "string" == typeof t ? (0, L.p)(t) ? $ : N.y.test(t) ? R : X : Array.isArray(t) ? D : "object" == typeof t ? N.y.test(t) ? R : U : $
       }
 
-      function U(t, e) {
+      function D(t, e) {
         let r = [...t],
           i = r.length,
           s = t.map((t, r) => q(t)(t, e[r]));
@@ -1372,7 +1133,7 @@
         }
       }
 
-      function D(t, e) {
+      function U(t, e) {
         let r = {
             ...t,
             ...e
@@ -1388,9 +1149,9 @@
         let r = w.f.createTransformer(e),
           i = (0, w.V)(t),
           s = (0, w.V)(e);
-        if (!(i.indexes.var.length === s.indexes.var.length && i.indexes.color.length === s.indexes.color.length && i.indexes.number.length >= s.indexes.number.length)) return (0, x.$)(!0, `Complex values '${t}' and '${e}' too different to mix. Ensure all colors are of the same type, and that each contains the same quantity of number and color values. Falling back to instant transition.`), O(t, e);
+        if (!(i.indexes.var.length === s.indexes.var.length && i.indexes.color.length === s.indexes.color.length && i.indexes.number.length >= s.indexes.number.length)) return (0, x.$)(!0, `Complex values '${t}' and '${e}' too different to mix. Ensure all colors are of the same type, and that each contains the same quantity of number and color values. Falling back to instant transition.`), $(t, e);
         if (j.has(t) && !s.values.length || j.has(e) && !i.values.length) return j.has(t) ? r => r <= 0 ? t : e : r => r >= 1 ? e : t;
-        return (0, W.F)(U(function(t, e) {
+        return (0, W.F)(D(function(t, e) {
           var r;
           let i = [],
             s = {
@@ -1575,7 +1336,7 @@
             } = this.options;
             t && t()
           };
-          const {
+          let {
             name: e,
             motionValue: r,
             element: i,
@@ -1753,7 +1514,7 @@
       class tp extends A {
         constructor(t) {
           super(t);
-          const {
+          let {
             name: e,
             motionValue: r,
             element: i,
@@ -2091,18 +1852,6 @@
           return !u && tp.supports(f) ? new tp(f) : new tl(f)
         }
     },
-    48698: (t, e, r) => {
-      r.d(e, {
-        O: () => i,
-        r: () => s
-      });
-      let i = {
-          current: null
-        },
-        s = {
-          current: !1
-        }
-    },
     48873: (t, e, r) => {
       r.d(e, {
         V: () => o
@@ -2242,18 +1991,18 @@
           F = M || 0,
           C = V / (2 * Math.sqrt(T * A)),
           E = w - x,
-          O = (0, s.X)(Math.sqrt(T / A)),
-          $ = 5 > Math.abs(E);
-        if (y || (y = $ ? o : l), b || (b = $ ? u : h), C < 1) {
-          let t = p(O, C);
-          r = e => w - Math.exp(-C * O * e) * ((F + C * O * E) / t * Math.sin(t * e) + E * Math.cos(t * e))
-        } else if (1 === C) r = t => w - Math.exp(-O * t) * (E + (F + O * E) * t);
+          $ = (0, s.X)(Math.sqrt(T / A)),
+          O = 5 > Math.abs(E);
+        if (y || (y = O ? o : l), b || (b = O ? u : h), C < 1) {
+          let t = p($, C);
+          r = e => w - Math.exp(-C * $ * e) * ((F + C * $ * E) / t * Math.sin(t * e) + E * Math.cos(t * e))
+        } else if (1 === C) r = t => w - Math.exp(-$ * t) * (E + (F + $ * E) * t);
         else {
-          let t = O * Math.sqrt(C * C - 1);
+          let t = $ * Math.sqrt(C * C - 1);
           r = e => {
-            let r = Math.exp(-C * O * e),
+            let r = Math.exp(-C * $ * e),
               i = Math.min(t * e, 300);
-            return w - r * ((F + C * O * E) * Math.sinh(i) + t * E * Math.cosh(i)) / t
+            return w - r * ((F + C * $ * E) * Math.sinh(i) + t * E * Math.cosh(i)) / t
           }
         }
         let I = {
@@ -2521,6 +2270,241 @@
 
       function s(t) {
         Object.assign(i, t)
+      }
+    },
+    66188: (t, e, r) => {
+      r.d(e, {
+        B: () => M
+      });
+      var i = r(72614),
+        s = r(80304),
+        n = r(24236),
+        a = r(40344),
+        o = r(68298),
+        l = r(24846);
+      let u = {
+          current: null
+        },
+        h = {
+          current: !1
+        };
+      var d = r(78608),
+        p = r(23641),
+        c = r(51688),
+        f = r(63160),
+        m = r(16066),
+        v = r(54675),
+        g = r(42908),
+        y = r(75117);
+      let b = [...g.T, v.y, c.f];
+      var x = r(52493),
+        w = r(90049),
+        S = r(27475),
+        T = r(33453),
+        V = r(62537),
+        A = r(95080);
+      let k = ["AnimationStart", "AnimationComplete", "Update", "BeforeLayoutMeasure", "LayoutMeasure", "LayoutAnimationStart", "LayoutAnimationComplete"];
+      class M {
+        scrapeMotionValuesFromProps(t, e, r) {
+          return {}
+        }
+        constructor({
+          parent: t,
+          props: e,
+          presenceContext: r,
+          reducedMotionConfig: s,
+          blockInitialAnimation: n,
+          visualState: a
+        }, o = {}) {
+          this.current = null, this.children = new Set, this.isVariantNode = !1, this.isControllingVariants = !1, this.shouldReduceMotion = null, this.values = new Map, this.KeyframeResolver = T.h, this.features = {}, this.valueSubscriptions = new Map, this.prevMotionValues = {}, this.events = {}, this.propEventSubscriptions = {}, this.notifyUpdate = () => this.notify("Update", this.latestValues), this.render = () => {
+            this.current && (this.triggerBuild(), this.renderInstance(this.current, this.renderState, this.props.style, this.projection))
+          }, this.renderScheduledAt = 0, this.scheduleRender = () => {
+            let t = i.k.now();
+            this.renderScheduledAt < t && (this.renderScheduledAt = t, A.Gt.render(this.render, !1, !0))
+          };
+          let {
+            latestValues: l,
+            renderState: u,
+            onUpdate: h
+          } = a;
+          this.onUpdate = h, this.latestValues = l, this.baseTarget = {
+            ...l
+          }, this.initialValues = e.initial ? {
+            ...l
+          } : {}, this.renderState = u, this.parent = t, this.props = e, this.presenceContext = r, this.depth = t ? t.depth + 1 : 0, this.reducedMotionConfig = s, this.options = o, this.blockInitialAnimation = !!n, this.isControllingVariants = (0, S.e)(e), this.isVariantNode = (0, S.O)(e), this.isVariantNode && (this.variantChildren = new Set), this.manuallyAnimateOnMount = !!(t && t.current);
+          let {
+            willChange: d,
+            ...p
+          } = this.scrapeMotionValuesFromProps(e, {}, this);
+          for (let t in p) {
+            let e = p[t];
+            void 0 !== l[t] && (0, f.S)(e) && e.set(l[t], !1)
+          }
+        }
+        mount(t) {
+          this.current = t, w.C.set(t, this), this.projection && !this.projection.instance && this.projection.mount(t), this.parent && this.isVariantNode && !this.isControllingVariants && (this.removeFromVariantTree = this.parent.addVariantChild(this)), this.values.forEach((t, e) => this.bindToMotionValue(e, t)), h.current || function() {
+            if (h.current = !0, l.B)
+              if (window.matchMedia) {
+                let t = window.matchMedia("(prefers-reduced-motion)"),
+                  e = () => u.current = t.matches;
+                t.addListener(e), e()
+              } else u.current = !1
+          }(), this.shouldReduceMotion = "never" !== this.reducedMotionConfig && ("always" === this.reducedMotionConfig || u.current), this.parent && this.parent.children.add(this), this.update(this.props, this.presenceContext)
+        }
+        unmount() {
+          for (let t in w.C.delete(this.current), this.projection && this.projection.unmount(), (0, A.WG)(this.notifyUpdate), (0, A.WG)(this.render), this.valueSubscriptions.forEach(t => t()), this.valueSubscriptions.clear(), this.removeFromVariantTree && this.removeFromVariantTree(), this.parent && this.parent.children.delete(this), this.events) this.events[t].clear();
+          for (let t in this.features) {
+            let e = this.features[t];
+            e && (e.unmount(), e.isMounted = !1)
+          }
+          this.current = null
+        }
+        bindToMotionValue(t, e) {
+          let r;
+          this.valueSubscriptions.has(t) && this.valueSubscriptions.get(t)();
+          let i = x.f.has(t),
+            s = e.on("change", e => {
+              this.latestValues[t] = e, this.props.onUpdate && A.Gt.preRender(this.notifyUpdate), i && this.projection && (this.projection.isTransformDirty = !0)
+            }),
+            n = e.on("renderRequest", this.scheduleRender);
+          window.MotionCheckAppearSync && (r = window.MotionCheckAppearSync(this, t, e)), this.valueSubscriptions.set(t, () => {
+            s(), n(), r && r(), e.owner && e.stop()
+          })
+        }
+        sortNodePosition(t) {
+          return this.current && this.sortInstanceNodePosition && this.type === t.type ? this.sortInstanceNodePosition(this.current, t.current) : 0
+        }
+        updateFeatures() {
+          let t = "animation";
+          for (t in s.B) {
+            let e = s.B[t];
+            if (!e) continue;
+            let {
+              isEnabled: r,
+              Feature: i
+            } = e;
+            if (!this.features[t] && i && r(this.props) && (this.features[t] = new i(this)), this.features[t]) {
+              let e = this.features[t];
+              e.isMounted ? e.update() : (e.mount(), e.isMounted = !0)
+            }
+          }
+        }
+        triggerBuild() {
+          this.build(this.renderState, this.latestValues, this.props)
+        }
+        measureViewportBox() {
+          return this.current ? this.measureInstanceViewportBox(this.current, this.props) : (0, n.ge)()
+        }
+        getStaticValue(t) {
+          return this.latestValues[t]
+        }
+        setStaticValue(t, e) {
+          this.latestValues[t] = e
+        }
+        update(t, e) {
+          (t.transformTemplate || this.props.transformTemplate) && this.scheduleRender(), this.prevProps = this.props, this.props = t, this.prevPresenceContext = this.presenceContext, this.presenceContext = e;
+          for (let e = 0; e < k.length; e++) {
+            let r = k[e];
+            this.propEventSubscriptions[r] && (this.propEventSubscriptions[r](), delete this.propEventSubscriptions[r]);
+            let i = t["on" + r];
+            i && (this.propEventSubscriptions[r] = this.on(r, i))
+          }
+          this.prevMotionValues = function(t, e, r) {
+            for (let i in e) {
+              let s = e[i],
+                n = r[i];
+              if ((0, f.S)(s)) t.addValue(i, s);
+              else if ((0, f.S)(n)) t.addValue(i, (0, p.OQ)(s, {
+                owner: t
+              }));
+              else if (n !== s)
+                if (t.hasValue(i)) {
+                  let e = t.getValue(i);
+                  !0 === e.liveStyle ? e.jump(s) : e.hasAnimated || e.set(s)
+                } else {
+                  let e = t.getStaticValue(i);
+                  t.addValue(i, (0, p.OQ)(void 0 !== e ? e : s, {
+                    owner: t
+                  }))
+                }
+            }
+            for (let i in r) void 0 === e[i] && t.removeValue(i);
+            return e
+          }(this, this.scrapeMotionValuesFromProps(t, this.prevProps, this), this.prevMotionValues), this.handleChildMotionValue && this.handleChildMotionValue(), this.onUpdate && this.onUpdate(this)
+        }
+        getProps() {
+          return this.props
+        }
+        getVariant(t) {
+          return this.props.variants ? this.props.variants[t] : void 0
+        }
+        getDefaultTransition() {
+          return this.props.transition
+        }
+        getTransformPagePoint() {
+          return this.props.transformPagePoint
+        }
+        getClosestVariantNode() {
+          return this.isVariantNode ? this : this.parent ? this.parent.getClosestVariantNode() : void 0
+        }
+        addVariantChild(t) {
+          let e = this.getClosestVariantNode();
+          if (e) return e.variantChildren && e.variantChildren.add(t), () => e.variantChildren.delete(t)
+        }
+        addValue(t, e) {
+          let r = this.values.get(t);
+          e !== r && (r && this.removeValue(t), this.bindToMotionValue(t, e), this.values.set(t, e), this.latestValues[t] = e.get())
+        }
+        removeValue(t) {
+          this.values.delete(t);
+          let e = this.valueSubscriptions.get(t);
+          e && (e(), this.valueSubscriptions.delete(t)), delete this.latestValues[t], this.removeValueFromRenderState(t, this.renderState)
+        }
+        hasValue(t) {
+          return this.values.has(t)
+        }
+        getValue(t, e) {
+          if (this.props.values && this.props.values[t]) return this.props.values[t];
+          let r = this.values.get(t);
+          return void 0 === r && void 0 !== e && (r = (0, p.OQ)(null === e ? void 0 : e, {
+            owner: this
+          }), this.addValue(t, r)), r
+        }
+        readValue(t, e) {
+          var r;
+          let i = void 0 === this.latestValues[t] && this.current ? null != (r = this.getBaseTargetFromProps(this.props, t)) ? r : this.readValueFromInstance(this.current, t, this.options) : this.latestValues[t];
+          if (null != i) {
+            if ("string" == typeof i && ((0, a.i)(i) || (0, o.$)(i))) i = parseFloat(i);
+            else {
+              let r;
+              r = i, !b.find((0, y.w)(r)) && c.f.test(e) && (i = (0, m.J)(t, e))
+            }
+            this.setBaseTarget(t, (0, f.S)(i) ? i.get() : i)
+          }
+          return (0, f.S)(i) ? i.get() : i
+        }
+        setBaseTarget(t, e) {
+          this.baseTarget[t] = e
+        }
+        getBaseTarget(t) {
+          var e;
+          let r, {
+            initial: i
+          } = this.props;
+          if ("string" == typeof i || "object" == typeof i) {
+            let s = (0, V.a)(this.props, i, null == (e = this.presenceContext) ? void 0 : e.custom);
+            s && (r = s[t])
+          }
+          if (i && void 0 !== r) return r;
+          let s = this.getBaseTargetFromProps(this.props, t);
+          return void 0 === s || (0, f.S)(s) ? void 0 !== this.initialValues[t] && void 0 === r ? void 0 : this.baseTarget[t] : s
+        }
+        on(t, e) {
+          return this.events[t] || (this.events[t] = new d.v), this.events[t].add(e)
+        }
+        notify(t, ...e) {
+          this.events[t] && this.events[t].notify(...e)
+        }
       }
     },
     68172: (t, e, r) => {
@@ -2927,9 +2911,9 @@
       let F = (t, e) => !!e && (t === e || F(t, e.parentElement)),
         C = t => "mouse" === t.pointerType ? "number" != typeof t.button || t.button <= 0 : !1 !== t.isPrimary,
         E = new Set(["BUTTON", "INPUT", "SELECT", "TEXTAREA", "A"]),
-        O = new WeakSet;
+        $ = new WeakSet;
 
-      function $(t) {
+      function O(t) {
         return e => {
           "Enter" === e.key && t(e)
         }
@@ -2949,11 +2933,11 @@
       function R(t, e, r = {}) {
         let [i, s, n] = k(t, r), a = t => {
           let i = t.currentTarget;
-          if (!B(t) || O.has(i)) return;
-          O.add(i);
+          if (!B(t) || $.has(i)) return;
+          $.add(i);
           let n = e(t),
             a = (t, e) => {
-              window.removeEventListener("pointerup", o), window.removeEventListener("pointercancel", l), B(t) && O.has(i) && (O.delete(i), "function" == typeof n && n(t, {
+              window.removeEventListener("pointerup", o), window.removeEventListener("pointercancel", l), B(t) && $.has(i) && ($.delete(i), "function" == typeof n && n(t, {
                 success: e
               }))
             },
@@ -2969,10 +2953,10 @@
           E.has(t.tagName) || -1 !== t.tabIndex || null !== t.getAttribute("tabindex") || (t.tabIndex = 0), (r.useGlobalTarget ? window : t).addEventListener("pointerdown", a, s), t.addEventListener("focus", t => ((t, e) => {
             let r = t.currentTarget;
             if (!r) return;
-            let i = $(() => {
-              if (O.has(r)) return;
+            let i = O(() => {
+              if ($.has(r)) return;
               I(r, "down");
-              let t = $(() => {
+              let t = O(() => {
                 I(r, "up")
               });
               r.addEventListener("keyup", t, e), r.addEventListener("blur", () => I(r, "cancel"), e)
@@ -3160,7 +3144,7 @@
       r.d(e, {
         b: () => a
       });
-      var i = r(39473),
+      var i = r(66188),
         s = r(29065),
         n = r(63160);
       class a extends i.B {
@@ -3261,33 +3245,33 @@
       function l(t, {
         attrX: e,
         attrY: r,
-        attrScale: l,
-        originX: u,
-        originY: h,
-        pathLength: d,
-        pathSpacing: p = 1,
-        pathOffset: c = 0,
-        ...f
-      }, m, v) {
-        let g, y;
-        if ((0, i.O)(t, f, v), m) {
+        attrScale: u,
+        originX: h,
+        originY: d,
+        pathLength: p,
+        pathSpacing: c = 1,
+        pathOffset: f = 0,
+        ...m
+      }, v, g) {
+        let y, b;
+        if ((0, i.O)(t, m, g), v) {
           t.style.viewBox && (t.attrs.viewBox = t.style.viewBox);
           return
         }
         t.attrs = t.style, t.style = {};
         let {
-          attrs: b,
-          style: x,
-          dimensions: w
+          attrs: x,
+          style: w,
+          dimensions: S
         } = t;
-        b.transform && (w && (x.transform = b.transform), delete b.transform), w && (void 0 !== u || void 0 !== h || x.transform) && (g = o(void 0 !== u ? u : .5, w.x, w.width), y = o(void 0 !== h ? h : .5, w.y, w.height), x.transformOrigin = `${g} ${y}`), void 0 !== e && (b.x = e), void 0 !== r && (b.y = r), void 0 !== l && (b.scale = l), void 0 !== d && function(t, e, r = 1, i = 0, o = !0) {
+        x.transform && (S && (w.transform = x.transform), delete x.transform), S && (void 0 !== h || void 0 !== d || w.transform) && (y = o(void 0 !== h ? h : .5, S.x, S.width), b = o(void 0 !== d ? d : .5, S.y, S.height), w.transformOrigin = `${y} ${b}`), void 0 !== e && (x.x = e), void 0 !== r && (x.y = r), void 0 !== u && (x.scale = u), void 0 !== p && function(t, e, r = 1, i = 0, o = !0) {
           t.pathLength = 1;
           let l = o ? n : a;
           t[l.offset] = s.px.transform(-i);
           let u = s.px.transform(e),
             h = s.px.transform(r);
           t[l.array] = `${u} ${h}`
-        }(b, d, p, c, !1)
+        }(x, p, c, f, !1)
       }
     },
     94258: (t, e, r) => {
@@ -3316,7 +3300,7 @@
         cancel: n,
         state: a,
         steps: o
-      } = (0, r(11443).I)("undefined" != typeof requestAnimationFrame ? requestAnimationFrame : i.l, !0)
+      } = (0, r(11443).I)("u" > typeof requestAnimationFrame ? requestAnimationFrame : i.l, !0)
     },
     96291: (t, e, r) => {
       r.d(e, {

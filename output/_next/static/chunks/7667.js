@@ -139,46 +139,23 @@
         closeModal: a
       }) {
         let d = (0, n.kj)(),
-          p = t.username,
-          m = new Date().getTime(),
-          h = e.isUnlisted || !1,
-          [f, b] = (0, r.useState)("full"),
-          [_, w] = (0, r.useState)(!1),
-          [u, v] = (0, r.useState)({
+          m = t.username,
+          h = new Date().getTime(),
+          f = e.isUnlisted || !1,
+          [b, _] = (0, r.useState)("full"),
+          [w, u] = (0, r.useState)(!1),
+          [v, x] = (0, r.useState)({
             background: !1,
             audio: !1,
             avatar: !1,
             cursor: !1
           }),
-          x = (0, r.useMemo)(() => Object.values(u).some(Boolean), [u]),
-          g = e => {
-            v(t => ({
+          g = (0, r.useMemo)(() => Object.values(v).some(Boolean), [v]),
+          T = e => {
+            x(t => ({
               ...t,
               [e]: !t[e]
             }))
-          },
-          T = async () => {
-            if (!_) {
-              if ("custom" === f && !x) return void c.oR.error(d("dashboard.templates.apply.at_least_one_asset"));
-              w(!0);
-              try {
-                let t = await fetch(`https://guns.lol/api/dashboard/templates/apply?unlisted=${h}`, {
-                    method: "POST",
-                    headers: {
-                      "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                      templateId: e.id,
-                      applyMode: f,
-                      selections: "custom" === f ? u : void 0
-                    })
-                  }),
-                  l = await t.json();
-                t.ok ? (c.oR.success(l.message), a()) : c.oR.error(l.error)
-              } finally {
-                w(!1)
-              }
-            }
           };
         return e.premiumOnly && !t.premium ? (0, l.jsx)(o.A, {}) : (0, l.jsxs)("div", {
           className: i().useTemplateModal,
@@ -211,8 +188,8 @@
               className: i().templateApplyModeGrid,
               children: [(0, l.jsxs)("button", {
                 type: "button",
-                className: `${i().templateApplyModeButton} ${"full"===f?i().templateApplyModeButtonActive:""}`,
-                onClick: () => b("full"),
+                className: `${i().templateApplyModeButton} ${"full"===b?i().templateApplyModeButtonActive:""}`,
+                onClick: () => _("full"),
                 children: [(0, l.jsx)("span", {
                   children: d("dashboard.templates.apply.mode_full")
                 }), (0, l.jsx)("small", {
@@ -220,8 +197,8 @@
                 })]
               }), (0, l.jsxs)("button", {
                 type: "button",
-                className: `${i().templateApplyModeButton} ${"custom"===f?i().templateApplyModeButtonActive:""}`,
-                onClick: () => b("custom"),
+                className: `${i().templateApplyModeButton} ${"custom"===b?i().templateApplyModeButtonActive:""}`,
+                onClick: () => _("custom"),
                 children: [(0, l.jsx)("span", {
                   children: d("dashboard.templates.apply.mode_custom")
                 }), (0, l.jsx)("small", {
@@ -229,7 +206,7 @@
                 })]
               })]
             })]
-          }), "custom" === f && (0, l.jsxs)("div", {
+          }), "custom" === b && (0, l.jsxs)("div", {
             className: i().templateApplyAssetsContainer,
             children: [(0, l.jsx)("span", {
               className: i().templateApplySectionLabel,
@@ -238,23 +215,23 @@
               className: i().templateApplyAssetsGrid,
               children: [(0, l.jsx)("button", {
                 type: "button",
-                className: `${i().templateApplyAssetButton} ${u.background?i().templateApplyAssetButtonActive:""}`,
-                onClick: () => g("background"),
+                className: `${i().templateApplyAssetButton} ${v.background?i().templateApplyAssetButtonActive:""}`,
+                onClick: () => T("background"),
                 children: d("dashboard.templates.apply.asset_background")
               }), (0, l.jsx)("button", {
                 type: "button",
-                className: `${i().templateApplyAssetButton} ${u.audio?i().templateApplyAssetButtonActive:""}`,
-                onClick: () => g("audio"),
+                className: `${i().templateApplyAssetButton} ${v.audio?i().templateApplyAssetButtonActive:""}`,
+                onClick: () => T("audio"),
                 children: d("dashboard.templates.apply.asset_audio")
               }), (0, l.jsx)("button", {
                 type: "button",
-                className: `${i().templateApplyAssetButton} ${u.avatar?i().templateApplyAssetButtonActive:""}`,
-                onClick: () => g("avatar"),
+                className: `${i().templateApplyAssetButton} ${v.avatar?i().templateApplyAssetButtonActive:""}`,
+                onClick: () => T("avatar"),
                 children: d("dashboard.templates.apply.asset_avatar")
               }), (0, l.jsx)("button", {
                 type: "button",
-                className: `${i().templateApplyAssetButton} ${u.cursor?i().templateApplyAssetButtonActive:""}`,
-                onClick: () => g("cursor"),
+                className: `${i().templateApplyAssetButton} ${v.cursor?i().templateApplyAssetButtonActive:""}`,
+                onClick: () => T("cursor"),
                 children: d("dashboard.templates.apply.asset_cursor")
               })]
             })]
@@ -262,15 +239,37 @@
             className: i().applyTemplateModalButtonContainer,
             children: [(0, l.jsxs)("a", {
               className: i().previewTemplateButton,
-              href: `/${p}?templatePreview=true&templateId=${e.id}&t=${m}${h?"&unlisted=true":""}`,
+              href: `/${m}?templatePreview=true&templateId=${e.id}&t=${h}${f?"&unlisted=true":""}`,
               target: "_blank",
               children: [s.A.previewEye, " ", d("dashboard.templates.apply.preview_button")]
             }), (0, l.jsx)("button", {
               type: "button",
               className: i().useTemplateModalButton,
-              onClick: T,
-              disabled: _ || "custom" === f && !x,
-              children: _ ? s.A.loading : "custom" === f ? d("dashboard.templates.apply.apply_selected_button") : d("dashboard.templates.apply.apply_button")
+              onClick: async () => {
+                if (!w) {
+                  if ("custom" === b && !g) return void c.oR.error(d("dashboard.templates.apply.at_least_one_asset"));
+                  u(!0);
+                  try {
+                    let t = await fetch(`https://guns.lol/api/dashboard/templates/apply?unlisted=${f}`, {
+                        method: "POST",
+                        headers: {
+                          "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                          templateId: e.id,
+                          applyMode: b,
+                          selections: "custom" === b ? v : void 0
+                        })
+                      }),
+                      l = await t.json();
+                    t.ok ? (c.oR.success(l.message), a()) : c.oR.error(l.error)
+                  } finally {
+                    u(!1)
+                  }
+                }
+              },
+              disabled: w || "custom" === b && !g,
+              children: w ? s.A.loading : "custom" === b ? d("dashboard.templates.apply.apply_selected_button") : d("dashboard.templates.apply.apply_button")
             })]
           })]
         })

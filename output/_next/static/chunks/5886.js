@@ -532,6 +532,7 @@
         inputContainerWrapper: "GUNS__19-5794a21e-7fadb463-42893d8d",
         featureContainerSpan: "GUNS__c7-643d05d2-de3b4e6c-ca804786",
         featureContainer: "GUNS__38-725da7d1-34683eae-ad4bb2a4",
+        premiumLayout: "GUNS__08-70d7d31e-fde46de1-ae27087e",
         inputWrapperURL: "GUNS__ca-1789a8ec-0247ad29-806eb446",
         containerWrapper: "GUNS__06-7d992a0e-d4a5c503-347331ae",
         container: "GUNS__aa-ec9fa5b3-bc287ca3-9233caef",

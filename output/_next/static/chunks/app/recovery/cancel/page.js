@@ -142,29 +142,7 @@
           [u, N] = (0, t.useState)(""),
           [S, G] = (0, t.useState)(""),
           [U, h] = (0, t.useState)(!1),
-          m = (0, t.useMemo)(() => !!(n && b), [n, b]),
-          p = async () => {
-            if (m && !o && !U) try {
-              l(!0), N(""), G("");
-              let a = await fetch("/api/recovery/cancel", {
-                  method: "POST",
-                  headers: {
-                    "Content-Type": "application/json"
-                  },
-                  body: JSON.stringify({
-                    attemptId: n,
-                    token: b
-                  })
-                }),
-                c = await a.json();
-              if (!a.ok) return void N(c.error || e("auth.recovery.cancel.errors.unable_cancel"));
-              h(!0), G(c.message || e("auth.recovery.cancel.message.canceled"))
-            } catch {
-              N(e("auth.recovery.cancel.errors.unable_cancel"))
-            } finally {
-              l(!1)
-            }
-          };
+          m = (0, t.useMemo)(() => !!(n && b), [n, b]);
         return m ? U ? (0, d.jsx)(s.A, {
           title: e("auth.recovery.cancel.done_title"),
           subtitle: e("auth.recovery.cancel.done_subtitle"),
@@ -204,7 +182,28 @@
               }), (0, d.jsx)("button", {
                 className: f().primaryButton,
                 type: "button",
-                onClick: p,
+                onClick: async () => {
+                  if (m && !o && !U) try {
+                    l(!0), N(""), G("");
+                    let a = await fetch("/api/recovery/cancel", {
+                        method: "POST",
+                        headers: {
+                          "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                          attemptId: n,
+                          token: b
+                        })
+                      }),
+                      c = await a.json();
+                    if (!a.ok) return void N(c.error || e("auth.recovery.cancel.errors.unable_cancel"));
+                    h(!0), G(c.message || e("auth.recovery.cancel.message.canceled"))
+                  } catch {
+                    N(e("auth.recovery.cancel.errors.unable_cancel"))
+                  } finally {
+                    l(!1)
+                  }
+                },
                 disabled: o,
                 children: o ? e("auth.recovery.cancel.canceling") : e("auth.recovery.cancel.confirm")
               })]
@@ -271,20 +270,20 @@
         subtitle: a,
         headerAction: c,
         children: r,
-        footer: _,
-        legal: n,
-        embedded: f = !1
+        footer: n,
+        legal: f,
+        embedded: b = !1
       }) {
         return (0, d.jsx)("div", {
-          className: f ? s().embeddedPage : s().page,
+          className: b ? s().embeddedPage : s().page,
           children: (0, d.jsxs)("div", {
-            className: f ? s().embeddedPanel : s().panel,
+            className: b ? s().embeddedPanel : s().panel,
             children: [c && (0, d.jsx)("div", {
               className: s().panelHeaderAction,
               children: c
             }), (0, d.jsxs)("div", {
               className: s().brand,
-              children: [!f && (0, d.jsx)(t.A, {
+              children: [!b && (0, d.jsx)(t.A, {
                 href: "/",
                 className: s().brandLink,
                 children: (0, d.jsx)("img", {
@@ -305,12 +304,12 @@
             }), (0, d.jsx)("div", {
               className: s().body,
               children: r
-            }), _ && (0, d.jsx)("div", {
-              className: s().footer,
-              children: _
             }), n && (0, d.jsx)("div", {
-              className: s().legal,
+              className: s().footer,
               children: n
+            }), f && (0, d.jsx)("div", {
+              className: s().legal,
+              children: f
             })]
           })
         })
@@ -328,25 +327,25 @@
         href: e,
         asTag: a,
         locale: c,
-        children: r,
-        ...s
+        children: s,
+        ..._
       }) {
-        let _ = c || (0, t.useLang)();
+        let n = c || (0, t.useLang)();
         if (e.startsWith("http://") || e.startsWith("https://") || e.startsWith("mailto:") || e.startsWith("tel:")) return (0, d.jsx)("a", {
           href: e,
-          ...s,
-          children: r
+          ..._,
+          children: s
         });
-        let n = "en" == _ ? `${e.startsWith("/")?"":"/"}${e}` : `/${_}${e.startsWith("/")?"":"/"}${e}`;
+        let f = "en" == n ? `${e.startsWith("/")?"":"/"}${e}` : `/${n}${e.startsWith("/")?"":"/"}${e}`;
         return (0, d.jsx)("a", {
-          href: n,
-          ...s,
-          children: r
+          href: f,
+          ..._,
+          children: s
         })
       }
     }
   },
   e => {
-    e.O(0, [379, 1899, 6891, 8441, 3794, 7358], () => e(e.s = 64143)), _N_E = e.O()
+    e.O(0, [5311, 4933, 6891, 8441, 3794, 7358], () => e(e.s = 64143)), _N_E = e.O()
   }
 ]);

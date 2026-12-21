@@ -360,7 +360,7 @@
 
       function n(e) {
         let t = Object.prototype.toString.call(e);
-        return e instanceof Date || "object" == typeof e && "[object Date]" === t ? new e.constructor(+e) : new Date("number" == typeof e || "[object Number]" === t || "string" == typeof e || "[object String]" === t ? e : NaN)
+        return e instanceof Date || "object" == typeof e && "[object Date]" === t ? new e.constructor(+e) : new Date("number" == typeof e || "[object Number]" === t || "string" == typeof e || "[object String]" === t ? e : 0 / 0)
       }
     },
     58662: (e, t, a) => {

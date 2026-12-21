@@ -1,170 +1,144 @@
 (self.webpackChunk_N_E = self.webpackChunk_N_E || []).push([
   [803], {
-    30803: (e, a, t) => {
+    30803: (e, a, d) => {
       "use strict";
-      t.r(a), t.d(a, {
-        default: () => y
+      d.r(a), d.d(a, {
+        default: () => h
       });
-      var d = t(95155),
-        o = t(12115),
-        c = t(43477),
-        r = t.n(c),
-        i = t(12555),
-        f = t(37897),
-        n = t(58295),
-        _ = t(31887),
-        b = t.n(_),
-        s = t(66609);
-      async function l(e) {
-        return new Promise((a, t) => {
-          let d = new Image,
-            o = new FileReader;
-          o.onload = e => {
-            d.src = e.target.result
-          }, d.onload = () => {
-            let t = d.width,
-              o = d.height;
-            if (t > 45 || o > 45) {
-              let t = document.createElement("canvas"),
-                o = t.getContext("2d");
-              t.width = 32, t.height = 32, o.drawImage(d, 0, 0, 32, 32), t.toBlob(t => {
-                a(new File([t], e.name, {
-                  type: e.type
-                }))
-              }, e.type)
-            } else a(e)
-          }, d.onerror = e => t(e), o.onerror = e => t(e), o.readAsDataURL(e)
-        })
-      }
-      async function p(e, a) {
-        if (!(!(e.size / 1e6 > 10) || (s.oR.error("Could not upload file. Max file size is 10MB"), 0))) return null;
-        "favicon" === a && (e = await l(e));
-        let t = new FormData;
-        t.append(a, e);
-        let d = await fetch(`/api/dashboard/premium/upload/metadata/${a}`, {
-            body: t,
-            method: "POST"
-          }),
-          o = await d.json();
-        return d.ok ? (s.oR.success(`Successfully uploaded ${a}.`), o.url) : (s.oR.error(o.error), console.error("Failed to upload file:", d.statusText), null)
-      }
-      async function S(e) {
-        try {
-          let a = await fetch(`https://guns.lol/api/dashboard/premium/remove/metadata/${e}`, {
-            method: "POST"
-          });
-          if (a.ok) return s.oR.success(`Successfully removed ${e}.`), "success";
-          return s.oR.error(`Failed to remove ${e}.`), console.error("Failed to remove file:", a.statusText), null
-        } catch (a) {
-          return s.oR.error(`Failed to remove ${e}.`), console.error("Error removing file:", a), null
-        }
-      }
-      var u = t(54834);
-      async function N(e, a, t, d, o) {
-        try {
-          a(u.A.loading);
-          let c = await fetch("https://guns.lol/api/dashboard/premium/metadata", {
-              method: "POST",
-              body: JSON.stringify({
-                title: e.title,
-                description: e.description,
-                information_overlay: e.informationOverlay
-              })
-            }),
-            r = await c.json();
-          c.ok ? (s.oR.success(o("dashboard.premium.metadata.update_success")), setTimeout(() => {
-            d(e), t(!1)
-          }, 500)) : s.oR.error(r.error)
-        } catch (e) {
-          s.oR.error(o("common.unsaved_changes.unknown_error")), console.error(e.message)
-        } finally {
-          setTimeout(() => {
-            a(o("common.unsaved_changes.save_button"))
-          }, 500)
-        }
-      }
-      var U = t(81469),
-        G = t(57157),
-        m = t(98241),
-        g = t.n(m),
-        h = t(39449),
-        v = t(60884),
-        C = t(45941),
-        x = t(86891);
-      let y = ({
+      var t = d(95155),
+        o = d(12115),
+        c = d(43477),
+        r = d.n(c),
+        i = d(12555),
+        f = d(37897),
+        n = d(58295),
+        _ = d(31887),
+        b = d.n(_),
+        s = d(66609),
+        l = d(54834),
+        p = d(81469),
+        S = d(57157),
+        u = d(98241),
+        N = d.n(u),
+        U = d(39449),
+        G = d(60884),
+        m = d(45941),
+        g = d(86891);
+      let h = ({
         data: e
       }) => {
-        let a = (0, x.kj)(),
-          t = e.config.premium,
-          c = t?.metadata,
-          _ = e.premium && t.typewriter.length > 0 && t.typewriter_enabled ? t.typewriter[0] : e.config.description,
-          l = "" !== e.config.display_name ? e.config.display_name : e.username,
-          [m, y] = (0, o.useState)(!1),
-          [w, j] = (0, o.useState)(!1),
-          [T, A] = (0, o.useState)(c?.image ?? ""),
-          [B, k] = (0, o.useState)(c?.favicon ?? ""),
-          M = a("dashboard.premium.metadata.default_description"),
-          R = "" !== _ ? _ : M,
-          [E, F] = (0, o.useState)({
-            title: c?.title ?? "@" + l,
-            description: c?.description ?? R,
+        let a = (0, g.kj)(),
+          d = e.config.premium,
+          c = d?.metadata,
+          _ = e.premium && d.typewriter.length > 0 && d.typewriter_enabled ? d.typewriter[0] : e.config.description,
+          u = "" !== e.config.display_name ? e.config.display_name : e.username,
+          [h, v] = (0, o.useState)(!1),
+          [C, x] = (0, o.useState)(!1),
+          [y, w] = (0, o.useState)(c?.image ?? ""),
+          [j, T] = (0, o.useState)(c?.favicon ?? ""),
+          B = a("dashboard.premium.metadata.default_description"),
+          A = "" !== _ ? _ : B,
+          [M, k] = (0, o.useState)({
+            title: c?.title ?? "@" + u,
+            description: c?.description ?? A,
             informationOverlay: c?.information_overlay ?? !1
           }),
-          [I, P] = (0, o.useState)(E),
-          [L, W] = (0, o.useState)(!1),
-          D = a("common.unsaved_changes.save_button"),
-          [O, H] = (0, o.useState)(D);
+          [E, R] = (0, o.useState)(M),
+          [I, F] = (0, o.useState)(!1),
+          P = a("common.unsaved_changes.save_button"),
+          [W, L] = (0, o.useState)(P);
         (0, o.useEffect)(() => {
-          W(JSON.stringify(I) !== JSON.stringify(E))
-        }, [I, E]);
-        let z = e => a => {
-            P(t => ({
-              ...t,
+          F(JSON.stringify(E) !== JSON.stringify(M))
+        }, [E, M]);
+        let D = e => a => {
+            R(d => ({
+              ...d,
               [e]: a
             }))
           },
-          $ = async (e, t) => {
-            "favicon" === t ? y(!0) : j(!0);
+          O = async (e, d) => {
+            "favicon" === d ? v(!0) : x(!0);
             try {
-              let d = e.target.files?.[0];
-              if (e.target.disabled = !0, !d) return;
-              let o = "image" === t ? [".gif", ".png", ".jpeg", ".jpg"] : C.nB.metadata,
-                c = J(d.name).toLowerCase();
+              let t = e.target.files?.[0];
+              if (e.target.disabled = !0, !t) return;
+              let o = "image" === d ? [".gif", ".png", ".jpeg", ".jpg"] : m.nB.metadata,
+                c = z(t.name).toLowerCase();
               if (!o.includes(c)) {
                 s.oR.error(a("dashboard.premium.metadata.invalid_file")), e.target.disabled = !1, e.target.value = "";
                 return
               }
-              let r = await p(d, t);
-              e.target.disabled = !1, r ? "favicon" === t ? k(r) : A(r) : (e.target.value = "", e.target.disabled = !1)
+              let r = await async function(e, a) {
+                if (!(!(e.size / 1e6 > 10) || (s.oR.error("Could not upload file. Max file size is 10MB"), 0))) return null;
+                "favicon" === a && (e = await async function(e) {
+                  return new Promise((a, d) => {
+                    let t = new Image,
+                      o = new FileReader;
+                    o.onload = e => {
+                      t.src = e.target.result
+                    }, t.onload = () => {
+                      let d = t.width,
+                        o = t.height;
+                      if (d > 45 || o > 45) {
+                        let d = document.createElement("canvas"),
+                          o = d.getContext("2d");
+                        d.width = 32, d.height = 32, o.drawImage(t, 0, 0, 32, 32), d.toBlob(d => {
+                          a(new File([d], e.name, {
+                            type: e.type
+                          }))
+                        }, e.type)
+                      } else a(e)
+                    }, t.onerror = e => d(e), o.onerror = e => d(e), o.readAsDataURL(e)
+                  })
+                }(e));
+                let d = new FormData;
+                d.append(a, e);
+                let t = await fetch(`/api/dashboard/premium/upload/metadata/${a}`, {
+                    body: d,
+                    method: "POST"
+                  }),
+                  o = await t.json();
+                return t.ok ? (s.oR.success(`Successfully uploaded ${a}.`), o.url) : (s.oR.error(o.error), console.error("Failed to upload file:", t.statusText), null)
+              }(t, d);
+              e.target.disabled = !1, r ? "favicon" === d ? T(r) : w(r) : (e.target.value = "", e.target.disabled = !1)
             } finally {
-              "favicon" === t ? y(!1) : j(!1)
+              "favicon" === d ? v(!1) : x(!1)
             }
-          }, V = e => {
-            null !== S(e) && ("favicon" === e ? k("") : A(""))
-          }, J = e => "." + e.substring(e.lastIndexOf(".") + 1), Q = "" !== T ? (0, d.jsx)(U.A, {
-            checked: I.informationOverlay,
-            onChangeFunction: e => z("informationOverlay")(e.currentTarget.checked)
-          }) : (0, d.jsx)("div", {
+          }, H = e => {
+            null !== async function(e) {
+              try {
+                let a = await fetch(`https://guns.lol/api/dashboard/premium/remove/metadata/${e}`, {
+                  method: "POST"
+                });
+                if (a.ok) return s.oR.success(`Successfully removed ${e}.`), "success";
+                return s.oR.error(`Failed to remove ${e}.`), console.error("Failed to remove file:", a.statusText), null
+              } catch (a) {
+                return s.oR.error(`Failed to remove ${e}.`), console.error("Error removing file:", a), null
+              }
+            }(e) && ("favicon" === e ? T("") : w(""))
+          }, z = e => "." + e.substring(e.lastIndexOf(".") + 1), $ = "" !== y ? (0, t.jsx)(p.A, {
+            checked: E.informationOverlay,
+            onChangeFunction: e => D("informationOverlay")(e.currentTarget.checked)
+          }) : (0, t.jsx)("div", {
             className: r().userInformationOverlayText,
-            children: (0, d.jsxs)("h1", {
+            children: (0, t.jsxs)("h1", {
               children: [i.A.image, " ", a("dashboard.premium.metadata.info_overlay.missing_image")]
             })
           });
-        return (0, d.jsxs)(d.Fragment, {
-          children: [(0, d.jsx)(s.l$, {
+        return (0, t.jsxs)(t.Fragment, {
+          children: [(0, t.jsx)(s.l$, {
             richColors: !0,
             position: "top-center",
             theme: "dark",
-            className: g().toasterStyles,
+            className: N().toasterStyles,
             icons: {
-              success: u.A.successToast
+              success: l.A.successToast
             },
             visibleToasts: 2
-          }), (0, d.jsx)(h.N, {
-            children: L && (0, d.jsx)("div", {
-              className: g().unsavedChangesWrapper,
-              children: (0, d.jsxs)(v.P.div, {
-                className: g().unsavedChangesBar,
+          }), (0, t.jsx)(U.N, {
+            children: I && (0, t.jsx)("div", {
+              className: N().unsavedChangesWrapper,
+              children: (0, t.jsxs)(G.P.div, {
+                className: N().unsavedChangesBar,
                 initial: {
                   opacity: 0,
                   y: 40,
@@ -185,192 +159,214 @@
                   stiffness: 300,
                   damping: 20
                 },
-                children: [(0, d.jsx)("h1", {
+                children: [(0, t.jsx)("h1", {
                   children: a("common.unsaved_changes.title")
-                }), (0, d.jsx)("h1", {
-                  className: g().compactText,
+                }), (0, t.jsx)("h1", {
+                  className: N().compactText,
                   children: a("common.unsaved_changes.compact")
-                }), (0, d.jsxs)("div", {
-                  className: g().unsavedChangesButtons,
-                  children: [(0, d.jsx)("span", {
-                    className: g().resetButton,
+                }), (0, t.jsxs)("div", {
+                  className: N().unsavedChangesButtons,
+                  children: [(0, t.jsx)("span", {
+                    className: N().resetButton,
                     onClick: () => {
-                      P(E), W(!1)
+                      R(M), F(!1)
                     },
                     children: a("common.unsaved_changes.reset")
-                  }), (0, d.jsx)("span", {
-                    className: g().saveButton,
+                  }), (0, t.jsx)("span", {
+                    className: N().saveButton,
                     onClick: () => {
-                      N(I, H, W, F, a)
+                      !async function(e, a, d, t, o) {
+                        try {
+                          a(l.A.loading);
+                          let c = await fetch("https://guns.lol/api/dashboard/premium/metadata", {
+                              method: "POST",
+                              body: JSON.stringify({
+                                title: e.title,
+                                description: e.description,
+                                information_overlay: e.informationOverlay
+                              })
+                            }),
+                            r = await c.json();
+                          c.ok ? (s.oR.success(o("dashboard.premium.metadata.update_success")), setTimeout(() => {
+                            t(e), d(!1)
+                          }, 500)) : s.oR.error(r.error)
+                        } catch (e) {
+                          s.oR.error(o("common.unsaved_changes.unknown_error")), console.error(e.message)
+                        } finally {
+                          setTimeout(() => {
+                            a(o("common.unsaved_changes.save_button"))
+                          }, 500)
+                        }
+                      }(E, L, F, k, a)
                     },
-                    children: O
+                    children: W
                   })]
                 })]
               })
             })
-          }), (0, d.jsx)("div", {
+          }), (0, t.jsx)("div", {
             className: r().metadataContainerWrapper,
-            children: (0, d.jsxs)("div", {
+            children: (0, t.jsxs)("div", {
               className: r().metadataContainer,
-              children: [(0, d.jsxs)("div", {
+              children: [(0, t.jsxs)("div", {
                 className: r().metadataContainerDescription,
-                children: [(0, d.jsxs)("h1", {
+                children: [(0, t.jsxs)("h1", {
                   children: [i.A.metadata, " ", a("dashboard.premium.metadata.section.title")]
-                }), (0, d.jsx)("h3", {
+                }), (0, t.jsx)("h3", {
                   children: a("dashboard.premium.metadata.section.description")
                 })]
-              }), (0, d.jsxs)("div", {
+              }), (0, t.jsxs)("div", {
                 className: r().metadataCustomizationWrapper,
-                children: [(0, d.jsxs)("div", {
+                children: [(0, t.jsxs)("div", {
                   className: r().metadataCustomization,
-                  children: [(0, d.jsx)(f.A, {
+                  children: [(0, t.jsx)(f.A, {
                     featureName: a("dashboard.premium.metadata.fields.title.label"),
                     icon: i.A.title,
                     placeholder: a("dashboard.premium.metadata.fields.title.placeholder", {
-                      handle: `@${l}`
+                      handle: `@${u}`
                     }),
-                    value: I.title,
+                    value: E.title,
                     onChangeFunction: e => {
-                      z("title")(e.target.value)
+                      D("title")(e.target.value)
                     },
                     maxLength: 50
-                  }), (0, d.jsx)(n.A, {
+                  }), (0, t.jsx)(n.A, {
                     featureName: a("dashboard.premium.metadata.fields.description.label"),
-                    placeholder: "" !== _ ? _ : M,
-                    value: I.description,
+                    placeholder: "" !== _ ? _ : B,
+                    value: E.description,
                     onChangeFunction: e => {
-                      z("description")(e.target.value)
+                      D("description")(e.target.value)
                     },
                     maxLength: 150
-                  }), (0, d.jsxs)("div", {
+                  }), (0, t.jsxs)("div", {
                     className: r().imageWrapper,
-                    children: [(0, d.jsxs)("div", {
+                    children: [(0, t.jsxs)("div", {
                       className: b().uploadCardWrapper,
                       style: {
                         padding: 3,
                         width: "100%"
                       },
-                      children: [(0, d.jsx)("h1", {
+                      children: [(0, t.jsx)("h1", {
                         className: r().websiteImageText,
                         children: a("dashboard.premium.metadata.image.title")
-                      }), (0, d.jsx)("div", {
+                      }), (0, t.jsx)("div", {
                         className: b().uploadCard,
-                        children: "" === T ? w ? (0, d.jsxs)("div", {
+                        children: "" === y ? C ? (0, t.jsxs)("div", {
                           className: b().uploaderMessage,
-                          children: [(0, d.jsx)("span", {
+                          children: [(0, t.jsx)("span", {
                             children: i.A.loading
-                          }), (0, d.jsx)("h1", {
+                          }), (0, t.jsx)("h1", {
                             children: a("dashboard.premium.metadata.image.uploading")
                           })]
-                        }) : (0, d.jsxs)(d.Fragment, {
-                          children: [(0, d.jsxs)("div", {
+                        }) : (0, t.jsxs)(t.Fragment, {
+                          children: [(0, t.jsxs)("div", {
                             className: b().uploadCardText,
-                            children: [i.A.image, (0, d.jsx)("h1", {
+                            children: [i.A.image, (0, t.jsx)("h1", {
                               children: a("dashboard.premium.metadata.image.upload_prompt")
                             })]
-                          }), (0, d.jsx)("input", {
+                          }), (0, t.jsx)("input", {
                             className: r().fileInputStyle,
                             type: "file",
                             accept: ".png, .jpeg, .jpg, .gif",
-                            onChange: e => $(e, "image")
+                            onChange: e => O(e, "image")
                           })]
-                        }) : (0, d.jsxs)(d.Fragment, {
-                          children: [(0, d.jsxs)("div", {
+                        }) : (0, t.jsxs)(t.Fragment, {
+                          children: [(0, t.jsxs)("div", {
                             className: b().fileBadge,
-                            children: [(0, d.jsx)("span", {
-                              children: J(T).toUpperCase()
-                            }), (0, d.jsx)("span", {
-                              onClick: () => V("image"),
+                            children: [(0, t.jsx)("span", {
+                              children: z(y).toUpperCase()
+                            }), (0, t.jsx)("span", {
+                              onClick: () => H("image"),
                               children: i.A.deleteFile
                             })]
-                          }), (0, d.jsx)("img", {
-                            src: T,
+                          }), (0, t.jsx)("img", {
+                            src: y,
                             alt: "Image",
                             className: b().uploadCardImage
                           })]
                         })
                       })]
-                    }), (0, d.jsxs)("div", {
+                    }), (0, t.jsxs)("div", {
                       className: b().uploadCardWrapper,
                       style: {
                         padding: 3,
                         width: "100%"
                       },
-                      children: [(0, d.jsx)("h1", {
+                      children: [(0, t.jsx)("h1", {
                         className: r().websiteImageText,
                         children: a("dashboard.premium.metadata.favicon.title")
-                      }), (0, d.jsx)("div", {
+                      }), (0, t.jsx)("div", {
                         className: b().uploadCard,
-                        children: "" === B ? m ? (0, d.jsxs)("div", {
+                        children: "" === j ? h ? (0, t.jsxs)("div", {
                           className: b().uploaderMessage,
-                          children: [(0, d.jsx)("span", {
+                          children: [(0, t.jsx)("span", {
                             children: i.A.loading
-                          }), (0, d.jsx)("h1", {
+                          }), (0, t.jsx)("h1", {
                             children: a("dashboard.premium.metadata.favicon.uploading")
                           })]
-                        }) : (0, d.jsxs)(d.Fragment, {
-                          children: [(0, d.jsxs)("div", {
+                        }) : (0, t.jsxs)(t.Fragment, {
+                          children: [(0, t.jsxs)("div", {
                             className: b().uploadCardText,
-                            children: [i.A.image, (0, d.jsx)("h1", {
+                            children: [i.A.image, (0, t.jsx)("h1", {
                               children: a("dashboard.premium.metadata.favicon.upload_prompt")
                             })]
-                          }), (0, d.jsx)("input", {
+                          }), (0, t.jsx)("input", {
                             className: r().fileInputStyle,
                             type: "file",
                             accept: ".png, .jpeg, .jpg, .ico",
-                            onChange: e => $(e, "favicon")
+                            onChange: e => O(e, "favicon")
                           })]
-                        }) : (0, d.jsxs)(d.Fragment, {
-                          children: [(0, d.jsxs)("div", {
+                        }) : (0, t.jsxs)(t.Fragment, {
+                          children: [(0, t.jsxs)("div", {
                             className: b().fileBadge,
-                            children: [(0, d.jsx)("span", {
-                              children: J(B).toUpperCase()
-                            }), (0, d.jsx)("span", {
-                              onClick: () => V("favicon"),
+                            children: [(0, t.jsx)("span", {
+                              children: z(j).toUpperCase()
+                            }), (0, t.jsx)("span", {
+                              onClick: () => H("favicon"),
                               children: i.A.deleteFile
                             })]
-                          }), (0, d.jsx)("img", {
-                            src: B,
+                          }), (0, t.jsx)("img", {
+                            src: j,
                             alt: "Favicon",
                             className: b().uploadCardImage
                           })]
                         })
                       })]
                     })]
-                  }), (0, d.jsx)("div", {
+                  }), (0, t.jsx)("div", {
                     className: r().switchWrapper,
-                    children: (0, d.jsx)(G.A, {
+                    children: (0, t.jsx)(S.A, {
                       featureName: a("dashboard.premium.metadata.info_overlay.label"),
                       helpDescription: a("dashboard.premium.metadata.info_overlay.description"),
-                      element: Q
+                      element: $
                     })
                   })]
-                }), (0, d.jsxs)("div", {
+                }), (0, t.jsxs)("div", {
                   className: r().metadataPreview,
-                  children: [(0, d.jsx)("h1", {
+                  children: [(0, t.jsx)("h1", {
                     className: r().metadataPreviewText,
                     children: a("dashboard.premium.metadata.preview.title")
-                  }), (0, d.jsx)("span", {
+                  }), (0, t.jsx)("span", {
                     className: r().metadataNotification,
                     children: a("dashboard.premium.metadata.preview.notice")
-                  }), (0, d.jsxs)("div", {
+                  }), (0, t.jsxs)("div", {
                     className: r().preview,
-                    children: [(0, d.jsxs)("div", {
+                    children: [(0, t.jsxs)("div", {
                       className: r().previewDescription,
-                      children: [(0, d.jsx)("h1", {
+                      children: [(0, t.jsx)("h1", {
                         children: a("dashboard.premium.metadata.preview.title_format", {
-                          title: "" !== I.title ? I.title : `@${l}`
+                          title: "" !== E.title ? E.title : `@${u}`
                         })
-                      }), (0, d.jsx)("span", {
-                        children: "" !== I.description ? I.description : R
+                      }), (0, t.jsx)("span", {
+                        children: "" !== E.description ? E.description : A
                       })]
-                    }), T ? I.informationOverlay ? (0, d.jsx)("img", {
-                      src: `https://og.guns.lol/api/og?username=${e.username}&background=${T}`,
+                    }), y ? E.informationOverlay ? (0, t.jsx)("img", {
+                      src: `https://og.guns.lol/api/og?username=${e.username}&background=${y}`,
                       alt: ""
-                    }) : (0, d.jsx)("img", {
-                      src: T,
+                    }) : (0, t.jsx)("img", {
+                      src: y,
                       alt: ""
-                    }) : (0, d.jsx)("img", {
+                    }) : (0, t.jsx)("img", {
                       src: `https://og.guns.lol/api/og?username=${e.username}`,
                       alt: ""
                     })]
@@ -479,20 +475,23 @@
         avatarCropperSecondaryButton: "GUNS__ae-5649c567-28b4fce4-bed14fe8",
         avatarCropperPrimaryButton: "GUNS__70-7eddbe33-4eb66fea-6217cd6d",
         avatarCropperRotationSlider: "GUNS__28-f18162cc-aba4f872-00ae8eb7",
-        avatarCropperZoomSlider: "GUNS__77-b500e5ba-1ca6a830-9dea4897"
+        avatarCropperZoomSlider: "GUNS__77-b500e5ba-1ca6a830-9dea4897",
+        prismShift: "GUNS__de-15f90b60-c418e8c7-45ce6459",
+        prismTile: "GUNS__a1-e9278cbf-4ab6f341-2148ee7d",
+        prismOverlay: "GUNS__21-acd2ccbc-e70b0a1f-7d2dc944"
       }
     },
-    39449: (e, a, t) => {
+    39449: (e, a, d) => {
       "use strict";
-      t.d(a, {
+      d.d(a, {
         N: () => N
       });
-      var d = t(95155),
-        o = t(12115),
-        c = t(39551),
-        r = t(28819),
-        i = t(15131),
-        f = t(24866);
+      var t = d(95155),
+        o = d(12115),
+        c = d(39551),
+        r = d(28819),
+        i = d(15131),
+        f = d(24866);
       class n extends o.Component {
         getSnapshotBeforeUpdate(e) {
           let a = this.props.childRef.current;
@@ -512,7 +511,7 @@
         children: e,
         isPresent: a
       }) {
-        let t = (0, o.useId)(),
+        let d = (0, o.useId)(),
           c = (0, o.useRef)(null),
           r = (0, o.useRef)({
             width: 0,
@@ -526,25 +525,25 @@
         return (0, o.useInsertionEffect)(() => {
           let {
             width: e,
-            height: d,
+            height: t,
             top: o,
             left: f
           } = r.current;
-          if (a || !c.current || !e || !d) return;
-          c.current.dataset.motionPopId = t;
+          if (a || !c.current || !e || !t) return;
+          c.current.dataset.motionPopId = d;
           let n = document.createElement("style");
           return i && (n.nonce = i), document.head.appendChild(n), n.sheet && n.sheet.insertRule(`
-          [data-motion-pop-id="${t}"] {
+          [data-motion-pop-id="${d}"] {
             position: absolute !important;
             width: ${e}px !important;
-            height: ${d}px !important;
+            height: ${t}px !important;
             top: ${o}px !important;
             left: ${f}px !important;
           }
         `), () => {
             document.head.removeChild(n)
           }
-        }, [a]), (0, d.jsx)(n, {
+        }, [a]), (0, t.jsx)(n, {
           isPresent: a,
           childRef: c,
           sizeRef: r,
@@ -556,7 +555,7 @@
       let b = ({
         children: e,
         initial: a,
-        isPresent: t,
+        isPresent: d,
         onExitComplete: c,
         custom: f,
         presenceAffectsLayout: n,
@@ -572,19 +571,19 @@
           u = (0, o.useMemo)(() => ({
             id: p,
             initial: a,
-            isPresent: t,
+            isPresent: d,
             custom: f,
             onExitComplete: S,
             register: e => (l.set(e, !1), () => l.delete(e))
-          }), n ? [Math.random(), S] : [t, S]);
+          }), n ? [Math.random(), S] : [d, S]);
         return (0, o.useMemo)(() => {
           l.forEach((e, a) => l.set(a, !1))
-        }, [t]), o.useEffect(() => {
-          t || l.size || !c || c()
-        }, [t]), "popLayout" === b && (e = (0, d.jsx)(_, {
-          isPresent: t,
+        }, [d]), o.useEffect(() => {
+          d || l.size || !c || c()
+        }, [d]), "popLayout" === b && (e = (0, t.jsx)(_, {
+          isPresent: d,
           children: e
-        })), (0, d.jsx)(i.t.Provider, {
+        })), (0, t.jsx)(i.t.Provider, {
           value: u,
           children: e
         })
@@ -593,7 +592,7 @@
       function s() {
         return new Map
       }
-      var l = t(79196);
+      var l = d(79196);
       let p = e => e.key || "";
 
       function S(e) {
@@ -602,11 +601,11 @@
           (0, o.isValidElement)(e) && a.push(e)
         }), a
       }
-      var u = t(4524);
+      var u = d(4524);
       let N = ({
         children: e,
         custom: a,
-        initial: t = !0,
+        initial: d = !0,
         onExitComplete: i,
         presenceAffectsLayout: f = !0,
         mode: n = "sync",
@@ -624,9 +623,9 @@
         if (U !== v) {
           let e = [...U];
           for (let a = 0; a < x.length; a++) {
-            let t = x[a],
-              d = p(t);
-            G.includes(d) || (e.splice(a, 0, t), w.push(t))
+            let d = x[a],
+              t = p(d);
+            G.includes(t) || (e.splice(a, 0, d), w.push(d))
           }
           "wait" === n && w.length && (e = w), y(S(e)), C(U);
           return
@@ -634,13 +633,13 @@
         let {
           forceRender: j
         } = (0, o.useContext)(c.L);
-        return (0, d.jsx)(d.Fragment, {
+        return (0, t.jsx)(t.Fragment, {
           children: x.map(e => {
             let o = p(e),
               c = (!_ || !!s) && (U === x || G.includes(o));
-            return (0, d.jsx)(b, {
+            return (0, t.jsx)(b, {
               isPresent: c,
-              initial: (!m.current || !!t) && void 0,
+              initial: (!m.current || !!d) && void 0,
               custom: c ? void 0 : a,
               presenceAffectsLayout: f,
               mode: n,
@@ -772,6 +771,12 @@
         fontModalFooter: "GUNS__0a-d6bb9f3e-bce186f6-08124622",
         saveChangesFonts: "GUNS__7d-3800c993-bcc0dfea-a2715b86",
         activeFont: "GUNS__6a-7427545b-ce17725c-e9997dcf",
+        cursorModalItem: "GUNS__31-a1b2b002-d399db0e-822f3433",
+        cursorModalItemTitle: "GUNS__99-2068e03c-b30da777-56f950d4",
+        cursorModalPreviewBadge: "GUNS__6a-c81da78e-b88a36b2-4c4c3068",
+        cursorModalBody: "GUNS__88-08aff479-c26a5fe9-7a26b827",
+        cursorModalContainer: "GUNS__ed-1a837c0f-92c65199-c059cf6f",
+        cursorEffectsWrapper: "GUNS__9b-07a4796d-1d6c0e95-1957702a",
         customFont: "GUNS__72-05a0bbd7-651c27ec-4a87f549",
         customFontText: "GUNS__4b-313a1a10-b503faa4-49e15745",
         customFontWeight: "GUNS__0d-f0658696-8b3f1b88-1ad8dcef",
@@ -783,6 +788,7 @@
         fontSettingsAccordionControl: "GUNS__ed-ebe91991-f0bdd217-41e42093",
         portfolioSettings: "GUNS__0b-2614049f-eeb34d12-16b515ed",
         portfolioTopSettings: "GUNS__f7-b2b19421-26a218ac-8be7cc70",
+        portfolioHeroGrid: "GUNS__77-2e55310b-c9cc3447-5e8a6484",
         portfolioTopSettingsHeader: "GUNS__be-501e217e-c4e58cf6-d3e900c5",
         portfolioManagerHeader: "GUNS__44-54281092-934f314c-af9992be",
         portfolioAddModuleText: "GUNS__b2-ef49c73d-f5488164-ec184f25",

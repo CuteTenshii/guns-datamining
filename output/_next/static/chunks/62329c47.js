@@ -57,7 +57,7 @@
         var a, o;
         for (a = 0; a < 16; ++a) e.table[a] = 0;
         for (a = 0; a < n; ++a) e.table[t[r + a]]++;
-        for (o = 0, e.table[0] = 0, a = 0; a < 16; ++a) U[a] = o, o += e.table[a];
+        for (e.table[0] = 0, o = 0, a = 0; a < 16; ++a) U[a] = o, o += e.table[a];
         for (a = 0; a < n; ++a) t[r + a] && (e.trans[U[t[r + a]]++] = a)
       }
 
@@ -88,12 +88,12 @@
         }
       }
       for (o = 0; o < 7; ++o) d.table[o] = 0;
-      for (o = 0, d.table[7] = 24, d.table[8] = 152, d.table[9] = 112; o < 24; ++o) d.trans[o] = 256 + o;
+      for (d.table[7] = 24, d.table[8] = 152, d.table[9] = 112, o = 0; o < 24; ++o) d.trans[o] = 256 + o;
       for (o = 0; o < 144; ++o) d.trans[24 + o] = o;
       for (o = 0; o < 8; ++o) d.trans[168 + o] = 280 + o;
       for (o = 0; o < 112; ++o) d.trans[176 + o] = 144 + o;
       for (o = 0; o < 5; ++o) v.table[o] = 0;
-      for (o = 0, v.table[5] = 32; o < 32; ++o) v.trans[o] = o;
+      for (v.table[5] = 32, o = 0; o < 32; ++o) v.trans[o] = o;
       T(g, m, 4, 3), T(y, b, 2, 1), g[28] = 0, m[28] = 258;
       var L = function(e, t) {
         var r, n, a = new f(e, t);
@@ -116,7 +116,7 @@
               break;
             case 2:
               ! function(e, t, r) {
-                for (s = 0, n = E(e, 5, 257), a = E(e, 5, 1), o = E(e, 4, 4); s < 19; ++s) k[s] = 0;
+                for (n = E(e, 5, 257), a = E(e, 5, 1), o = E(e, 4, 4), s = 0; s < 19; ++s) k[s] = 0;
                 for (s = 0; s < o; ++s) {
                   var n, a, o, s, i, u, p = E(e, 3, 0);
                   k[x[s]] = p
@@ -157,7 +157,7 @@
       }
 
       function w() {
-        this.x1 = NaN, this.y1 = NaN, this.x2 = NaN, this.y2 = NaN
+        this.x1 = 0 / 0, this.y1 = 0 / 0, this.x2 = 0 / 0, this.y2 = 0 / 0
       }
 
       function I() {
@@ -1073,7 +1073,7 @@
             type: "USHORT",
             value: 0
           }]));
-          for (t = 0, a.segments = []; t < e.length; t += 1) {
+          for (a.segments = [], t = 0; t < e.length; t += 1) {
             for (var o, s, i = e.get(t), u = 0; u < i.unicodes.length; u += 1) o = i.unicodes[u], s = t, a.segments.push({
               end: o,
               start: o,
@@ -1873,14 +1873,14 @@
               } else throw Error("Unknown encoding format " + s);
               return new ev(a, r)
             }(e, t + f.encoding, x), r.encoding = r.encoding || r.cffEncoding, r.glyphs = new ex(r), n.lowMemory) r._push = function(n) {
-            var a = function(e, t, r, n, a) {
-              var o = J(r, n),
-                s = 0;
-              if (0 !== o) {
-                var i = K(r, n + 2);
-                s = n + (o + 1) * i + 2
+            var a = function(e, t, r, n) {
+              var a = J(r, n),
+                o = 0;
+              if (0 !== a) {
+                var s = K(r, n + 2);
+                o = n + (a + 1) * s + 2
               }
-              return eo(r, s + t[e], s + t[e + 1])
+              return eo(r, o + t[e], o + t[e + 1])
             }(n, i.offsets, e, t + f.charStrings);
             r.glyphs.push(n, eT(r, n, eI, a))
           };
@@ -6525,7 +6525,7 @@
           n = this.getEnglishName("fontSubfamily");
         e = e || t.replace(/\s/g, "") + "-" + n + ".otf";
         var a = this.toArrayBuffer();
-        if ("undefined" != typeof window)
+        if ("u" > typeof window)
           if (window.URL = window.URL || window.webkitURL, window.URL) {
             var o = new Blob([new DataView(a)], {
                 type: "font/opentype"

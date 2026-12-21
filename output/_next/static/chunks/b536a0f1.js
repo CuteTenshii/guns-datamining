@@ -482,7 +482,7 @@
                 o = i.byteLength,
                 l = e.createBuffer();
               if (e.bindBuffer(t, l), e.bufferData(t, i, a), n.onUploadCallback(), i instanceof Float32Array) r = e.FLOAT;
-              else if ("undefined" != typeof Float16Array && i instanceof Float16Array) r = e.HALF_FLOAT;
+              else if ("u" > typeof Float16Array && i instanceof Float16Array) r = e.HALF_FLOAT;
               else if (i instanceof Uint16Array) r = n.isFloat16BufferAttribute ? e.HALF_FLOAT : e.UNSIGNED_SHORT;
               else if (i instanceof Int16Array) r = e.SHORT;
               else if (i instanceof Uint32Array) r = e.UNSIGNED_INT;
@@ -2934,9 +2934,9 @@
       class eX {
         constructor(e, n) {
           this.seq = [], this.map = {};
-          const t = e.getProgramParameter(n, e.ACTIVE_UNIFORMS);
+          let t = e.getProgramParameter(n, e.ACTIVE_UNIFORMS);
           for (let r = 0; r < t; ++r) {
-            const t = e.getActiveUniform(n, r),
+            let t = e.getActiveUniform(n, r),
               i = e.getUniformLocation(n, t.name);
             ! function(e, n, t) {
               let r = e.name,
@@ -4450,13 +4450,13 @@
 
       function ng(e, n, t, i, a, o, l) {
         let s, c = n.has("WEBGL_multisampled_render_to_texture") ? n.get("WEBGL_multisampled_render_to_texture") : null,
-          d = "undefined" != typeof navigator && /OculusBrowser/g.test(navigator.userAgent),
+          d = "u" > typeof navigator && /OculusBrowser/g.test(navigator.userAgent),
           u = new r.I9Y,
           f = new WeakMap,
           p = new WeakMap,
           m = !1;
         try {
-          m = "undefined" != typeof OffscreenCanvas && null !== new OffscreenCanvas(1, 1).getContext("2d")
+          m = "u" > typeof OffscreenCanvas && null !== new OffscreenCanvas(1, 1).getContext("2d")
         } catch (e) {}
 
         function h(e, n) {
@@ -4467,7 +4467,7 @@
           let r = 1,
             i = W(e);
           if ((i.width > t || i.height > t) && (r = t / Math.max(i.width, i.height)), r < 1)
-            if ("undefined" != typeof HTMLImageElement && e instanceof HTMLImageElement || "undefined" != typeof HTMLCanvasElement && e instanceof HTMLCanvasElement || "undefined" != typeof ImageBitmap && e instanceof ImageBitmap || "undefined" != typeof VideoFrame && e instanceof VideoFrame) {
+            if ("u" > typeof HTMLImageElement && e instanceof HTMLImageElement || "u" > typeof HTMLCanvasElement && e instanceof HTMLCanvasElement || "u" > typeof ImageBitmap && e instanceof ImageBitmap || "u" > typeof VideoFrame && e instanceof VideoFrame) {
               let t = Math.floor(r * i.width),
                 a = Math.floor(r * i.height);
               void 0 === s && (s = h(t, a));
@@ -4855,7 +4855,7 @@
         }
 
         function W(e) {
-          return "undefined" != typeof HTMLImageElement && e instanceof HTMLImageElement ? (u.width = e.naturalWidth || e.width, u.height = e.naturalHeight || e.height) : "undefined" != typeof VideoFrame && e instanceof VideoFrame ? (u.width = e.displayWidth, u.height = e.displayHeight) : (u.width = e.width, u.height = e.height), u
+          return "u" > typeof HTMLImageElement && e instanceof HTMLImageElement ? (u.width = e.naturalWidth || e.width, u.height = e.naturalHeight || e.height) : "u" > typeof VideoFrame && e instanceof VideoFrame ? (u.width = e.displayWidth, u.height = e.displayHeight) : (u.width = e.width, u.height = e.height), u
         }
         this.allocateTextureUnit = function() {
           let e = A;
@@ -5195,8 +5195,8 @@ void main() {
       class nM extends r.Qev {
         constructor(e, n) {
           super();
-          const t = this;
-          let a = null,
+          let t = this,
+            a = null,
             o = 1,
             l = null,
             s = "local-floor",
@@ -5206,24 +5206,24 @@ void main() {
             f = null,
             p = null,
             m = null,
-            h = null;
-          const _ = "undefined" != typeof XRWebGLBinding,
+            h = null,
+            _ = "u" > typeof XRWebGLBinding,
             g = new nT,
             v = {},
-            E = n.getContextAttributes();
-          let S = null,
-            T = null;
-          const M = [],
+            E = n.getContextAttributes(),
+            S = null,
+            T = null,
+            M = [],
             x = [],
-            R = new r.I9Y;
-          let A = null;
-          const C = new r.ubm;
+            R = new r.I9Y,
+            A = null,
+            C = new r.ubm;
           C.viewport = new r.IUQ;
-          const b = new r.ubm;
+          let b = new r.ubm;
           b.viewport = new r.IUQ;
-          const L = [C, b],
-            P = new r.nZQ;
-          let U = null,
+          let L = [C, b],
+            P = new r.nZQ,
+            U = null,
             D = null;
 
           function w(e) {
@@ -5349,7 +5349,7 @@ void main() {
           }, this.getDepthTexture = function() {
             return g.getDepthTexture()
           };
-          const N = new r.Pq0,
+          let N = new r.Pq0,
             O = new r.Pq0;
 
           function F(e, n) {
@@ -5401,8 +5401,8 @@ void main() {
           }, this.getCameraTexture = function(e) {
             return v[e]
           };
-          let B = null;
-          const G = new i;
+          let B = null,
+            G = new i;
           G.setAnimationLoop(function(n, i) {
             if (u = i.getViewerPose(d || l), h = i, null !== u) {
               let n = u.views;
@@ -5578,8 +5578,7 @@ void main() {
       }
       class nb {
         constructor(e = {}) {
-          let n, t, o, l, s, c, d, u, v, E, S, T, M, x, R, A, C, b, L, P, U, D, w, I, y;
-          const {
+          let n, t, o, l, s, c, d, u, v, E, S, T, M, x, R, A, C, b, L, P, U, D, w, I, y, {
             canvas: k = (0, r.lPF)(),
             context: W = null,
             depth: z = !0,
@@ -5593,44 +5592,44 @@ void main() {
             reversedDepthBuffer: $ = !1
           } = e;
           if (this.isWebGLRenderer = !0, null !== W) {
-            if ("undefined" != typeof WebGLRenderingContext && W instanceof WebGLRenderingContext) throw Error("THREE.WebGLRenderer: WebGL 1 is not supported since r163.");
+            if ("u" > typeof WebGLRenderingContext && W instanceof WebGLRenderingContext) throw Error("THREE.WebGLRenderer: WebGL 1 is not supported since r163.");
             n = W.getContextAttributes().alpha
           } else n = K;
-          const J = new Uint32Array(4),
-            ee = new Int32Array(4);
-          let en = null,
-            et = null;
-          const er = [],
+          let J = new Uint32Array(4),
+            ee = new Int32Array(4),
+            en = null,
+            et = null,
+            er = [],
             ei = [];
           this.domElement = k, this.debug = {
             checkShaderErrors: !0,
             onShaderError: null
           }, this.autoClear = !0, this.autoClearColor = !0, this.autoClearDepth = !0, this.autoClearStencil = !0, this.sortObjects = !0, this.clippingPlanes = [], this.localClippingEnabled = !1, this.toneMapping = r.y_p, this.toneMappingExposure = 1, this.transmissionResolutionScale = 1;
-          const ea = this;
-          let eo = !1;
+          let ea = this,
+            eo = !1;
           this._outputColorSpace = r.er$;
           let el = 0,
             es = 0,
             ec = null,
             ed = -1,
-            eu = null;
-          const ef = new r.IUQ,
-            ep = new r.IUQ;
-          let em = null;
-          const eh = new r.Q1f(0);
-          let e_ = 0,
+            eu = null,
+            ef = new r.IUQ,
+            ep = new r.IUQ,
+            em = null,
+            eh = new r.Q1f(0),
+            e_ = 0,
             eg = k.width,
             ev = k.height,
             eE = 1,
             eS = null,
-            eT = null;
-          const eM = new r.IUQ(0, 0, eg, ev),
-            ex = new r.IUQ(0, 0, eg, ev);
-          let eR = !1;
-          const eA = new r.PPD;
-          let eC = !1,
-            eb = !1;
-          const eL = new r.kn4,
+            eT = null,
+            eM = new r.IUQ(0, 0, eg, ev),
+            ex = new r.IUQ(0, 0, eg, ev),
+            eR = !1,
+            eA = new r.PPD,
+            eC = !1,
+            eb = !1,
+            eL = new r.kn4,
             eP = new r.Pq0,
             eU = new r.IUQ,
             eD = {
@@ -5639,8 +5638,8 @@ void main() {
               environment: null,
               overrideMaterial: null,
               isScene: !0
-            };
-          let ew = !1;
+            },
+            ew = !1;
 
           function eI() {
             return null === ec ? eE : 1
@@ -5652,7 +5651,7 @@ void main() {
           }
           try {
             if ("setAttribute" in k && k.setAttribute("data-engine", `three.js r${r.sPf}`), k.addEventListener("webglcontextlost", eB, !1), k.addEventListener("webglcontextrestored", eG, !1), k.addEventListener("webglcontextcreationerror", eH, !1), null === ey) {
-              const e = "webgl2";
+              let e = "webgl2";
               if (ey = eN(e, {
                   alpha: !0,
                   depth: z,
@@ -5674,7 +5673,7 @@ void main() {
             (t = new O(ey)).init(), w = new nv(ey, t), o = new h(ey, t, e, w), l = new n_(ey, t), o.reversedDepthBuffer && $ && l.buffers.depth.setReversed(!0), s = new G(ey), c = new nr, d = new ng(ey, t, l, c, o, w, s), u = new g(ea), v = new N(ea), E = new a(ey), I = new p(ey, E), S = new F(ey, E, s, I), T = new V(ey, S, E, s), P = new H(ey, o, d), C = new _(c), M = new nt(ea, u, v, t, o, I, C), x = new nA(ea, c), R = new nl, A = new np(t), L = new f(ea, u, v, l, T, n, Y), b = new nm(ea, T, o), y = new nC(ey, s, o, l), U = new m(ey, t, s), D = new B(ey, t, s), s.programs = M.programs, ea.capabilities = o, ea.extensions = t, ea.properties = c, ea.renderLists = R, ea.shadowMap = b, ea.state = l, ea.info = s
           }
           eO();
-          const eF = new nM(ea, ey);
+          let eF = new nM(ea, ey);
 
           function eB(e) {
             e.preventDefault(), console.log("THREE.WebGLRenderer: Context Lost."), eo = !0
@@ -5850,7 +5849,7 @@ void main() {
               A = (T.start + T.count) * g;
             null !== f && (R = Math.max(R, f.start * g), A = Math.min(A, (f.start + f.count) * g)), null !== _ ? (R = Math.max(R, 0), A = Math.min(A, _.count)) : null != M && (R = Math.max(R, 0), A = Math.min(A, M.count));
             let b = A - R;
-            if (b < 0 || b === 1 / 0) return;
+            if (b < 0 || 1 / 0 === b) return;
             I.setup(s, a, h, i, _);
             let L = U;
             if (null !== _ && (p = E.get(_), (L = D).setIndex(p)), s.isMesh) !0 === a.wireframe ? (l.setLineWidth(a.wireframeLinewidth * eI()), L.setMode(ey.LINES)) : L.setMode(ey.TRIANGLES);
@@ -5911,7 +5910,7 @@ void main() {
           function eK() {
             eq.start()
           }
-          const eq = new i;
+          let eq = new i;
 
           function eY(e, n, t, r) {
             if (!1 === e.visible) return;
@@ -6038,7 +6037,7 @@ void main() {
           }
           eq.setAnimationLoop(function(e) {
             eW && eW(e)
-          }), "undefined" != typeof self && eq.setContext(self), this.setAnimationLoop = function(e) {
+          }), "u" > typeof self && eq.setContext(self), this.setAnimationLoop = function(e) {
             eW = e, eF.setAnimationLoop(e), null === e ? eq.stop() : eq.start()
           }, eF.addEventListener("sessionstart", ez), eF.addEventListener("sessionend", eK), this.render = function(e, n) {
             if (void 0 !== n && !0 !== n.isCamera) return void console.error("THREE.WebGLRenderer.render: camera is not an instance of THREE.Camera.");
@@ -6076,7 +6075,7 @@ void main() {
             let t = c.get(e);
             t.__webglFramebuffer = n, t.__useDefaultFramebuffer = void 0 === n
           };
-          const e3 = ey.createFramebuffer();
+          let e3 = ey.createFramebuffer();
           this.setRenderTarget = function(e, n = 0, t = 0) {
             ec = e, el = n, es = t;
             let r = !0,
@@ -6154,7 +6153,7 @@ void main() {
               s = null !== n ? n.y : 0;
             d.setTexture2D(e, 0), ey.copyTexSubImage2D(ey.TEXTURE_2D, t, 0, 0, o, s, i, a), l.unbindTexture()
           };
-          const e2 = ey.createFramebuffer(),
+          let e2 = ey.createFramebuffer(),
             e4 = ey.createFramebuffer();
           this.copyTextureToTexture = function(e, n, t = null, i = null, a = 0, o = null) {
             let s, u, f, p, m, h, _, g, v, E;
@@ -6199,7 +6198,7 @@ void main() {
             e.isCubeTexture ? d.setTextureCube(e, 0) : e.isData3DTexture ? d.setTexture3D(e, 0) : e.isDataArrayTexture || e.isCompressedArrayTexture ? d.setTexture2DArray(e, 0) : d.setTexture2D(e, 0), l.unbindTexture()
           }, this.resetState = function() {
             el = 0, es = 0, ec = null, l.reset(), I.reset()
-          }, "undefined" != typeof __THREE_DEVTOOLS__ && __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("observe", {
+          }, "u" > typeof __THREE_DEVTOOLS__ && __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("observe", {
             detail: this
           }))
         }

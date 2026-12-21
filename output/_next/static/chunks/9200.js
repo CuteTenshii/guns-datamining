@@ -107,6 +107,22 @@
             d: "M11 5L6 9H2v6h4l5 4zm7.5 2.5a1 1 0 0 0-1.4 1.4a4.4 4.4 0 0 1 0 6.2a1 1 0 1 0 1.4 1.4a6.4 6.4 0 0 0 0-9m-3 2a1 1 0 0 0-1.4 1.4a1.55 1.55 0 0 1 0 2.2a1 1 0 1 0 1.4 1.4a3.55 3.55 0 0 0 0-5"
           })
         }),
+        clickAnimation: (0, s.jsxs)("svg", {
+          xmlns: "http://www.w3.org/2000/svg",
+          width: "1em",
+          height: "1em",
+          viewBox: "0 0 24 24",
+          children: [(0, s.jsx)("path", {
+            fill: "currentColor",
+            d: "M9.8 9.4a1 1 0 0 0-1.3 1.3l3.4 9.7c.3.9 1.5.9 1.9.1l1.6-3.6l3.6-1.6c.8-.4.8-1.6-.1-1.9z"
+          }), (0, s.jsx)("path", {
+            fill: "none",
+            stroke: "currentColor",
+            strokeLinecap: "round",
+            strokeWidth: "2",
+            d: "M10 3.5v2.2M4.2 6l1.6 1.6M3.5 12h2.2M15.8 7.6L17.4 6M14 3.5v0"
+          })]
+        }),
         secondTab: (0, s.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
           width: "1em",
@@ -586,36 +602,36 @@
         className: l,
         id: c,
         onChange: o,
-        defaultChecked: m,
-        disabled: d,
-        ...x
+        defaultChecked: d,
+        disabled: x,
+        ...v
       }) {
-        let v = (0, w.useLang)(),
-          g = (0, r.useId)(),
-          q = n.includes(v) ? "rtl" : "ltr",
-          p = "string" == typeof t ? t : void 0;
+        let g = (0, w.useLang)(),
+          q = (0, r.useId)(),
+          p = n.includes(g) ? "rtl" : "ltr",
+          j = "string" == typeof t ? t : void 0;
         return (0, s.jsxs)("div", {
           className: i().inputContainerWrapper,
-          "data-dashboard-feature-label": p,
+          "data-dashboard-feature-label": j,
           children: [t && (0, s.jsx)("h1", {
             className: i().featureName,
             children: t
           }), (0, s.jsx)("div", {
             className: i().inputWrapperDiv,
             style: {
-              direction: q
+              direction: p
             },
             children: (0, s.jsxs)("label", {
               className: (0, h.A)(a().switch, l),
-              "data-disabled": d,
-              "data-direction": q,
+              "data-disabled": x,
+              "data-direction": p,
               children: [(0, s.jsx)("input", {
-                ...x,
-                id: c ?? g,
+                ...v,
+                id: c ?? q,
                 type: "checkbox",
                 className: a().input,
-                defaultChecked: m,
-                disabled: d,
+                defaultChecked: d,
+                disabled: x,
                 onChange: t => {
                   o?.(t), e?.(t)
                 }

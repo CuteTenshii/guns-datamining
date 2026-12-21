@@ -671,6 +671,27 @@
   filter: drop-shadow(#1185fe 1px 0 7px)
 }
 
+.GUNS__79-582fd8ba-0b91a934-f564ee13 svg {
+  color: #ffa800;
+  filter: drop-shadow(#ffa800 1px 0 7px)
+}
+
+.GUNS__64-d7ed455b-9d8fba04-150e1a77 svg,
+.GUNS__c6-bfe101b9-573af87e-42b1b848 svg {
+  color: #ffffff;
+  filter: drop-shadow(#ffffff 1px 0 7px)
+}
+
+.GUNS__a5-ce083464-4f293262-145b6347 svg {
+  color: #1a5cff;
+  filter: drop-shadow(#1a5cff 1px 0 7px)
+}
+
+.GUNS__a3-6b91fb90-85456684-bbbc7919 svg {
+  color: #e2b472;
+  filter: drop-shadow(#e2b472 1px 0 7px)
+}
+
 .GUNS__f1-1df677cb-031d06e7-9fd209c3 svg {
   color: #0a66c2;
   filter: drop-shadow(#0a66c2 1px 0 7px)
@@ -750,7 +771,45 @@
   max-width: fit-content;
   flex-direction: column;
   align-items: stretch;
-  justify-content: center
+  justify-content: center;
+  position: relative;
+  isolation: isolate
+}
+
+.GUNS__1b-bd0b70b1-28f9e603-f8e3fb45 {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 0
+}
+
+.GUNS__1b-bd0b70b1-28f9e603-f8e3fb45 img,
+.GUNS__1b-bd0b70b1-28f9e603-f8e3fb45 video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block
+}
+
+.GUNS__1b-bd0b70b1-28f9e603-f8e3fb45:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, .15) 50%, rgba(0, 0, 0, .25));
+  pointer-events: none
+}
+
+.GUNS__a1-9c55e2ff-0953f188-17d83a59.GUNS__3c-a98a729a-0fca9cf0-15d8c027 .GUNS__23-d1532451-80b443b7-1fd2e1ec h3,
+.GUNS__a1-9c55e2ff-0953f188-17d83a59.GUNS__3c-a98a729a-0fca9cf0-15d8c027 .GUNS__2a-d679d135-4e3a6433-2b23b826,
+.GUNS__a1-9c55e2ff-0953f188-17d83a59.GUNS__3c-a98a729a-0fca9cf0-15d8c027 .GUNS__3c-6a7c3513-73d2b832-9139ae57 span {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .7)
 }
 
 .GUNS__37-09597e09-9f226090-d8bfa6ca {
@@ -760,6 +819,7 @@
   justify-content: left;
   gap: 10px;
   position: relative;
+  z-index: 10;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis
@@ -810,14 +870,19 @@
 .GUNS__52-52910c19-55fca9a1-0a9f0587 {
   display: flex;
   align-items: center;
-  flex: 0 0 auto
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 10
 }
 
 .GUNS__52-52910c19-55fca9a1-0a9f0587 img {
   height: 70px;
   width: 70px;
   border-radius: 10px;
-  object-fit: cover
+  object-fit: cover;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .45)
 }
 
 .GUNS__83-d2bdaf6f-3cad8bdf-a3de98e7 {
@@ -994,13 +1059,6 @@
   48% {
     opacity: 1;
     filter: drop-shadow(0 0 8px color-mix(in srgb, var(--profileBorderColor) 38%, transparent)) drop-shadow(0 0 18px color-mix(in srgb, var(--profileBorderColor) 22%, transparent))
-  }
-}
-
-@media (prefers-reduced-motion:reduce) {
-  .GUNS__20-9746957b-2224127f-f5813810 {
-    animation: none;
-    opacity: .78
   }
 }
 
@@ -1291,23 +1349,6 @@
 
   .GUNS__4a-47d44945-22d13b20-20f78547 {
     font-size: var(--audioLyricsBaseSize)
-  }
-}
-
-@media (prefers-reduced-motion:reduce) {
-  .GUNS__2e-d242fe25-ffd8fad1-13d3e894 {
-    transition: opacity .22s ease, color .2s ease;
-    transform: translateY(calc((var(--lyrics-line-offset, 0) * var(--audioLyricsLineStep)) - 50%)) scale(1);
-    filter: blur(0)
-  }
-
-  .GUNS__8e-4fe2aba2-175171cf-c5941e61 {
-    transition: color .16s ease, opacity .16s ease, text-shadow .16s ease
-  }
-
-  .GUNS__2a-dabac02f-ae72eb94-08ce9018,
-  .GUNS__f4-0cb3f638-4b64ccb9-e9f0691b {
-    animation: none
   }
 }
 
@@ -1647,16 +1688,6 @@
   }
 }
 
-@media (prefers-reduced-motion:reduce) {
-  .GUNS__06-dadd1cde-513ccbed-34184473 {
-    animation: none
-  }
-
-  .GUNS__33-130f905c-c1cbbd73-5dc8a6ce {
-    display: none
-  }
-}
-
 .GUNS__90-2f1123ac-d6ec9f60-17266127 {
   padding: 12px;
   position: fixed;
@@ -1908,6 +1939,24 @@ html:not(.ru) .GUNS__d7-10f01b70-15920f2b-d4ae2505 * {
   filter: drop-shadow(0 0 5px var(--textColor))
 }
 
+@media (max-width:520px) {
+
+  .GUNS__3a-61658dc3-07a5c7cc-e2212f5a,
+  .GUNS__5a-4122e465-a6c4d9a6-39808974 {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    max-width: calc(100% - 30px)
+  }
+
+  .GUNS__e7-fc233eee-c4d0544e-dae29dbc {
+    display: none
+  }
+
+  .GUNS__b5-b389e4ec-6622f1c3-36c624e3[data-meta-wrapped] {
+    margin-bottom: 62px !important
+  }
+}
+
 .GUNS__5a-4122e465-a6c4d9a6-39808974 .GUNS__c4-52afb1ed-980a1997-1f6253bb {
   position: static !important;
   top: inherit !important;
@@ -1921,6 +1970,37 @@ html:not(.ru) .GUNS__d7-10f01b70-15920f2b-d4ae2505 * {
 
 .GUNS__db-9eb4dbd4-b432afd9-a56a924c .GUNS__c9-c79d2a8a-e67dc9c3-53182f6b svg {
   filter: drop-shadow(0 0 0 var(--textColor)) !important
+}
+
+.GUNS__b2-05dd3233-da976ea1-18a5a40b {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  max-width: var(--containerWidth);
+  box-sizing: border-box
+}
+
+.GUNS__60-3c8c6ff3-633534ce-1d46640c {
+  margin-bottom: -100px !important;
+  transition: margin-bottom .6s ease
+}
+
+.GUNS__80-251df59a-bbe87bff-d483b7dd {
+  margin-bottom: 0 !important
+}
+
+.GUNS__d6-cb778f15-14f05fba-d413f442 {
+  box-sizing: border-box;
+  width: 100%;
+  flex: 0 0 auto;
+  min-width: 0;
+  display: flex
+}
+
+.GUNS__d6-cb778f15-14f05fba-d413f442>* {
+  width: 100%;
+  height: 100%
 }
 
 .GUNS__00-d29502d5-0037aa3b-00502c2d {
@@ -2159,6 +2239,31 @@ html:not(.ru) .GUNS__d7-10f01b70-15920f2b-d4ae2505 * {
   position: relative;
   z-index: 1;
   border-radius: inherit
+}
+
+.GUNS__e3-e7f43ba5-282799fd-7a2cef0c {
+  display: inline-flex;
+  align-items: center;
+  color: var(--textColor);
+  opacity: .55;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1;
+  white-space: nowrap;
+  margin-left: 6px
+}
+
+.GUNS__e1-c01b393a-8fdee6ef-025f7a71 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 100%
+}
+
+.GUNS__4e-3e0d1df4-2f54c82a-f96fdd06 {
+  display: contents
 }
 
 .GUNS__97-c91ee6e9-1c3e52cd-59ae2e00 {

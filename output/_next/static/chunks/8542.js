@@ -34,6 +34,8 @@
         robloxInformationWrapper: "GUNS__62-bb217b59-5f6de20f-7e30113f",
         robloxIcon: "GUNS__fb-85b695c3-d01485b8-20cb584f",
         robloxInformation: "GUNS__47-03f45fcf-5d9e2810-7fedff3e",
+        robloxName: "GUNS__82-94c9d772-79cecd01-80ff1948",
+        robloxVerified: "GUNS__20-66805443-dfd42e33-dd16a1a6",
         telegramWidget: "GUNS__d3-5d9b517e-6a5bc226-ede85043",
         telegramInformationWrapper: "GUNS__fe-05dec240-0be0d4b6-2af3e22f",
         telegramIcon: "GUNS__cd-7db475a2-1993d74e-229b9a62",
@@ -70,7 +72,8 @@
         weatherTemperature: "GUNS__f7-6addcbca-c0625854-40f38141",
         weatherDetailsViewport: "GUNS__13-06379d09-65abdb83-bcf91832",
         weatherWidgetName: "GUNS__44-0c2915e7-1022a717-9331092f",
-        weatherError: "GUNS__b9-6c234c7c-f50ae14c-ba46274b"
+        weatherError: "GUNS__b9-6c234c7c-f50ae14c-ba46274b",
+        prismShift: "GUNS__49-2c5adfd2-7d214352-c27c91a4"
       }
     },
     98542: (e, c, t) => {
@@ -335,6 +338,16 @@
           children: (0, r.jsx)("path", {
             fill: "currentColor",
             d: "M12 12q.825 0 1.413-.587T14 10t-.587-1.412T12 8t-1.412.588T10 10t.588 1.413T12 12m0 10q-4.025-3.425-6.012-6.362T4 10.2q0-3.75 2.413-5.975T12 2t5.588 2.225T20 10.2q0 2.5-1.987 5.438T12 22"
+          })
+        }),
+        occupation: (0, r.jsx)("svg", {
+          xmlns: "http://www.w3.org/2000/svg",
+          width: "1em",
+          height: "1em",
+          viewBox: "0 0 24 24",
+          children: (0, r.jsx)("path", {
+            fill: "currentColor",
+            d: "M4 21q-.825 0-1.412-.587T2 19V8q0-.825.588-1.412T4 6h4V4q0-.825.588-1.412T10 2h4q.825 0 1.413.588T16 4v2h4q.825 0 1.413.588T22 8v11q0 .825-.587 1.413T20 21zm6-15h4V4h-4z"
           })
         }),
         verifiedGuild: (0, r.jsx)("svg", {

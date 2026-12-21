@@ -23,7 +23,7 @@
         }(t, f, f + 16383 > s ? s : f + 16383));
         return 1 === i ? o.push(r[(e = t[n - 1]) >> 2] + r[e << 4 & 63] + "==") : 2 === i && o.push(r[(e = (t[n - 2] << 8) + t[n - 1]) >> 10] + r[e >> 4 & 63] + r[e << 2 & 63] + "="), o.join("")
       };
-      for (var r = [], n = [], i = "undefined" != typeof Uint8Array ? Uint8Array : Array, o = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/", f = 0, s = o.length; f < s; ++f) r[f] = o[f], n[o.charCodeAt(f)] = f;
+      for (var r = [], n = [], i = "u" > typeof Uint8Array ? Uint8Array : Array, o = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/", f = 0, s = o.length; f < s; ++f) r[f] = o[f], n[o.charCodeAt(f)] = f;
 
       function u(t) {
         var e = t.length;
@@ -242,14 +242,14 @@
         }
         if (ArrayBuffer.isView(t)) {
           var o = t;
-          if (N(o, Uint8Array)) {
+          if (k(o, Uint8Array)) {
             let t = new Uint8Array(o);
             return p(t.buffer, t.byteOffset, t.byteLength)
           }
           return a(o)
         }
         if (null == t) throw TypeError("The first argument must be one of type string, Buffer, ArrayBuffer, Array, or Array-like Object. Received type " + typeof t);
-        if (N(t, ArrayBuffer) || t && N(t.buffer, ArrayBuffer) || "undefined" != typeof SharedArrayBuffer && (N(t, SharedArrayBuffer) || t && N(t.buffer, SharedArrayBuffer))) return p(t, e, r);
+        if (k(t, ArrayBuffer) || t && k(t.buffer, ArrayBuffer) || "u" > typeof SharedArrayBuffer && (k(t, SharedArrayBuffer) || t && k(t.buffer, SharedArrayBuffer))) return p(t, e, r);
         if ("number" == typeof t) throw TypeError('The "value" argument must not be of type number. Received type number');
         let u = t.valueOf && t.valueOf();
         if (null != u && u !== t) return s.from(u, e, r);
@@ -264,7 +264,7 @@
           }(t.length) ? f(0) : a(t) : "Buffer" === t.type && Array.isArray(t.data) ? a(t.data) : void 0
         }(t);
         if (h) return h;
-        if ("undefined" != typeof Symbol && null != Symbol.toPrimitive && "function" == typeof t[Symbol.toPrimitive]) return s.from(t[Symbol.toPrimitive]("string"), e, r);
+        if ("u" > typeof Symbol && null != Symbol.toPrimitive && "function" == typeof t[Symbol.toPrimitive]) return s.from(t[Symbol.toPrimitive]("string"), e, r);
         throw TypeError("The first argument must be one of type string, Buffer, ArrayBuffer, Array, or Array-like Object. Received type " + typeof t)
       }
 
@@ -298,7 +298,7 @@
 
       function g(t, e) {
         if (s.isBuffer(t)) return t.length;
-        if (ArrayBuffer.isView(t) || N(t, ArrayBuffer)) return t.byteLength;
+        if (ArrayBuffer.isView(t) || k(t, ArrayBuffer)) return t.byteLength;
         if ("string" != typeof t) throw TypeError('The "string" argument must be one of type string, Buffer, or ArrayBuffer. Received type ' + typeof t);
         let r = t.length,
           n = arguments.length > 2 && !0 === arguments[2];
@@ -336,7 +336,7 @@
               let n = t.length;
               (!e || e < 0) && (e = 0), (!r || r < 0 || r > n) && (r = n);
               let i = "";
-              for (let n = e; n < r; ++n) i += k[t[n]];
+              for (let n = e; n < r; ++n) i += N[t[n]];
               return i
             }(this, e, r);
           case "utf8":
@@ -515,7 +515,7 @@
         } catch (t) {
           return !1
         }
-      }(), s.TYPED_ARRAY_SUPPORT || "undefined" == typeof console || "function" != typeof console.error || console.error("This browser lacks typed array (Uint8Array) support which is required by `buffer` v5.x. Use `buffer` v4.x if you require old browser support."), Object.defineProperty(s.prototype, "parent", {
+      }(), !s.TYPED_ARRAY_SUPPORT && "u" > typeof console && "function" == typeof console.error && console.error("This browser lacks typed array (Uint8Array) support which is required by `buffer` v5.x. Use `buffer` v4.x if you require old browser support."), Object.defineProperty(s.prototype, "parent", {
         enumerable: !0,
         get: function() {
           if (s.isBuffer(this)) return this.buffer
@@ -536,7 +536,7 @@
       }, s.isBuffer = function(t) {
         return null != t && !0 === t._isBuffer && t !== s.prototype
       }, s.compare = function(t, e) {
-        if (N(t, Uint8Array) && (t = s.from(t, t.offset, t.byteLength)), N(e, Uint8Array) && (e = s.from(e, e.offset, e.byteLength)), !s.isBuffer(t) || !s.isBuffer(e)) throw TypeError('The "buf1", "buf2" arguments must be one of type Buffer or Uint8Array');
+        if (k(t, Uint8Array) && (t = s.from(t, t.offset, t.byteLength)), k(e, Uint8Array) && (e = s.from(e, e.offset, e.byteLength)), !s.isBuffer(t) || !s.isBuffer(e)) throw TypeError('The "buf1", "buf2" arguments must be one of type Buffer or Uint8Array');
         if (t === e) return 0;
         let r = t.length,
           n = e.length;
@@ -572,7 +572,7 @@
           i = 0;
         for (r = 0; r < t.length; ++r) {
           let e = t[r];
-          if (N(e, Uint8Array)) i + e.length > n.length ? (s.isBuffer(e) || (e = s.from(e)), e.copy(n, i)) : Uint8Array.prototype.set.call(n, e, i);
+          if (k(e, Uint8Array)) i + e.length > n.length ? (s.isBuffer(e) || (e = s.from(e)), e.copy(n, i)) : Uint8Array.prototype.set.call(n, e, i);
           else if (s.isBuffer(e)) e.copy(n, i);
           else throw TypeError('"list" argument must be an Array of Buffers');
           i += e.length
@@ -604,7 +604,7 @@
           r = e.IS;
         return t = this.toString("hex", 0, r).replace(/(.{2})/g, "$1 ").trim(), this.length > r && (t += " ... "), "<Buffer " + t + ">"
       }, o && (s.prototype[o] = s.prototype.inspect), s.prototype.compare = function(t, e, r, n, i) {
-        if (N(t, Uint8Array) && (t = s.from(t, t.offset, t.byteLength)), !s.isBuffer(t)) throw TypeError('The "target" argument must be one of type Buffer or Uint8Array. Received type ' + typeof t);
+        if (k(t, Uint8Array) && (t = s.from(t, t.offset, t.byteLength)), !s.isBuffer(t)) throw TypeError('The "target" argument must be one of type Buffer or Uint8Array. Received type ' + typeof t);
         if (void 0 === e && (e = 0), void 0 === r && (r = t ? t.length : 0), void 0 === n && (n = 0), void 0 === i && (i = this.length), e < 0 || r > t.length || n < 0 || i > this.length) throw RangeError("out of range index");
         if (n >= i && e >= r) return 0;
         if (n >= i) return -1;
@@ -995,10 +995,10 @@
         return i
       }
 
-      function N(t, e) {
+      function k(t, e) {
         return t instanceof e || null != t && null != t.constructor && null != t.constructor.name && t.constructor.name === e.name
       }
-      let k = function() {
+      let N = function() {
         let t = "0123456789abcdef",
           e = Array(256);
         for (let r = 0; r < 16; ++r) {
@@ -1009,7 +1009,7 @@
       }();
 
       function j(t) {
-        return "undefined" == typeof BigInt ? F : t
+        return "u" < typeof BigInt ? F : t
       }
 
       function F() {
@@ -1029,7 +1029,7 @@
         for (f = o & (1 << -l) - 1, o >>= -l, l += n; l > 0; f = 256 * f + t[e + a], a += p, l -= 8);
         if (0 === o) o = 1 - h;
         else {
-          if (o === u) return f ? NaN : 1 / 0 * (c ? -1 : 1);
+          if (o === u) return f ? 0 / 0 : (c ? -1 : 1) * 2e308;
           f += Math.pow(2, n), o -= h
         }
         return (c ? -1 : 1) * f * Math.pow(2, o - n)
@@ -1041,7 +1041,7 @@
           c = n ? 0 : o - 1,
           g = n ? 1 : -1,
           y = +(e < 0 || 0 === e && 1 / e < 0);
-        for (isNaN(e = Math.abs(e)) || e === 1 / 0 ? (s = +!!isNaN(e), f = l) : (f = Math.floor(Math.log(e) / Math.LN2), e * (u = Math.pow(2, -f)) < 1 && (f--, u *= 2), f + a >= 1 ? e += p / u : e += p * Math.pow(2, 1 - a), e * u >= 2 && (f++, u /= 2), f + a >= l ? (s = 0, f = l) : f + a >= 1 ? (s = (e * u - 1) * Math.pow(2, i), f += a) : (s = e * Math.pow(2, a - 1) * Math.pow(2, i), f = 0)); i >= 8; t[r + c] = 255 & s, c += g, s /= 256, i -= 8);
+        for (isNaN(e = Math.abs(e)) || 1 / 0 === e ? (s = +!!isNaN(e), f = l) : (f = Math.floor(Math.log(e) / Math.LN2), e * (u = Math.pow(2, -f)) < 1 && (f--, u *= 2), f + a >= 1 ? e += p / u : e += p * Math.pow(2, 1 - a), e * u >= 2 && (f++, u /= 2), f + a >= l ? (s = 0, f = l) : f + a >= 1 ? (s = (e * u - 1) * Math.pow(2, i), f += a) : (s = e * Math.pow(2, a - 1) * Math.pow(2, i), f = 0)); i >= 8; t[r + c] = 255 & s, c += g, s /= 256, i -= 8);
         for (f = f << i | s, h += i; h > 0; t[r + c] = 255 & f, c += g, f /= 256, h -= 8);
         t[r + c - g] |= 128 * y
       }

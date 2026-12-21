@@ -253,7 +253,7 @@
       }! function(t, {
         insertAt: e
       } = {}) {
-        if (!t || "undefined" == typeof document) return;
+        if (!t || "u" < typeof document) return;
         let a = document.head || document.getElementsByTagName("head")[0],
           o = document.createElement("style");
         o.type = "text/css", "top" === e && a.firstChild ? a.insertBefore(o, a.firstChild) : a.appendChild(o), o.styleSheet ? o.styleSheet.cssText = t : o.appendChild(document.createTextNode(t))
@@ -337,13 +337,13 @@
         }, [T, j, C, tC]);
         return o.useEffect(() => {
           let t;
-          if ((!T.promise || "loading" !== tw) && T.duration !== 1 / 0 && "loading" !== T.type) return Y || B || G && tj ? (() => {
+          if ((!T.promise || "loading" !== tw) && 1 / 0 !== T.duration && "loading" !== T.type) return Y || B || G && tj ? (() => {
             if (tM.current < tB.current) {
               let t = new Date().getTime() - tB.current;
               tf.current = tf.current - t
             }
             tM.current = new Date().getTime()
-          })() : tf.current !== 1 / 0 && (tB.current = new Date().getTime(), t = setTimeout(() => {
+          })() : 1 / 0 !== tf.current && (tB.current = new Date().getTime(), t = setTimeout(() => {
             var t;
             null == (t = T.onAutoClose) || t.call(T, T), tD()
           }, tf.current)), () => clearTimeout(t)
@@ -486,7 +486,7 @@
       };
 
       function y() {
-        if ("undefined" == typeof window || "undefined" == typeof document) return "ltr";
+        if ("u" < typeof window || "u" < typeof document) return "ltr";
         let t = document.documentElement.getAttribute("dir");
         return "auto" !== t && t ? t : window.getComputedStyle(document.documentElement).direction
       }
@@ -512,7 +512,7 @@
           icons: N,
           containerAriaLabel: T = "Notifications",
           pauseWhenPageIsHidden: S
-        } = t, [B, C] = o.useState([]), M = o.useMemo(() => Array.from(new Set([n].concat(B.filter(t => t.position).map(t => t.position)))), [B, n]), [z, R] = o.useState([]), [I, Y] = o.useState(!1), [j, $] = o.useState(!1), [P, D] = o.useState("system" !== m ? m : "undefined" != typeof window && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"), H = o.useRef(null), L = s.join("+").replace(/Key/g, "").replace(/Digit/g, ""), A = o.useRef(null), V = o.useRef(!1), O = o.useCallback(t => {
+        } = t, [B, C] = o.useState([]), M = o.useMemo(() => Array.from(new Set([n].concat(B.filter(t => t.position).map(t => t.position)))), [B, n]), [z, R] = o.useState([]), [I, Y] = o.useState(!1), [j, $] = o.useState(!1), [P, D] = o.useState("system" !== m ? m : "u" > typeof window && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"), H = o.useRef(null), L = s.join("+").replace(/Key/g, "").replace(/Digit/g, ""), A = o.useRef(null), V = o.useRef(!1), O = o.useCallback(t => {
           C(e => {
             var a;
             return null != (a = e.find(e => e.id === t.id)) && a.delete || h.dismiss(t.id), e.filter(({
@@ -537,7 +537,7 @@
           })
         }), []), o.useEffect(() => {
           if ("system" !== m) return void D(m);
-          if ("system" === m && (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? D("dark") : D("light")), "undefined" == typeof window) return;
+          if ("system" === m && (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? D("dark") : D("light")), "u" < typeof window) return;
           let t = window.matchMedia("(prefers-color-scheme: dark)");
           try {
             t.addEventListener("change", ({

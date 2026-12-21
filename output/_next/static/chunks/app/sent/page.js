@@ -68,29 +68,14 @@
           m = i.get("e"),
           f = i.get("token"),
           _ = i.get("d");
-        (0, a.useEffect)(() => {
+        return (0, a.useEffect)(() => {
           if (m) try {
             let e = atob(decodeURIComponent(m));
             /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? t(e) : t(null)
           } catch (e) {
             t(null), console.error("Error decoding email:", e)
           } else t(null)
-        }, [m]);
-        let p = async () => {
-          let s = await fetch("https://guns.lol/api/auth/resend", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({
-                type: _ ? "reset" : "register",
-                token: f
-              })
-            }),
-            t = await s.json();
-          200 === s.status ? c.oR.success(e("auth.email_sent.resend_email_success")) : c.oR.error(t.error)
-        };
-        return (0, r.jsxs)(a.Suspense, {
+        }, [m]), (0, r.jsxs)(a.Suspense, {
           fallback: (0, r.jsx)(o, {}),
           children: [(0, r.jsx)(c.l$, {
             richColors: !0,
@@ -138,7 +123,20 @@
               }), (0, r.jsxs)("div", {
                 className: l().containerButtons,
                 children: [f && null !== s && (0, r.jsx)("span", {
-                  onClick: p,
+                  onClick: async () => {
+                    let s = await fetch("https://guns.lol/api/auth/resend", {
+                        method: "POST",
+                        headers: {
+                          "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                          type: _ ? "reset" : "register",
+                          token: f
+                        })
+                      }),
+                      t = await s.json();
+                    200 === s.status ? c.oR.success(e("auth.email_sent.resend_email_success")) : c.oR.error(t.error)
+                  },
                   children: e("auth.email_sent.resend_email")
                 }), (0, r.jsx)(h.A, {
                   href: "/",
@@ -187,20 +185,20 @@
         href: e,
         asTag: s,
         locale: t,
-        children: n,
-        ...i
+        children: i,
+        ...l
       }) {
-        let l = t || (0, a.useLang)();
+        let o = t || (0, a.useLang)();
         if (e.startsWith("http://") || e.startsWith("https://") || e.startsWith("mailto:") || e.startsWith("tel:")) return (0, r.jsx)("a", {
           href: e,
-          ...i,
-          children: n
+          ...l,
+          children: i
         });
-        let o = "en" == l ? `${e.startsWith("/")?"":"/"}${e}` : `/${l}${e.startsWith("/")?"":"/"}${e}`;
+        let c = "en" == o ? `${e.startsWith("/")?"":"/"}${e}` : `/${o}${e.startsWith("/")?"":"/"}${e}`;
         return (0, r.jsx)("a", {
-          href: o,
-          ...i,
-          children: n
+          href: c,
+          ...l,
+          children: i
         })
       }
     },
@@ -209,6 +207,6 @@
     }
   },
   e => {
-    e.O(0, [379, 6609, 6891, 5886, 8441, 3794, 7358], () => e(e.s = 98141)), _N_E = e.O()
+    e.O(0, [1901, 6609, 6891, 5886, 8441, 3794, 7358], () => e(e.s = 98141)), _N_E = e.O()
   }
 ]);

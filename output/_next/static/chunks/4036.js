@@ -14,8 +14,8 @@
         l = t(86297),
         c = t(98241),
         b = t.n(c),
-        f = t(54834),
-        h = t(66609),
+        h = t(54834),
+        f = t(66609),
         _ = t(97478),
         m = t(81469),
         u = t(81576),
@@ -41,13 +41,13 @@
             description: e.description,
             color: e.color
           }),
-          [b, f] = (0, d.useState)(e.color),
+          [b, h] = (0, d.useState)(e.color),
           [_, u] = (0, d.useState)(e.timestamp),
           p = (0, d.useMemo)(() => n("dashboard.imagehost.settings.embed.editor.examples.file_name"), [n]),
-          x = (0, d.useMemo)(() => n("dashboard.imagehost.settings.embed.editor.examples.file_size"), [n]),
-          v = (0, d.useMemo)(() => n("dashboard.imagehost.settings.embed.editor.preview.username"), [n]),
-          j = (0, d.useMemo)(() => n("dashboard.imagehost.settings.embed.editor.preview.timestamp"), [n]),
-          C = (0, d.useCallback)(e => {
+          v = (0, d.useMemo)(() => n("dashboard.imagehost.settings.embed.editor.examples.file_size"), [n]),
+          j = (0, d.useMemo)(() => n("dashboard.imagehost.settings.embed.editor.preview.username"), [n]),
+          C = (0, d.useMemo)(() => n("dashboard.imagehost.settings.embed.editor.preview.timestamp"), [n]),
+          y = (0, d.useCallback)(e => {
             let a = new Date(Date.now()).toLocaleString(o || "en", {
               day: "2-digit",
               month: "short",
@@ -57,9 +57,9 @@
               second: "2-digit",
               hour12: !1
             });
-            return e.replace(/{file_name}/g, p).replace(/{file_size}/g, x).replace(/{username}/g, t).replace(/{upload_date}/g, a).replace(/{total_uploads}/g, i.toString())
-          }, [o, p, x, t, i]),
-          y = e => {
+            return e.replace(/{file_name}/g, p).replace(/{file_size}/g, v).replace(/{username}/g, t).replace(/{upload_date}/g, a).replace(/{total_uploads}/g, i.toString())
+          }, [o, p, v, t, i]),
+          w = e => {
             let {
               name: a,
               value: t
@@ -69,26 +69,8 @@
               [a]: t
             })
           },
-          w = {
+          k = {
             borderColor: r.color
-          },
-          k = async e => {
-            let a = JSON.stringify({
-                title: r.title,
-                author: r.author,
-                author_url: r.authorUrl,
-                description: r.description,
-                timestamp: _,
-                color: b
-              }),
-              t = await fetch("https://guns.lol/api/dashboard/imagehost/embed", {
-                method: "POST",
-                body: a
-              }),
-              s = await t.json();
-            t.ok ? h.oR.success(n("dashboard.imagehost.settings.embed.editor.messages.save_success")) : h.oR.error(n("dashboard.imagehost.settings.embed.editor.messages.save_failed", {
-              error: s.error || ""
-            }))
           };
         return (0, s.jsxs)("div", {
           className: g().embedEditor,
@@ -100,7 +82,7 @@
                 name: "title",
                 featureName: n("dashboard.imagehost.settings.embed.editor.fields.title"),
                 value: r.title,
-                onChange: y,
+                onChange: w,
                 placeholder: n("dashboard.imagehost.settings.embed.editor.fields.title"),
                 icon: l.A.embedTitle
               })
@@ -110,7 +92,7 @@
                 name: "author",
                 featureName: n("dashboard.imagehost.settings.embed.editor.fields.author"),
                 value: r.author,
-                onChange: y,
+                onChange: w,
                 placeholder: n("dashboard.imagehost.settings.embed.editor.fields.author"),
                 icon: l.A.embedAuthor
               })
@@ -120,7 +102,7 @@
                 name: "authorUrl",
                 featureName: n("dashboard.imagehost.settings.embed.editor.fields.author_url"),
                 value: r.authorUrl,
-                onChange: y,
+                onChange: w,
                 placeholder: n("dashboard.imagehost.settings.embed.editor.fields.author_url"),
                 icon: l.A.embedAuthorUrl
               })
@@ -131,7 +113,7 @@
                 name: "description",
                 featureName: n("dashboard.imagehost.settings.embed.editor.fields.description"),
                 value: r.description,
-                onChange: y,
+                onChange: w,
                 placeholder: n("dashboard.imagehost.settings.embed.editor.fields.description")
               })
             }), (0, s.jsx)("div", {
@@ -148,12 +130,29 @@
               children: (0, s.jsx)(N.A, {
                 featureName: n("dashboard.imagehost.settings.embed.editor.fields.color"),
                 value: b,
-                onChangeFunction: f
+                onChangeFunction: h
               })
             }), (0, s.jsx)("div", {
               className: g().saveEmbedButtonContainer,
               children: (0, s.jsx)("span", {
-                onClick: k,
+                onClick: async e => {
+                  let a = JSON.stringify({
+                      title: r.title,
+                      author: r.author,
+                      author_url: r.authorUrl,
+                      description: r.description,
+                      timestamp: _,
+                      color: b
+                    }),
+                    t = await fetch("https://guns.lol/api/dashboard/imagehost/embed", {
+                      method: "POST",
+                      body: a
+                    }),
+                    s = await t.json();
+                  t.ok ? f.oR.success(n("dashboard.imagehost.settings.embed.editor.messages.save_success")) : f.oR.error(n("dashboard.imagehost.settings.embed.editor.messages.save_failed", {
+                    error: s.error || ""
+                  }))
+                },
                 children: n("dashboard.imagehost.settings.embed.editor.save_button")
               })
             })]
@@ -170,10 +169,10 @@
                 children: [(0, s.jsxs)("div", {
                   children: [(0, s.jsx)("span", {
                     className: g().username,
-                    children: v
+                    children: j
                   }), (0, s.jsx)("span", {
                     className: g().timestamp,
-                    children: j
+                    children: C
                   })]
                 }), (0, s.jsx)("span", {
                   className: g().link,
@@ -190,22 +189,22 @@
               },
               children: (0, s.jsxs)("div", {
                 className: g().discordEmbed,
-                style: w,
+                style: k,
                 children: [(0, s.jsx)("div", {
                   className: g().embedAuthor,
                   children: "" !== r.authorUrl ? (0, s.jsx)("h2", {
-                    children: C(r.author)
+                    children: y(r.author)
                   }) : (0, s.jsx)("h1", {
-                    children: C(r.author)
+                    children: y(r.author)
                   })
                 }), (0, s.jsx)("div", {
                   className: g().embedTitle,
                   children: (0, s.jsx)("h1", {
-                    children: C(r.title)
+                    children: y(r.title)
                   })
                 }), (0, s.jsx)("div", {
                   className: g().embedDescription,
-                  children: C(r.description)
+                  children: y(r.description)
                 }), (0, s.jsx)("div", {
                   className: g().embedImage,
                   children: (0, s.jsx)("img", {
@@ -215,7 +214,7 @@
                 }), _ && (0, s.jsx)("div", {
                   className: g().embedTimestamp,
                   children: (0, s.jsx)("h1", {
-                    children: j
+                    children: C
                   })
                 })]
               })
@@ -263,12 +262,12 @@
             [er, el] = (0, d.useState)(null),
             ec = !!e.mfa,
             eb = !!e.has_password,
-            ef = (0, d.useMemo)(() => L ? E ? L : `${L.slice(0,5)}************` : a("dashboard.imagehost.settings.upload_key.loading"), [L, E, a]),
-            eh = (0, d.useCallback)(async e => {
+            eh = (0, d.useMemo)(() => L ? E ? L : `${L.slice(0,5)}************` : a("dashboard.imagehost.settings.upload_key.loading"), [L, E, a]),
+            ef = (0, d.useCallback)(async e => {
               if (e) try {
-                await navigator.clipboard.writeText(e), h.oR.success(a("dashboard.imagehost.settings.copy_success"))
+                await navigator.clipboard.writeText(e), f.oR.success(a("dashboard.imagehost.settings.copy_success"))
               } catch (e) {
-                h.oR.error(a("dashboard.imagehost.settings.copy_failed"))
+                f.oR.error(a("dashboard.imagehost.settings.copy_failed"))
               }
             }, [a]),
             e_ = (0, d.useCallback)(async (e = !0) => {
@@ -297,7 +296,7 @@
                   color: s.color || "#2b2d31",
                   timestamp: "boolean" != typeof s.timestamp || s.timestamp
                 }), Y(i), ee(!1), e && es(ea)
-              } else h.oR.error(t.error)
+              } else f.oR.error(t.error)
             }, [ea]);
           (0, d.useEffect)(() => {
             es(ea)
@@ -306,7 +305,7 @@
           }, [e_]), (0, d.useEffect)(() => {
             if (!er) return;
             let e = !1,
-              t = async () => {
+              t = window.setInterval(async () => {
                 try {
                   let t = await fetch(w("/api/dashboard/imagehost/deleteAll/status"), {
                       method: "POST",
@@ -317,14 +316,14 @@
                     s = await t.json();
                   if (!t.ok || e) return;
                   if (!s.deletionJob) {
-                    el(null), eo(0), h.oR.success(a("dashboard.imagehost.settings.delete_all.completed"));
+                    el(null), eo(0), f.oR.success(a("dashboard.imagehost.settings.delete_all.completed"));
                     return
                   }
                   el(s.deletionJob)
                 } catch {}
-              }, s = window.setInterval(t, 2e3);
+              }, 2e3);
             return () => {
-              e = !0, window.clearInterval(s)
+              e = !0, window.clearInterval(t)
             }
           }, [er, a]), (0, d.useEffect)(() => {
             if (!X) return void ee(!1);
@@ -341,8 +340,8 @@
               showEmbed: k
             }, [c, g, U, k]),
             ep = (0, d.useCallback)(async () => {
-              if (!eu) return void h.oR.error(a("dashboard.imagehost.settings.errors.invalid_length"));
-              if (eu.filenameLength < 5 || eu.filenameLength > 50) return void h.oR.error(a("dashboard.imagehost.settings.errors.length_range"));
+              if (!eu) return void f.oR.error(a("dashboard.imagehost.settings.errors.invalid_length"));
+              if (eu.filenameLength < 5 || eu.filenameLength > 50) return void f.oR.error(a("dashboard.imagehost.settings.errors.length_range"));
               es(a("dashboard.imagehost.settings.save_button_saving"));
               let e = await fetch(w("/api/dashboard/imagehost"), {
                   method: "POST",
@@ -357,7 +356,7 @@
                   })
                 }),
                 t = await e.json();
-              e.ok ? (h.oR.success(a("dashboard.imagehost.settings.save_success")), Y(eu), ee(!1), es(a("dashboard.imagehost.settings.save_button_saved")), setTimeout(() => es(ea), 2e3)) : h.oR.error(t.error), es(ea)
+              e.ok ? (f.oR.success(a("dashboard.imagehost.settings.save_success")), Y(eu), ee(!1), es(a("dashboard.imagehost.settings.save_button_saved")), setTimeout(() => es(ea), 2e3)) : f.oR.error(t.error), es(ea)
             }, [eu, ea, a]),
             eg = (0, d.useCallback)(async () => {
               o(!0);
@@ -368,13 +367,13 @@
                   }
                 }),
                 t = await e.json();
-              e.ok ? (B(t.secretKey || ""), T(!1), h.oR.success(a("dashboard.imagehost.settings.regenerate_success"))) : h.oR.error(t.error), o(!1)
+              e.ok ? (B(t.secretKey || ""), T(!1), f.oR.success(a("dashboard.imagehost.settings.regenerate_success"))) : f.oR.error(t.error), o(!1)
             }, [a]),
             eN = (0, d.useCallback)(() => {
               q || ($(!1), O(""), z(""), V(""))
             }, [q]),
             eS = (0, d.useCallback)(async () => {
-              if (!K || J !== y || ec && !H.trim()) return void h.oR.error(a("dashboard.imagehost.settings.delete_all.errors.complete_verification"));
+              if (!K || J !== y || ec && !H.trim()) return void f.oR.error(a("dashboard.imagehost.settings.delete_all.errors.complete_verification"));
               Q(!0);
               try {
                 let e = await fetch(w("/api/dashboard/imagehost/deleteAll"), {
@@ -389,22 +388,22 @@
                     })
                   }),
                   t = await e.json();
-                if (!e.ok) return void h.oR.error(t.error || a("dashboard.imagehost.settings.delete_all.errors.failed"));
-                t.deletionJob ? (el(t.deletionJob), h.oR.success(a("dashboard.imagehost.settings.delete_all.started"))) : (el(null), eo(0), h.oR.success(a("dashboard.imagehost.settings.delete_all.completed"))), $(!1), O(""), z(""), V("")
+                if (!e.ok) return void f.oR.error(t.error || a("dashboard.imagehost.settings.delete_all.errors.failed"));
+                t.deletionJob ? (el(t.deletionJob), f.oR.success(a("dashboard.imagehost.settings.delete_all.started"))) : (el(null), eo(0), f.oR.success(a("dashboard.imagehost.settings.delete_all.completed"))), $(!1), O(""), z(""), V("")
               } catch {
-                h.oR.error(a("dashboard.imagehost.settings.delete_all.errors.failed"))
+                f.oR.error(a("dashboard.imagehost.settings.delete_all.errors.failed"))
               } finally {
                 Q(!1)
               }
             }, [J, H, K, ec, a]);
           return (0, s.jsxs)(s.Fragment, {
-            children: [(0, s.jsx)(h.l$, {
+            children: [(0, s.jsx)(f.l$, {
               richColors: !0,
               position: "top-center",
               theme: "dark",
               className: b().toasterStyles,
               icons: {
-                success: f.A.successToast
+                success: h.A.successToast
               },
               visibleToasts: 2
             }), (0, s.jsx)(i.N, {
@@ -676,17 +675,17 @@
                       className: r().setupKeyRow,
                       children: [(0, s.jsx)("span", {
                         className: r().setupKeyValue,
-                        children: ef
+                        children: eh
                       }), (0, s.jsxs)("div", {
                         className: r().setupKeyActions,
                         children: [(0, s.jsxs)("span", {
                           className: r().uploadKeyButton,
                           onClick: () => T(e => !e),
-                          children: [E ? f.A.hidePassword : f.A.password, " ", E ? a("dashboard.imagehost.settings.upload_key.hide") : a("dashboard.imagehost.settings.upload_key.reveal")]
+                          children: [E ? h.A.hidePassword : h.A.password, " ", E ? a("dashboard.imagehost.settings.upload_key.hide") : a("dashboard.imagehost.settings.upload_key.reveal")]
                         }), (0, s.jsxs)("span", {
                           className: r().uploadKeyButton,
-                          onClick: () => eh(L),
-                          children: [f.A.copy, " ", a("dashboard.imagehost.settings.upload_key.copy")]
+                          onClick: () => ef(L),
+                          children: [h.A.copy, " ", a("dashboard.imagehost.settings.upload_key.copy")]
                         })]
                       })]
                     }), (0, s.jsxs)("span", {
@@ -760,8 +759,8 @@
         l = t(65095),
         c = t.n(l);
       let b = "#1c1c1c",
-        f = (e, a, t) => Math.min(Math.max(e, a), t),
-        h = e => {
+        h = (e, a, t) => Math.min(Math.max(e, a), t),
+        f = e => {
           if (!e) return "";
           let a = e.trim(),
             t = a.replace(/^#/, "").replace(/[^0-9a-f]/gi, "").slice(0, 6).toLowerCase();
@@ -800,79 +799,79 @@
         value: t,
         placeholder: o = "#000000",
         icon: l,
-        className: u,
-        disabled: p,
-        style: g,
-        ...N
+        className: p,
+        disabled: g,
+        style: N,
+        ...S
       }) {
-        let S = (0, d.useRef)(null),
-          U = (0, d.useRef)(null),
+        let U = (0, d.useRef)(null),
           G = (0, d.useRef)(null),
-          [x, v] = (0, d.useState)(!1),
-          [j, C] = (0, d.useState)(() => _(b)),
-          [y, w] = (0, d.useState)(b),
-          [k, A] = (0, d.useState)({
+          x = (0, d.useRef)(null),
+          [v, j] = (0, d.useState)(!1),
+          [C, y] = (0, d.useState)(() => _(b)),
+          [w, k] = (0, d.useState)(b),
+          [A, L] = (0, d.useState)({
             left: 0,
             top: 0,
             width: 220
           }),
-          [L, B] = (0, d.useState)(!1),
-          E = h("string" == typeof t ? t : ""),
-          T = (0, d.useMemo)(() => E ? (e => {
+          [B, E] = (0, d.useState)(!1),
+          T = f("string" == typeof t ? t : ""),
+          I = (0, d.useMemo)(() => T ? (e => {
             if (/^#[0-9a-f]{6}$/i.test(e)) return e.toLowerCase();
             if (/^#[0-9a-f]{3}$/i.test(e)) return `#${e.slice(1).split("").map(e=>`${e}${e}`).join("")}`.toLowerCase();
             return null
-          })(E) : null, [E]),
-          I = T ?? y;
+          })(T) : null, [T]),
+          R = I ?? w;
         (0, d.useEffect)(() => {
-          T && w(T)
-        }, [T]), (0, d.useEffect)(() => {
-          C(_(I))
+          I && k(I)
         }, [I]), (0, d.useEffect)(() => {
-          B(!0)
+          y(_(R))
+        }, [R]), (0, d.useEffect)(() => {
+          E(!0)
         }, []);
-        let R = (0, d.useCallback)(() => {
-          if (!S.current) return;
-          let e = S.current.getBoundingClientRect(),
+        let M = (0, d.useCallback)(() => {
+          if (!U.current) return;
+          let e = U.current.getBoundingClientRect(),
             a = Math.min(270, e.width),
-            t = G.current?.offsetHeight ?? 260,
+            t = x.current?.offsetHeight ?? 260,
             s = e.bottom + 10;
           if (s + t > window.innerHeight - 12) {
             let a = e.top - 10 - t;
             a >= 12 && (s = a)
           }
           let d = window.innerWidth - a - 12;
-          A({
-            left: f(e.left, 12, Math.max(12, d)),
+          L({
+            left: h(e.left, 12, Math.max(12, d)),
             top: s,
             width: a
           })
         }, []);
         (0, d.useLayoutEffect)(() => {
-          if (!x) return;
+          if (!v) return;
           let e = () => {
-            R()
+            M()
           };
           return e(), window.addEventListener("resize", e), window.addEventListener("scroll", e, !0), () => {
             window.removeEventListener("resize", e), window.removeEventListener("scroll", e, !0)
           }
-        }, [x, R]), (0, d.useEffect)(() => {
-          if (!x) return;
+        }, [v, M]), (0, d.useEffect)(() => {
+          if (!v) return;
           let e = e => {
               let a = e.target,
-                t = S.current,
-                s = G.current;
-              t && t.contains(a) || s && s.contains(a) || v(!1)
+                t = U.current,
+                s = x.current;
+              t && t.contains(a) || s && s.contains(a) || j(!1)
             },
             a = e => {
-              "Escape" === e.key && v(!1)
+              "Escape" === e.key && j(!1)
             };
           return document.addEventListener("mousedown", e), document.addEventListener("keydown", a), () => {
             document.removeEventListener("mousedown", e), document.removeEventListener("keydown", a)
           }
-        }, [x]);
-        let M = (0, d.useCallback)(e => {
-            C(e);
+        }, [v]);
+        let F = (0, d.useCallback)(e => {
+            y(e);
             let t = (e => {
               let a, {
                 r: t,
@@ -899,78 +898,78 @@
               })({
                 ...e,
                 h: (e.h % 360 + 360) % 360,
-                s: f(e.s, 0, 1),
-                v: f(e.v, 0, 1)
+                s: h(e.s, 0, 1),
+                v: h(e.v, 0, 1)
               });
               return a = e => e.toString(16).padStart(2, "0"), `#${a(t)}${a(s)}${a(d)}`
             })(e);
-            w(t), a?.(t)
+            k(t), a?.(t)
           }, [a]),
-          F = (0, d.useCallback)(e => {
-            let t = h(e.target.value);
+          W = (0, d.useCallback)(e => {
+            let t = f(e.target.value);
             a?.(t)
           }, [a]),
-          W = (0, d.useCallback)((e, a) => {
-            if (!U.current) return;
-            let t = U.current.getBoundingClientRect(),
-              s = f((e - t.left) / t.width, 0, 1),
-              d = f((a - t.top) / t.height, 0, 1);
-            M({
-              h: j.h,
+          P = (0, d.useCallback)((e, a) => {
+            if (!G.current) return;
+            let t = G.current.getBoundingClientRect(),
+              s = h((e - t.left) / t.width, 0, 1),
+              d = h((a - t.top) / t.height, 0, 1);
+            F({
+              h: C.h,
               s: s,
               v: 1 - d
             })
-          }, [j.h, M]),
-          P = (0, d.useCallback)(e => {
-            if (p) return;
+          }, [C.h, F]),
+          D = (0, d.useCallback)(e => {
+            if (g) return;
             e.preventDefault();
             let a = e.pointerId;
-            W(e.clientX, e.clientY);
+            P(e.clientX, e.clientY);
             let t = e => {
-                e.pointerId === a && W(e.clientX, e.clientY)
+                e.pointerId === a && P(e.clientX, e.clientY)
               },
               s = e => {
                 e.pointerId === a && (document.removeEventListener("pointermove", t), document.removeEventListener("pointerup", s))
               };
             document.addEventListener("pointermove", t), document.addEventListener("pointerup", s)
-          }, [p, W]),
-          D = (0, d.useCallback)(e => {
-            M({
-              ...j,
+          }, [g, P]),
+          $ = (0, d.useCallback)(e => {
+            F({
+              ...C,
               h: Number(e.target.value)
             })
-          }, [j, M]),
-          $ = (0, d.useCallback)(() => {
-            p || v(e => (e || R(), !0))
-          }, [p, R]),
+          }, [C, F]),
           K = (0, d.useCallback)(() => {
-            p || v(e => {
+            g || j(e => (e || M(), !0))
+          }, [g, M]),
+          O = (0, d.useCallback)(() => {
+            g || j(e => {
               let a = !e;
-              return a && R(), a
+              return a && M(), a
             })
-          }, [p, R]),
-          O = (0, n.A)(r().inputWrapperInput, c().textInput, l && c().textInputWithIcon, u),
-          H = "undefined" != typeof document ? document.body : null,
-          z = !!(x && L && H),
-          J = z ? {
+          }, [g, M]),
+          H = (0, n.A)(r().inputWrapperInput, c().textInput, l && c().textInputWithIcon, p),
+          z = "u" > typeof document ? document.body : null,
+          J = !!(v && B && z),
+          V = J ? {
             position: "fixed",
-            left: `${k.left}px`,
-            top: `${k.top}px`,
-            width: `${k.width}px`
+            left: `${A.left}px`,
+            top: `${A.top}px`,
+            width: `${A.width}px`
           } : void 0,
-          V = "string" == typeof e ? e : void 0,
-          q = (0, s.jsxs)("div", {
-            ref: G,
+          q = "string" == typeof e ? e : void 0,
+          Q = (0, s.jsxs)("div", {
+            ref: x,
             className: c().panel,
-            style: J,
+            style: V,
             "data-vaul-no-drag": !0,
             children: [(0, s.jsxs)("div", {
-              ref: U,
+              ref: G,
               className: c().svArea,
               style: {
-                backgroundColor: `hsl(${j.h}, 100%, 50%)`
+                backgroundColor: `hsl(${C.h}, 100%, 50%)`
               },
-              onPointerDown: P,
+              onPointerDown: D,
               children: [(0, s.jsx)("div", {
                 className: c().svWhiteOverlay
               }), (0, s.jsx)("div", {
@@ -978,8 +977,8 @@
               }), (0, s.jsx)("div", {
                 className: c().svCursor,
                 style: {
-                  left: `${100*j.s}%`,
-                  top: `${(1-j.v)*100}%`
+                  left: `${100*C.s}%`,
+                  top: `${(1-C.v)*100}%`
                 }
               })]
             }), (0, s.jsx)("div", {
@@ -989,34 +988,34 @@
                 min: 0,
                 max: 360,
                 step: 1,
-                value: j.h,
-                onChange: D,
+                value: C.h,
+                onChange: $,
                 className: c().hueSlider,
-                disabled: p
+                disabled: g
               })
             })]
           });
         return (0, s.jsxs)("div", {
           className: r().inputContainerWrapper,
-          "data-dashboard-feature-label": V,
+          "data-dashboard-feature-label": q,
           children: [(0, s.jsx)("h1", {
             className: r().featureName,
             children: e
           }), (0, s.jsxs)("div", {
             className: (0, n.A)(r().inputWrapperDiv, c().wrapper),
-            ref: S,
+            ref: U,
             children: [(0, s.jsx)("button", {
               type: "button",
               className: c().leftSwatchButton,
-              onClick: K,
+              onClick: O,
               style: {
-                cursor: p ? "not-allowed" : "pointer"
+                cursor: g ? "not-allowed" : "pointer"
               },
-              disabled: p,
+              disabled: g,
               children: (0, s.jsx)("span", {
                 className: c().colorSwatch,
                 style: {
-                  backgroundColor: I
+                  backgroundColor: R
                 }
               })
             }), l && (0, s.jsx)("span", {
@@ -1028,22 +1027,22 @@
               spellCheck: !1,
               inputMode: "text",
               maxLength: 7,
-              className: O,
+              className: H,
               placeholder: o,
-              value: E,
-              onChange: F,
-              onFocus: $,
-              onClick: $,
-              disabled: p,
-              style: g,
-              ...N
+              value: T,
+              onChange: W,
+              onFocus: K,
+              onClick: K,
+              disabled: g,
+              style: N,
+              ...S
             }), (0, s.jsx)("button", {
               type: "button",
               className: c().pickerButton,
-              onClick: K,
-              disabled: p,
+              onClick: O,
+              disabled: g,
               children: m
-            }), x && (z && H ? (0, i.createPortal)(q, H) : q)]
+            }), v && (J && z ? (0, i.createPortal)(Q, z) : Q)]
           })]
         })
       }
@@ -1128,25 +1127,25 @@
         presenceAffectsLayout: l,
         mode: b
       }) => {
-        let h = (0, n.M)(f),
+        let f = (0, n.M)(h),
           _ = (0, d.useId)(),
           m = (0, d.useCallback)(e => {
-            for (let a of (h.set(e, !0), h.values()))
+            for (let a of (f.set(e, !0), f.values()))
               if (!a) return;
             i && i()
-          }, [h, i]),
+          }, [f, i]),
           u = (0, d.useMemo)(() => ({
             id: _,
             initial: a,
             isPresent: t,
             custom: r,
             onExitComplete: m,
-            register: e => (h.set(e, !1), () => h.delete(e))
+            register: e => (f.set(e, !1), () => f.delete(e))
           }), l ? [Math.random(), m] : [t, m]);
         return (0, d.useMemo)(() => {
-          h.forEach((e, a) => h.set(a, !1))
+          f.forEach((e, a) => f.set(a, !1))
         }, [t]), d.useEffect(() => {
-          t || h.size || !i || i()
+          t || f.size || !i || i()
         }, [t]), "popLayout" === b && (e = (0, s.jsx)(c, {
           isPresent: t,
           children: e
@@ -1156,10 +1155,10 @@
         })
       };
 
-      function f() {
+      function h() {
         return new Map
       }
-      var h = t(79196);
+      var f = t(79196);
       let _ = e => e.key || "";
 
       function m(e) {
@@ -1178,7 +1177,7 @@
         mode: l = "sync",
         propagate: c = !1
       }) => {
-        let [f, p] = (0, h.xQ)(c), g = (0, d.useMemo)(() => m(e), [e]), N = c && !f ? [] : g.map(_), S = (0, d.useRef)(!0), U = (0, d.useRef)(g), G = (0, n.M)(() => new Map), [x, v] = (0, d.useState)(g), [j, C] = (0, d.useState)(g);
+        let [h, p] = (0, f.xQ)(c), g = (0, d.useMemo)(() => m(e), [e]), N = c && !h ? [] : g.map(_), S = (0, d.useRef)(!0), U = (0, d.useRef)(g), G = (0, n.M)(() => new Map), [x, v] = (0, d.useState)(g), [j, C] = (0, d.useState)(g);
         (0, u.E)(() => {
           S.current = !1, U.current = g;
           for (let e = 0; e < j.length; e++) {
@@ -1203,7 +1202,7 @@
         return (0, s.jsx)(s.Fragment, {
           children: j.map(e => {
             let d = _(e),
-              i = (!c || !!f) && (g === j || N.includes(d));
+              i = (!c || !!h) && (g === j || N.includes(d));
             return (0, s.jsx)(b, {
               isPresent: i,
               initial: (!S.current || !!t) && void 0,
@@ -1472,7 +1471,7 @@
     81469: (e, a, t) => {
       "use strict";
       t.d(a, {
-        A: () => f
+        A: () => h
       });
       var s = t(95155),
         d = t(29722),
@@ -1484,42 +1483,42 @@
         c = t(86891);
       let b = ["ar", "he", "fa", "ur"];
 
-      function f({
+      function h({
         featureName: e,
         onChangeFunction: a,
         className: t,
         id: n,
         onChange: r,
         defaultChecked: f,
-        disabled: h,
-        ..._
+        disabled: _,
+        ...m
       }) {
-        let m = (0, c.useLang)(),
-          u = (0, i.useId)(),
-          p = b.includes(m) ? "rtl" : "ltr",
-          g = "string" == typeof e ? e : void 0;
+        let u = (0, c.useLang)(),
+          p = (0, i.useId)(),
+          g = b.includes(u) ? "rtl" : "ltr",
+          N = "string" == typeof e ? e : void 0;
         return (0, s.jsxs)("div", {
           className: o().inputContainerWrapper,
-          "data-dashboard-feature-label": g,
+          "data-dashboard-feature-label": N,
           children: [e && (0, s.jsx)("h1", {
             className: o().featureName,
             children: e
           }), (0, s.jsx)("div", {
             className: o().inputWrapperDiv,
             style: {
-              direction: p
+              direction: g
             },
             children: (0, s.jsxs)("label", {
               className: (0, d.A)(l().switch, t),
-              "data-disabled": h,
-              "data-direction": p,
+              "data-disabled": _,
+              "data-direction": g,
               children: [(0, s.jsx)("input", {
-                ..._,
-                id: n ?? u,
+                ...m,
+                id: n ?? p,
                 type: "checkbox",
                 className: l().input,
                 defaultChecked: f,
-                disabled: h,
+                disabled: _,
                 onChange: e => {
                   r?.(e), a?.(e)
                 }

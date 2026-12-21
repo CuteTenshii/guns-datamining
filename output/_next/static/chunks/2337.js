@@ -114,27 +114,15 @@
           let e = window.setInterval(() => $(Date.now()), 6e4);
           return () => window.clearInterval(e)
         }, []);
-        let H = async () => {
-          if (F && !T) {
-            O(!0);
-            try {
-              await V("/api/dashboard/imagehost/pastes/delete", {
-                pasteId: F.pasteId
-              }), l.oR.success(e("dashboard.imagehost.pastes.library.delete.success")), D(""), P(null), await z()
-            } catch (e) {
-              l.oR.error(e.message)
-            } finally {
-              O(!1)
-            }
-          }
-        }, J = e => {
-          q.current?.getInstance().download({
-            name: `guns-paste-${F?.slug}`,
-            extension: e
-          })
-        }, Q = (e, a) => {
-          P(a), D(e)
-        };
+        let H = e => {
+            q.current?.getInstance().download({
+              name: `guns-paste-${F?.slug}`,
+              extension: e
+            })
+          },
+          J = (e, a) => {
+            P(a), D(e)
+          };
         return (0, t.jsxs)(t.Fragment, {
           children: [(0, t.jsx)(l.l$, {
             richColors: !0,
@@ -170,7 +158,20 @@
                   type: "button",
                   className: j().deleteButton,
                   disabled: T,
-                  onClick: H,
+                  onClick: async () => {
+                    if (F && !T) {
+                      O(!0);
+                      try {
+                        await V("/api/dashboard/imagehost/pastes/delete", {
+                          pasteId: F.pasteId
+                        }), l.oR.success(e("dashboard.imagehost.pastes.library.delete.success")), D(""), P(null), await z()
+                      } catch (e) {
+                        l.oR.error(e.message)
+                      } finally {
+                        O(!1)
+                      }
+                    }
+                  },
                   children: e(T ? "dashboard.imagehost.pastes.library.delete.deleting" : "dashboard.imagehost.pastes.library.delete.button")
                 })]
               })]
@@ -229,7 +230,7 @@
                   children: [b.A.externalLink, " ", e("dashboard.imagehost.pastes.library.share.open")]
                 }), (0, t.jsxs)("button", {
                   type: "button",
-                  onClick: () => J("png"),
+                  onClick: () => H("png"),
                   children: [(0, t.jsx)("span", {
                     children: e("dashboard.imagehost.pastes.library.share.download_png")
                   }), (0, t.jsxs)("span", {
@@ -238,7 +239,7 @@
                   })]
                 }), (0, t.jsxs)("button", {
                   type: "button",
-                  onClick: () => J("svg"),
+                  onClick: () => H("svg"),
                   children: [(0, t.jsx)("span", {
                     children: e("dashboard.imagehost.pastes.library.share.download_svg")
                   }), (0, t.jsxs)("span", {
@@ -408,7 +409,7 @@
                       }), (0, t.jsx)("button", {
                         type: "button",
                         title: e("dashboard.imagehost.pastes.library.actions.share"),
-                        onClick: () => Q("share", a),
+                        onClick: () => J("share", a),
                         children: b.A.link
                       }), (0, t.jsx)("a", {
                         title: e("dashboard.imagehost.pastes.library.actions.open"),
@@ -420,7 +421,7 @@
                         type: "button",
                         className: j().rowDelete,
                         title: e("dashboard.imagehost.pastes.library.actions.delete"),
-                        onClick: () => Q("delete", a),
+                        onClick: () => J("delete", a),
                         children: b.A.deleteImage
                       })]
                     })]

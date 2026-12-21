@@ -141,6 +141,21 @@
         blueskyCard: "GUNS__52-6fb9d374-af46c150-8977919f",
         blueskyModalSocial: "GUNS__49-c4f80e8f-8977927a-36c44871",
         bluesky: "GUNS__42-d1a80f8d-f4e57ec8-414d441d",
+        medalCard: "GUNS__62-e9457005-b75a5d48-edc8b8aa",
+        medalModalSocial: "GUNS__1c-6b1f3c16-95e1ae85-e6b41107",
+        medal: "GUNS__fc-3db06ddd-8be7c518-350a6e8b",
+        epicgamesCard: "GUNS__36-f3d7f34b-ad96101c-d2e3ca1b",
+        epicgamesModalSocial: "GUNS__2d-4a96fbca-979b2fc0-d100fb46",
+        epicgames: "GUNS__63-4794ad5c-bf12e834-25763906",
+        revolutCard: "GUNS__47-2fc2c6bc-7755ac8d-8ecc7d7e",
+        revolutModalSocial: "GUNS__e9-d421909a-d210eef2-30843b8f",
+        revolut: "GUNS__09-44002f66-3f1bfdce-5e9b870d",
+        soundviaCard: "GUNS__05-75c9ca12-c4cf117d-16931875",
+        soundviaModalSocial: "GUNS__a6-232e2220-36d0ddb3-9fd11ae8",
+        soundvia: "GUNS__64-30758957-2643a99b-7a88c20d",
+        goodreadsCard: "GUNS__f1-34007dcf-3949756a-a9f7cdd6",
+        goodreadsModalSocial: "GUNS__fc-24b4c2de-01d0f971-e8034dbb",
+        goodreads: "GUNS__a9-d873fcb2-2192ea3a-95554c16",
         customUrlCard: "GUNS__5a-d2b669f7-1a60f9c9-0c3c7019",
         custom_urlModalSocial: "GUNS__c7-9f6d43e2-16c702a6-6454ab3a",
         customUrl: "GUNS__15-8ff57f3b-478adf24-b6adf674",
@@ -175,10 +190,10 @@
     28485: (e, a, t) => {
       "use strict";
       t.d(a, {
-        Fb: () => l,
+        Fb: () => s,
         Uy: () => n,
         V$: () => o,
-        vp: () => s
+        vp: () => c
       });
       let o = {
           snapchat: "Snapchat",
@@ -229,21 +244,26 @@
           xbox: "Xbox",
           tellonym: "Tellonym",
           bluesky: "Bluesky",
-          statsfm: "stats.fm"
+          statsfm: "stats.fm",
+          medal: "Medal.tv",
+          epicgames: "Epic Games",
+          goodreads: "Goodreads",
+          revolut: "Revolut",
+          soundvia: "SoundVia"
         },
-        c = {
+        i = {
           playstation: {
             key: "dashboard.links.placeholders.playstation",
             fallback: "PlayStation Username"
           }
         };
 
-      function s(e, a) {
-        let t = c[e];
+      function c(e, a) {
+        let t = i[e];
         if (!t) return "...";
         let o = a(t.key),
-          s = "string" == typeof o ? o : t.fallback;
-        return s === t.key ? t.fallback : s
+          c = "string" == typeof o ? o : t.fallback;
+        return c === t.key ? t.fallback : c
       }
       let n = {
           snapchat: "snapchat.com/add/",
@@ -291,9 +311,14 @@
           xbox: "xbox.com/play/user/",
           tellonym: "tellonym.me/",
           bluesky: "bsky.app/profile/",
-          statsfm: "stats.fm/"
+          statsfm: "stats.fm/",
+          medal: "medal.tv/u/",
+          epicgames: "store.epicgames.com/u/",
+          goodreads: "goodreads.com/",
+          revolut: "revolut.me/",
+          soundvia: "soundvia.eu/"
         },
-        l = {
+        s = {
           snapchat: 178,
           gitlab: 120,
           patreon: 136,
@@ -339,47 +364,52 @@
           xbox: 184,
           tellonym: 132,
           bluesky: 159,
-          statsfm: 102
+          statsfm: 102,
+          medal: 121,
+          epicgames: 212,
+          goodreads: 157,
+          revolut: 119,
+          soundvia: 132
         }
     },
     30184: (e, a, t) => {
       "use strict";
       t.d(a, {
-        A: () => m
+        A: () => _
       });
       var o = t(95155),
-        c = t(12115),
-        s = t(47650),
+        i = t(12115),
+        c = t(47650),
         n = t(29722),
-        l = t(98241),
-        r = t.n(l),
-        d = t(65095),
-        f = t.n(d);
-      let u = "#1c1c1c",
-        b = (e, a, t) => Math.min(Math.max(e, a), t),
-        h = e => {
+        s = t(98241),
+        r = t.n(s),
+        l = t(65095),
+        d = t.n(l);
+      let f = "#1c1c1c",
+        u = (e, a, t) => Math.min(Math.max(e, a), t),
+        b = e => {
           if (!e) return "";
           let a = e.trim(),
             t = a.replace(/^#/, "").replace(/[^0-9a-f]/gi, "").slice(0, 6).toLowerCase();
           return t ? `#${t}` : a.startsWith("#") ? "#" : ""
         },
-        p = e => {
-          let a, t, o, c, s, n, l, {
+        h = e => {
+          let a, t, o, i, c, n, s, {
             r,
-            g: d,
-            b: f
+            g: l,
+            b: d
           } = {
             r: (a = parseInt(e.replace("#", ""), 16)) >> 16 & 255,
             g: a >> 8 & 255,
             b: 255 & a
           };
-          return n = (s = Math.max(t = r / 255, o = d / 255, c = f / 255)) - Math.min(t, o, c), l = 0, 0 !== n && (l = (s === t ? (o - c) / n % 6 : s === o ? (c - t) / n + 2 : (t - o) / n + 4) * 60) < 0 && (l += 360), {
-            h: l,
-            s: 0 === s ? 0 : n / s,
-            v: s
+          return n = (c = Math.max(t = r / 255, o = l / 255, i = d / 255)) - Math.min(t, o, i), s = 0, 0 !== n && (s = (c === t ? (o - i) / n % 6 : c === o ? (i - t) / n + 2 : (t - o) / n + 4) * 60) < 0 && (s += 360), {
+            h: s,
+            s: 0 === c ? 0 : n / c,
+            v: c
           }
         },
-        _ = (0, o.jsx)("svg", {
+        p = (0, o.jsx)("svg", {
           xmlns: "http://www.w3.org/2000/svg",
           width: "19",
           height: "19",
@@ -390,46 +420,46 @@
           })
         });
 
-      function m({
+      function _({
         featureName: e,
         onChangeFunction: a,
         value: t,
-        placeholder: l = "#000000",
-        icon: d,
+        placeholder: s = "#000000",
+        icon: l,
         className: m,
         disabled: S,
         style: g,
-        ...N
+        ...v
       }) {
-        let v = (0, c.useRef)(null),
-          U = (0, c.useRef)(null),
-          x = (0, c.useRef)(null),
-          [y, k] = (0, c.useState)(!1),
-          [G, C] = (0, c.useState)(() => p(u)),
-          [j, w] = (0, c.useState)(u),
-          [M, A] = (0, c.useState)({
+        let N = (0, i.useRef)(null),
+          U = (0, i.useRef)(null),
+          x = (0, i.useRef)(null),
+          [y, G] = (0, i.useState)(!1),
+          [k, C] = (0, i.useState)(() => h(f)),
+          [j, w] = (0, i.useState)(f),
+          [M, I] = (0, i.useState)({
             left: 0,
             top: 0,
             width: 220
           }),
-          [E, I] = (0, c.useState)(!1),
-          L = h("string" == typeof t ? t : ""),
-          B = (0, c.useMemo)(() => L ? (e => {
+          [E, T] = (0, i.useState)(!1),
+          A = b("string" == typeof t ? t : ""),
+          L = (0, i.useMemo)(() => A ? (e => {
             if (/^#[0-9a-f]{6}$/i.test(e)) return e.toLowerCase();
             if (/^#[0-9a-f]{3}$/i.test(e)) return `#${e.slice(1).split("").map(e=>`${e}${e}`).join("")}`.toLowerCase();
             return null
-          })(L) : null, [L]),
-          F = B ?? j;
-        (0, c.useEffect)(() => {
-          B && w(B)
-        }, [B]), (0, c.useEffect)(() => {
-          C(p(F))
-        }, [F]), (0, c.useEffect)(() => {
-          I(!0)
+          })(A) : null, [A]),
+          B = L ?? j;
+        (0, i.useEffect)(() => {
+          L && w(L)
+        }, [L]), (0, i.useEffect)(() => {
+          C(h(B))
+        }, [B]), (0, i.useEffect)(() => {
+          T(!0)
         }, []);
-        let R = (0, c.useCallback)(() => {
-          if (!v.current) return;
-          let e = v.current.getBoundingClientRect(),
+        let D = (0, i.useCallback)(() => {
+          if (!N.current) return;
+          let e = N.current.getBoundingClientRect(),
             a = Math.min(270, e.width),
             t = x.current?.offsetHeight ?? 260,
             o = e.bottom + 10;
@@ -437,116 +467,116 @@
             let a = e.top - 10 - t;
             a >= 12 && (o = a)
           }
-          let c = window.innerWidth - a - 12;
-          A({
-            left: b(e.left, 12, Math.max(12, c)),
+          let i = window.innerWidth - a - 12;
+          I({
+            left: u(e.left, 12, Math.max(12, i)),
             top: o,
             width: a
           })
         }, []);
-        (0, c.useLayoutEffect)(() => {
+        (0, i.useLayoutEffect)(() => {
           if (!y) return;
           let e = () => {
-            R()
+            D()
           };
           return e(), window.addEventListener("resize", e), window.addEventListener("scroll", e, !0), () => {
             window.removeEventListener("resize", e), window.removeEventListener("scroll", e, !0)
           }
-        }, [y, R]), (0, c.useEffect)(() => {
+        }, [y, D]), (0, i.useEffect)(() => {
           if (!y) return;
           let e = e => {
               let a = e.target,
-                t = v.current,
+                t = N.current,
                 o = x.current;
-              t && t.contains(a) || o && o.contains(a) || k(!1)
+              t && t.contains(a) || o && o.contains(a) || G(!1)
             },
             a = e => {
-              "Escape" === e.key && k(!1)
+              "Escape" === e.key && G(!1)
             };
           return document.addEventListener("mousedown", e), document.addEventListener("keydown", a), () => {
             document.removeEventListener("mousedown", e), document.removeEventListener("keydown", a)
           }
         }, [y]);
-        let T = (0, c.useCallback)(e => {
+        let R = (0, i.useCallback)(e => {
             C(e);
             let t = (e => {
               let a, {
                 r: t,
                 g: o,
-                b: c
+                b: i
               } = (({
                 h: e,
                 s: a,
                 v: t
               }) => {
                 let o = t * a,
-                  c = o * (1 - Math.abs(e / 60 % 2 - 1)),
-                  s = t - o,
+                  i = o * (1 - Math.abs(e / 60 % 2 - 1)),
+                  c = t - o,
                   n = 0,
-                  l = 0,
+                  s = 0,
                   r = 0;
-                e < 60 ? (n = o, l = c) : e < 120 ? (n = c, l = o) : e < 180 ? (l = o, r = c) : e < 240 ? (l = c, r = o) : e < 300 ? (n = c, r = o) : (n = o, r = c);
-                let d = Math.round((n + s) * 255);
+                e < 60 ? (n = o, s = i) : e < 120 ? (n = i, s = o) : e < 180 ? (s = o, r = i) : e < 240 ? (s = i, r = o) : e < 300 ? (n = i, r = o) : (n = o, r = i);
+                let l = Math.round((n + c) * 255);
                 return {
-                  r: d,
-                  g: Math.round((l + s) * 255),
-                  b: Math.round((r + s) * 255)
+                  r: l,
+                  g: Math.round((s + c) * 255),
+                  b: Math.round((r + c) * 255)
                 }
               })({
                 ...e,
                 h: (e.h % 360 + 360) % 360,
-                s: b(e.s, 0, 1),
-                v: b(e.v, 0, 1)
+                s: u(e.s, 0, 1),
+                v: u(e.v, 0, 1)
               });
-              return a = e => e.toString(16).padStart(2, "0"), `#${a(t)}${a(o)}${a(c)}`
+              return a = e => e.toString(16).padStart(2, "0"), `#${a(t)}${a(o)}${a(i)}`
             })(e);
             w(t), a?.(t)
           }, [a]),
-          $ = (0, c.useCallback)(e => {
-            let t = h(e.target.value);
+          W = (0, i.useCallback)(e => {
+            let t = b(e.target.value);
             a?.(t)
           }, [a]),
-          O = (0, c.useCallback)((e, a) => {
+          F = (0, i.useCallback)((e, a) => {
             if (!U.current) return;
             let t = U.current.getBoundingClientRect(),
-              o = b((e - t.left) / t.width, 0, 1),
-              c = b((a - t.top) / t.height, 0, 1);
-            T({
-              h: G.h,
+              o = u((e - t.left) / t.width, 0, 1),
+              i = u((a - t.top) / t.height, 0, 1);
+            R({
+              h: k.h,
               s: o,
-              v: 1 - c
+              v: 1 - i
             })
-          }, [G.h, T]),
-          D = (0, c.useCallback)(e => {
+          }, [k.h, R]),
+          O = (0, i.useCallback)(e => {
             if (S) return;
             e.preventDefault();
             let a = e.pointerId;
-            O(e.clientX, e.clientY);
+            F(e.clientX, e.clientY);
             let t = e => {
-                e.pointerId === a && O(e.clientX, e.clientY)
+                e.pointerId === a && F(e.clientX, e.clientY)
               },
               o = e => {
                 e.pointerId === a && (document.removeEventListener("pointermove", t), document.removeEventListener("pointerup", o))
               };
             document.addEventListener("pointermove", t), document.addEventListener("pointerup", o)
-          }, [S, O]),
-          W = (0, c.useCallback)(e => {
-            T({
-              ...G,
+          }, [S, F]),
+          $ = (0, i.useCallback)(e => {
+            R({
+              ...k,
               h: Number(e.target.value)
             })
-          }, [G, T]),
-          P = (0, c.useCallback)(() => {
-            S || k(e => (e || R(), !0))
-          }, [S, R]),
-          z = (0, c.useCallback)(() => {
-            S || k(e => {
+          }, [k, R]),
+          P = (0, i.useCallback)(() => {
+            S || G(e => (e || D(), !0))
+          }, [S, D]),
+          z = (0, i.useCallback)(() => {
+            S || G(e => {
               let a = !e;
-              return a && R(), a
+              return a && D(), a
             })
-          }, [S, R]),
-          H = (0, n.A)(r().inputWrapperInput, f().textInput, d && f().textInputWithIcon, m),
-          q = "undefined" != typeof document ? document.body : null,
+          }, [S, D]),
+          H = (0, n.A)(r().inputWrapperInput, d().textInput, l && d().textInputWithIcon, m),
+          q = "u" > typeof document ? document.body : null,
           V = !!(y && E && q),
           X = V ? {
             position: "fixed",
@@ -557,37 +587,37 @@
           J = "string" == typeof e ? e : void 0,
           K = (0, o.jsxs)("div", {
             ref: x,
-            className: f().panel,
+            className: d().panel,
             style: X,
             "data-vaul-no-drag": !0,
             children: [(0, o.jsxs)("div", {
               ref: U,
-              className: f().svArea,
+              className: d().svArea,
               style: {
-                backgroundColor: `hsl(${G.h}, 100%, 50%)`
+                backgroundColor: `hsl(${k.h}, 100%, 50%)`
               },
-              onPointerDown: D,
+              onPointerDown: O,
               children: [(0, o.jsx)("div", {
-                className: f().svWhiteOverlay
+                className: d().svWhiteOverlay
               }), (0, o.jsx)("div", {
-                className: f().svBlackOverlay
+                className: d().svBlackOverlay
               }), (0, o.jsx)("div", {
-                className: f().svCursor,
+                className: d().svCursor,
                 style: {
-                  left: `${100*G.s}%`,
-                  top: `${(1-G.v)*100}%`
+                  left: `${100*k.s}%`,
+                  top: `${(1-k.v)*100}%`
                 }
               })]
             }), (0, o.jsx)("div", {
-              className: f().hueSliderWrapper,
+              className: d().hueSliderWrapper,
               children: (0, o.jsx)("input", {
                 type: "range",
                 min: 0,
                 max: 360,
                 step: 1,
-                value: G.h,
-                onChange: W,
-                className: f().hueSlider,
+                value: k.h,
+                onChange: $,
+                className: d().hueSlider,
                 disabled: S
               })
             })]
@@ -599,25 +629,25 @@
             className: r().featureName,
             children: e
           }), (0, o.jsxs)("div", {
-            className: (0, n.A)(r().inputWrapperDiv, f().wrapper),
-            ref: v,
+            className: (0, n.A)(r().inputWrapperDiv, d().wrapper),
+            ref: N,
             children: [(0, o.jsx)("button", {
               type: "button",
-              className: f().leftSwatchButton,
+              className: d().leftSwatchButton,
               onClick: z,
               style: {
                 cursor: S ? "not-allowed" : "pointer"
               },
               disabled: S,
               children: (0, o.jsx)("span", {
-                className: f().colorSwatch,
+                className: d().colorSwatch,
                 style: {
-                  backgroundColor: F
+                  backgroundColor: B
                 }
               })
-            }), d && (0, o.jsx)("span", {
-              className: f().leftIcon,
-              children: d
+            }), l && (0, o.jsx)("span", {
+              className: d().leftIcon,
+              children: l
             }), (0, o.jsx)("input", {
               type: "text",
               autoComplete: "off",
@@ -625,21 +655,21 @@
               inputMode: "text",
               maxLength: 7,
               className: H,
-              placeholder: l,
-              value: L,
-              onChange: $,
+              placeholder: s,
+              value: A,
+              onChange: W,
               onFocus: P,
               onClick: P,
               disabled: S,
               style: g,
-              ...N
+              ...v
             }), (0, o.jsx)("button", {
               type: "button",
-              className: f().pickerButton,
+              className: d().pickerButton,
               onClick: z,
               disabled: S,
-              children: _
-            }), y && (V && q ? (0, s.createPortal)(K, q) : K)]
+              children: p
+            }), y && (V && q ? (0, c.createPortal)(K, q) : K)]
           })]
         })
       }
@@ -650,34 +680,34 @@
         A: () => r
       });
       var o = t(95155),
-        c = t(98241),
-        s = t.n(c),
+        i = t(98241),
+        c = t.n(i),
         n = t(54834),
-        l = t(81576);
+        s = t(81576);
 
       function r({
         featureName: e,
         helpDescription: a,
         element: t,
-        id: c
+        id: i
       }) {
         return (0, o.jsxs)("div", {
-          className: s().featureName,
+          className: c().featureName,
           "data-dashboard-feature-label": "string" == typeof e ? e : void 0,
           children: [(0, o.jsxs)("h1", {
-            className: s().featureNameText,
+            className: c().featureNameText,
             style: {
               marginBottom: "6px"
             },
-            children: [e, (0, o.jsxs)(l.Ay, {
+            children: [e, (0, o.jsxs)(s.Ay, {
               width: "370px",
               position: "top",
-              id: c,
-              children: [(0, o.jsx)(l.Ay.Target, {
+              id: i,
+              children: [(0, o.jsx)(s.Ay.Target, {
                 children: n.A.help
-              }), (0, o.jsx)(l.Ay.Dropdown, {
+              }), (0, o.jsx)(s.Ay.Dropdown, {
                 children: (0, o.jsx)("div", {
-                  className: s().helpDescription,
+                  className: c().helpDescription,
                   children: a.split("\n").map((e, a) => (0, o.jsxs)("span", {
                     children: [e, (0, o.jsx)("br", {})]
                   }, a))
@@ -712,13 +742,23 @@
         default: () => W
       });
       var o = t(95155),
-        c = t(12115),
-        s = t(7029),
-        n = t.n(s),
-        l = t(52131),
+        i = t(12115),
+        c = t(7029),
+        n = t.n(c),
+        s = t(52131),
         r = t(28485),
-        d = t(66609),
-        f = function(e, a) {
+        l = t(66609);
+
+      function d() {
+        return (d = Object.assign ? Object.assign.bind() : function(e) {
+          for (var a = 1; a < arguments.length; a++) {
+            var t = arguments[a];
+            for (var o in t)({}).hasOwnProperty.call(t, o) && (e[o] = t[o])
+          }
+          return e
+        }).apply(null, arguments)
+      }
+      var f = function(e, a) {
           return e < a ? -1 : +(e > a)
         },
         u = function(e) {
@@ -771,8 +811,8 @@
             }
           }
 
-          function t(e, a, t, o, c, s, n) {
-            this.r1 = e, this.r2 = a, this.g1 = t, this.g2 = o, this.b1 = c, this.b2 = s, this.histo = n
+          function t(e, a, t, o, i, c, n) {
+            this.r1 = e, this.r2 = a, this.g1 = t, this.g2 = o, this.b1 = i, this.b2 = c, this.histo = n
           }
 
           function o() {
@@ -787,10 +827,10 @@
             count: function(a) {
               var t = this.histo;
               if (!this._count_set || a) {
-                var o, c, s, n = 0;
+                var o, i, c, n = 0;
                 for (o = this.r1; o <= this.r2; o++)
-                  for (c = this.g1; c <= this.g2; c++)
-                    for (s = this.b1; s <= this.b2; s++) n += t[e(o, c, s)] || 0;
+                  for (i = this.g1; i <= this.g2; i++)
+                    for (c = this.b1; c <= this.b2; c++) n += t[e(o, i, c)] || 0;
                 this._count = n, this._count_set = !0
               }
               return this._count
@@ -801,16 +841,16 @@
             avg: function(a) {
               var t = this.histo;
               if (!this._avg || a) {
-                var o, c, s, n, l = 0,
+                var o, i, c, n, s = 0,
                   r = 0,
-                  d = 0,
-                  f = 0;
+                  l = 0,
+                  d = 0;
                 if (this.r1 === this.r2 && this.g1 === this.g2 && this.b1 === this.b2) this._avg = [this.r1 << 3, this.g1 << 3, this.b1 << 3];
                 else {
-                  for (c = this.r1; c <= this.r2; c++)
-                    for (s = this.g1; s <= this.g2; s++)
-                      for (n = this.b1; n <= this.b2; n++) l += o = t[e(c, s, n)] || 0, r += o * (c + .5) * 8, d += o * (s + .5) * 8, f += o * (n + .5) * 8;
-                  this._avg = l ? [~~(r / l), ~~(d / l), ~~(f / l)] : [~~(8 * (this.r1 + this.r2 + 1) / 2), ~~(8 * (this.g1 + this.g2 + 1) / 2), ~~(8 * (this.b1 + this.b2 + 1) / 2)]
+                  for (i = this.r1; i <= this.r2; i++)
+                    for (c = this.g1; c <= this.g2; c++)
+                      for (n = this.b1; n <= this.b2; n++) s += o = t[e(i, c, n)] || 0, r += o * (i + .5) * 8, l += o * (c + .5) * 8, d += o * (n + .5) * 8;
+                  this._avg = s ? [~~(r / s), ~~(l / s), ~~(d / s)] : [~~(8 * (this.r1 + this.r2 + 1) / 2), ~~(8 * (this.g1 + this.g2 + 1) / 2), ~~(8 * (this.b1 + this.b2 + 1) / 2)]
                 }
               }
               return this._avg
@@ -840,7 +880,7 @@
               return this.nearest(e)
             },
             nearest: function(e) {
-              for (var a, t, o, c = this.vboxes, s = 0; s < c.size(); s++)((t = Math.sqrt(Math.pow(e[0] - c.peek(s).color[0], 2) + Math.pow(e[1] - c.peek(s).color[1], 2) + Math.pow(e[2] - c.peek(s).color[2], 2))) < a || void 0 === a) && (a = t, o = c.peek(s).color);
+              for (var a, t, o, i = this.vboxes, c = 0; c < i.size(); c++)((t = Math.sqrt(Math.pow(e[0] - i.peek(c).color[0], 2) + Math.pow(e[1] - i.peek(c).color[1], 2) + Math.pow(e[2] - i.peek(c).color[2], 2))) < a || void 0 === a) && (a = t, o = i.peek(c).color);
               return o
             },
             forcebw: function() {
@@ -855,162 +895,128 @@
               o[0] > 251 && o[1] > 251 && o[2] > 251 && (e[t].color = [255, 255, 255])
             }
           }, {
-            quantize: function(c, s) {
-              if (!Number.isInteger(s) || s < 1 || s > 256) throw Error("Invalid maximum color count. It must be an integer between 1 and 256.");
-              if (!c.length || s < 2 || s > 256 || !c.length || s < 2 || s > 256) return !1;
-              for (var n, l, r, d, u, h, p, _, m, S, g, N = [], v = new Set, U = 0; U < c.length; U++) {
-                var x = c[U],
-                  y = x.join(",");
-                v.has(y) || (v.add(y), N.push(x))
+            quantize: function(i, c) {
+              if (!Number.isInteger(c) || c < 1 || c > 256) throw Error("Invalid maximum color count. It must be an integer between 1 and 256.");
+              if (!i.length || c < 2 || c > 256 || !i.length || c < 2 || c > 256) return !1;
+              for (var n, s, r, l, d, u, h, p, _, m, S, g = [], v = new Set, N = 0; N < i.length; N++) {
+                var U = i[N],
+                  x = U.join(",");
+                v.has(x) || (v.add(x), g.push(U))
               }
-              if (N.length <= s) return new b(N);
-              var k = (l = Array(32768), c.forEach(function(a) {
-                l[n = e(a[0] >> 3, a[1] >> 3, a[2] >> 3)] = (l[n] || 0) + 1
-              }), l);
-              k.forEach(function() {});
-              var G = (h = 1e6, p = 0, _ = 1e6, m = 0, S = 1e6, g = 0, c.forEach(function(e) {
-                  (r = e[0] >> 3) < h ? h = r : r > p && (p = r), (d = e[1] >> 3) < _ ? _ = d : d > m && (m = d), (u = e[2] >> 3) < S ? S = u : u > g && (g = u)
-                }), new t(h, p, _, m, S, g, k)),
-                C = new a(function(e, a) {
+              if (g.length <= c) return new b(g);
+              var y = (s = Array(32768), i.forEach(function(a) {
+                s[n = e(a[0] >> 3, a[1] >> 3, a[2] >> 3)] = (s[n] || 0) + 1
+              }), s);
+              y.forEach(function() {});
+              var G = (u = 1e6, h = 0, p = 1e6, _ = 0, m = 1e6, S = 0, i.forEach(function(e) {
+                  (r = e[0] >> 3) < u ? u = r : r > h && (h = r), (l = e[1] >> 3) < p ? p = l : l > _ && (_ = l), (d = e[2] >> 3) < m ? m = d : d > S && (S = d)
+                }), new t(u, h, p, _, m, S, y)),
+                k = new a(function(e, a) {
                   return f(e.count(), a.count())
                 });
 
-              function j(a, t) {
-                for (var o, c = a.size(), s = 0; s < 1e3;) {
-                  if (c >= t || s++ > 1e3) return;
+              function C(a, t) {
+                for (var o, i = a.size(), c = 0; c < 1e3;) {
+                  if (i >= t || c++ > 1e3) return;
                   if ((o = a.pop()).count()) {
                     var n = function(a, t) {
                         if (t.count()) {
                           var o = t.r2 - t.r1 + 1,
-                            c = t.g2 - t.g1 + 1,
-                            s = Math.max.apply(null, [o, c, t.b2 - t.b1 + 1]);
+                            i = t.g2 - t.g1 + 1,
+                            c = Math.max.apply(null, [o, i, t.b2 - t.b1 + 1]);
                           if (1 == t.count()) return [t.copy()];
-                          var n, l, r, d, f = 0,
-                            u = [],
-                            b = [];
-                          if (s == o)
+                          var n, s, r, l, d = 0,
+                            f = [],
+                            u = [];
+                          if (c == o)
                             for (n = t.r1; n <= t.r2; n++) {
-                              for (d = 0, l = t.g1; l <= t.g2; l++)
-                                for (r = t.b1; r <= t.b2; r++) d += a[e(n, l, r)] || 0;
-                              u[n] = f += d
-                            } else if (s == c)
+                              for (l = 0, s = t.g1; s <= t.g2; s++)
+                                for (r = t.b1; r <= t.b2; r++) l += a[e(n, s, r)] || 0;
+                              f[n] = d += l
+                            } else if (c == i)
                               for (n = t.g1; n <= t.g2; n++) {
-                                for (d = 0, l = t.r1; l <= t.r2; l++)
-                                  for (r = t.b1; r <= t.b2; r++) d += a[e(l, n, r)] || 0;
-                                u[n] = f += d
+                                for (l = 0, s = t.r1; s <= t.r2; s++)
+                                  for (r = t.b1; r <= t.b2; r++) l += a[e(s, n, r)] || 0;
+                                f[n] = d += l
                               } else
                                 for (n = t.b1; n <= t.b2; n++) {
-                                  for (d = 0, l = t.r1; l <= t.r2; l++)
-                                    for (r = t.g1; r <= t.g2; r++) d += a[e(l, r, n)] || 0;
-                                  u[n] = f += d
+                                  for (l = 0, s = t.r1; s <= t.r2; s++)
+                                    for (r = t.g1; r <= t.g2; r++) l += a[e(s, r, n)] || 0;
+                                  f[n] = d += l
                                 }
-                          return u.forEach(function(e, a) {
-                              b[a] = f - e
+                          return f.forEach(function(e, a) {
+                              u[a] = d - e
                             }),
                             function(e) {
-                              var a, o, c, s, l, r = e + "1",
-                                d = e + "2",
-                                h = 0;
-                              for (n = t[r]; n <= t[d]; n++)
-                                if (u[n] > f / 2) {
-                                  for (c = t.copy(), s = t.copy(), l = (a = n - t[r]) <= (o = t[d] - n) ? Math.min(t[d] - 1, ~~(n + o / 2)) : Math.max(t[r], ~~(n - 1 - a / 2)); !u[l];) l++;
-                                  for (h = b[l]; !h && u[l - 1];) h = b[--l];
-                                  return c[d] = l, s[r] = c[d] + 1, [c, s]
+                              var a, o, i, c, s, r = e + "1",
+                                l = e + "2",
+                                b = 0;
+                              for (n = t[r]; n <= t[l]; n++)
+                                if (f[n] > d / 2) {
+                                  for (i = t.copy(), c = t.copy(), s = (a = n - t[r]) <= (o = t[l] - n) ? Math.min(t[l] - 1, ~~(n + o / 2)) : Math.max(t[r], ~~(n - 1 - a / 2)); !f[s];) s++;
+                                  for (b = u[s]; !b && f[s - 1];) b = u[--s];
+                                  return i[l] = s, c[r] = i[l] + 1, [i, c]
                                 }
-                            }(s == o ? "r" : s == c ? "g" : "b")
+                            }(c == o ? "r" : c == i ? "g" : "b")
                         }
-                      }(k, o),
-                      l = n[0],
+                      }(y, o),
+                      s = n[0],
                       r = n[1];
-                    if (!l) return;
-                    a.push(l), r && (a.push(r), c++)
-                  } else a.push(o), s++
+                    if (!s) return;
+                    a.push(s), r && (a.push(r), i++)
+                  } else a.push(o), c++
                 }
               }
-              C.push(G), j(C, .75 * s);
-              for (var w = new a(function(e, a) {
+              k.push(G), C(k, .75 * c);
+              for (var j = new a(function(e, a) {
                   return f(e.count() * e.volume(), a.count() * a.volume())
-                }); C.size();) w.push(C.pop());
-              j(w, s);
-              for (var M = new o; w.size();) M.push(w.pop());
-              return M
+                }); k.size();) j.push(k.pop());
+              C(j, c);
+              for (var w = new o; j.size();) w.push(j.pop());
+              return w
             }
           }
         }().quantize,
-        p = function(e) {
-          this.canvas = document.createElement("canvas"), this.context = this.canvas.getContext("2d"), this.width = this.canvas.width = e.naturalWidth, this.height = this.canvas.height = e.naturalHeight, this.context.drawImage(e, 0, 0, this.width, this.height)
-        };
-      p.prototype.getImageData = function() {
-        return this.context.getImageData(0, 0, this.width, this.height)
-      };
-      var _ = function() {};
-      async function m(e, a, t, o, c, s, n, l = "") {
-        let r = new FormData;
-        s(!0), r.append("social", e), r.append("value", a), r.append("id", t), r.append("mode", o), r.append("icon", n), l && r.append("glow_color", l);
-        let f = await fetch("https://guns.lol/api/dashboard/links/edit", {
-            method: "POST",
-            body: r
-          }),
-          u = await f.json();
-        return f.ok ? (c(u.socials), setTimeout(function() {
-          s(!1)
-        }, 500), !0) : (d.oR.error(u.error), console.error(u.error), setTimeout(function() {
-          s(!1)
-        }, 500), null)
-      }
-      async function S(e, a, t, o) {
-        let c = await fetch("https://guns.lol/api/dashboard/links/delete", {
-          method: "POST",
-          body: JSON.stringify({
-            social: e,
-            id: a
-          })
-        });
-        o.target.style.pointerEvents = "none";
-        let s = await c.json();
-        return c.ok ? (t(s.socials), !0) : (d.oR.error(s.error), console.error(s.error), o.target.style.pointerEvents = "all", null)
-      }
-      async function g(e, a, t) {
-        let o = await fetch("https://guns.lol/api/dashboard/links/visibility", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              id: e,
-              hidden: a
-            })
-          }),
-          c = await o.json();
-        return o.ok ? (t(c.socials), !0) : (console.error(c.error), null)
-      }
-      async function N(e, a, t, o, c, s, n = "") {
-        let l = new FormData;
-        s(!0), l.append("social", e), l.append("value", a), l.append("mode", o), n && l.append("glow_color", n), c && l.append("icon", c);
-        let r = await fetch("https://guns.lol/api/dashboard/links/add", {
-            method: "POST",
-            body: l
-          }),
-          f = await r.json();
-        return r.ok ? (t(f.socials), setTimeout(function() {
-          s(!1)
-        }, 500), !0) : (d.oR.error(f.error), console.error(f.error), setTimeout(function() {
-          s(!1)
-        }, 500), null)
-      }
-      async function v(e) {
+        p = function(e, a, t, o) {
+          for (var i, c, n, s, r, l = o || {}, d = l.ignoreWhite, f = void 0 === d || d, u = l.whiteThreshold, b = void 0 === u ? 250 : u, h = l.alphaThreshold, p = void 0 === h ? 125 : h, _ = l.minSaturation, m = void 0 === _ ? 0 : _, S = [], g = 0; g < a; g += t)
+            if (c = e[0 + (i = 4 * g)], n = e[i + 1], s = e[i + 2], !(void 0 !== (r = e[i + 3]) && r < p || f && c > b && n > b && s > b)) {
+              if (m > 0) {
+                var v = Math.max(c, n, s);
+                if (0 === v || (v - Math.min(c, n, s)) / v < m) continue
+              }
+              S.push([c, n, s])
+            } return S
+        },
+        _ = function(e) {
+          var a = e.colorCount,
+            t = e.quality;
+          if (void 0 !== a && Number.isInteger(a)) {
+            if (1 === a) throw Error("colorCount should be between 2 and 20. To get one color, call getColor() instead of getPalette()");
+            a = Math.min(a = Math.max(a, 2), 20)
+          } else a = 10;
+          return (void 0 === t || !Number.isInteger(t) || t < 1) && (t = 10), {
+            colorCount: a,
+            quality: t,
+            ignoreWhite: void 0 === e.ignoreWhite || !!e.ignoreWhite,
+            whiteThreshold: "number" == typeof e.whiteThreshold ? e.whiteThreshold : 250,
+            alphaThreshold: "number" == typeof e.alphaThreshold ? e.alphaThreshold : 125,
+            minSaturation: "number" == typeof e.minSaturation ? Math.max(0, Math.min(1, e.minSaturation)) : 0
+          }
+        },
+        m = function() {};
+      async function S(e) {
         return new Promise(a => {
           let t = new Image,
             o = URL.createObjectURL(e);
           t.onload = () => {
             try {
-              let e = new _().getPalette(t, 5),
-                c = e && e[0];
-              if (!c) {
+              let e = new m().getPalette(t, 5),
+                i = e && e[0];
+              if (!i) {
                 a("#a3a3a3"), URL.revokeObjectURL(o);
                 return
               }
-              let [s, n, l] = c, r = "#" + (0x1000000 + (s << 16) + (n << 8) + l).toString(16).slice(1);
+              let [c, n, s] = i, r = "#" + (0x1000000 + (c << 16) + (n << 8) + s).toString(16).slice(1);
               a(r)
             } catch (e) {
               console.error("ColorThief failed to get color", e), a("#a3a3a3")
@@ -1022,123 +1028,162 @@
           }, t.src = o
         })
       }
-      _.prototype.getColor = function(e, a) {
-        return void 0 === a && (a = 10), this.getPalette(e, 5, a)[0]
-      }, _.prototype.getPalette = function(e, a, t) {
-        var o = function(e) {
-            var a = e.colorCount,
-              t = e.quality;
-            if (void 0 !== a && Number.isInteger(a)) {
-              if (1 === a) throw Error("colorCount should be between 2 and 20. To get one color, call getColor() instead of getPalette()");
-              a = Math.min(a = Math.max(a, 2), 20)
-            } else a = 10;
-            return (void 0 === t || !Number.isInteger(t) || t < 1) && (t = 10), {
-              colorCount: a,
-              quality: t
-            }
-          }({
+      m.prototype.getColor = function(e, a) {
+        if ("object" == typeof a && null !== a) {
+          var t = this.getPalette(e, d({
+            colorCount: 5
+          }, a));
+          return null === t ? null : t[0]
+        }
+        var o = this.getPalette(e, 5, a);
+        return null === o ? null : o[0]
+      }, m.prototype.getPalette = function(e, a, t) {
+        var o, i, c, n = {
+          ignoreWhite: (o = _("object" == typeof a && null !== a ? {
+            colorCount: a.colorCount,
+            quality: a.quality,
+            ignoreWhite: a.ignoreWhite,
+            whiteThreshold: a.whiteThreshold,
+            alphaThreshold: a.alphaThreshold,
+            minSaturation: a.minSaturation
+          } : {
             colorCount: a,
             quality: t
-          }),
-          c = new p(e),
-          s = h(function(e, a, t) {
-            for (var o, c, s, n, l, r = [], d = 0; d < a; d += t) c = e[0 + (o = 4 * d)], s = e[o + 1], n = e[o + 2], (void 0 === (l = e[o + 3]) || l >= 125) && (c > 250 && s > 250 && n > 250 || r.push([c, s, n]));
-            return r
-          }(c.getImageData().data, c.width * c.height, o.quality), o.colorCount);
-        return s ? s.palette() : null
-      }, _.prototype.getColorFromUrl = function(e, a, t) {
+          })).ignoreWhite,
+          whiteThreshold: o.whiteThreshold,
+          alphaThreshold: o.alphaThreshold,
+          minSaturation: o.minSaturation
+        };
+        if (!e) throw Error("sourceImage is required");
+        if (e instanceof HTMLImageElement) {
+          if (!e.complete) throw Error('Image has not finished loading. Wait for the "load" event before calling getColor/getPalette.');
+          if (!e.naturalWidth) throw Error("Image has no dimensions. It may not have loaded successfully.")
+        }
+        try {
+          var s = function(e) {
+            if (e instanceof HTMLImageElement) {
+              var a = document.createElement("canvas"),
+                t = a.getContext("2d"),
+                o = a.width = e.naturalWidth,
+                i = a.height = e.naturalHeight;
+              return t.drawImage(e, 0, 0, o, i), {
+                imageData: t.getImageData(0, 0, o, i),
+                pixelCount: o * i
+              }
+            }
+            if (e instanceof HTMLCanvasElement) {
+              var c = e.getContext("2d"),
+                n = e.width,
+                s = e.height;
+              return {
+                imageData: c.getImageData(0, 0, n, s),
+                pixelCount: n * s
+              }
+            }
+            if ("u" > typeof ImageData && e instanceof ImageData) return {
+              imageData: e,
+              pixelCount: e.width * e.height
+            };
+            if ("u" > typeof ImageBitmap && e instanceof ImageBitmap) {
+              var r = document.createElement("canvas"),
+                l = r.getContext("2d");
+              return r.width = e.width, r.height = e.height, l.drawImage(e, 0, 0), {
+                imageData: l.getImageData(0, 0, e.width, e.height),
+                pixelCount: e.width * e.height
+              }
+            }
+            throw Error("Unsupported source type. Expected HTMLImageElement, HTMLCanvasElement, ImageData, or ImageBitmap.")
+          }(e);
+          i = s.imageData, c = s.pixelCount
+        } catch (e) {
+          if ("SecurityError" === e.name) throw Error('Image is tainted by cross-origin data. Add crossorigin="anonymous" to the <img> tag and ensure the server sends appropriate CORS headers.', {
+            cause: e
+          });
+          throw e
+        }
+        var r = p(i.data, c, o.quality, n);
+        0 === r.length && (r = p(i.data, c, o.quality, d({}, n, {
+          ignoreWhite: !1
+        }))), 0 === r.length && (r = p(i.data, c, o.quality, d({}, n, {
+          ignoreWhite: !1,
+          alphaThreshold: 0
+        })));
+        var l = h(r, o.colorCount),
+          f = l ? l.palette() : null;
+        if (f) return f;
+        var u = function(e, a, t) {
+          for (var o = 0, i = 0, c = 0, n = 0, s = 0; s < a; s += t) {
+            var r = 4 * s;
+            o += e[r], i += e[r + 1], c += e[r + 2], n++
+          }
+          return 0 === n ? null : [Math.round(o / n), Math.round(i / n), Math.round(c / n)]
+        }(i.data, c, o.quality);
+        return u ? [u] : null
+      }, m.prototype.getColorFromUrl = function(e, a, t) {
         var o = this,
-          c = document.createElement("img");
-        c.addEventListener("load", function() {
-          a(o.getPalette(c, 5, t)[0], e)
-        }), c.src = e
-      }, _.prototype.getImageData = function(e, a) {
+          i = document.createElement("img");
+        i.addEventListener("load", function() {
+          var c = o.getPalette(i, 5, t);
+          a(c ? c[0] : null, e)
+        }), i.src = e
+      }, m.prototype.getImageData = function(e, a) {
         var t = new XMLHttpRequest;
         t.open("GET", e, !0), t.responseType = "arraybuffer", t.onload = function() {
           if (200 == this.status) {
-            var e = new Uint8Array(this.response);
-            i = e.length;
-            for (var t = Array(i), o = 0; o < e.length; o++) t[o] = String.fromCharCode(e[o]);
-            var c = t.join("");
-            a("data:image/png;base64," + window.btoa(c))
+            for (var e = new Uint8Array(this.response), t = Array(e.length), o = 0; o < e.length; o++) t[o] = String.fromCharCode(e[o]);
+            var i = t.join("");
+            a("data:image/png;base64," + window.btoa(i))
           }
         }, t.send()
-      }, _.prototype.getColorAsync = function(e, a, t) {
+      }, m.prototype.getColorAsync = function(e, a, t) {
         var o = this;
         this.getImageData(e, function(e) {
-          var c = document.createElement("img");
-          c.addEventListener("load", function() {
-            a(o.getPalette(c, 5, t)[0], this)
-          }), c.src = e
+          var i = document.createElement("img");
+          i.addEventListener("load", function() {
+            var e = o.getPalette(i, 5, t);
+            a(e ? e[0] : null, this)
+          }), i.src = e
         })
       };
-      var U = t(37897),
-        x = t(57157),
-        y = t(45941),
-        k = t(30184),
-        G = t(86891),
-        C = t(12521);
-      let j = /(?:\b[a-z][a-z\d+.-]*:\/\/|\b(?:javascript|data|vbscript|file):|(?:^|[\s([{"'`<])(?:\/\/|www\.)[^\s]+|(?:^|[\s([{"'`<])(?:localhost|\d{1,3}(?:\.\d{1,3}){3}|(?:[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?\.)+[a-z]{2,63})(?::\d{1,5})?(?:[/?#][^\s]*)?)/i;
+      var g = t(37897),
+        v = t(57157),
+        N = t(45941),
+        U = t(30184),
+        x = t(86891),
+        y = t(12521);
+      let G = /(?:\b[a-z][a-z\d+.-]*:\/\/|\b(?:javascript|data|vbscript|file):|(?:^|[\s([{"'`<])(?:\/\/|www\.)[^\s]+|(?:^|[\s([{"'`<])(?:localhost|\d{1,3}(?:\.\d{1,3}){3}|(?:[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?\.)+[a-z]{2,63})(?::\d{1,5})?(?:[/?#][^\s]*)?)/i;
 
-      function w(e) {
+      function k(e) {
         let a = e.normalize("NFKC").replace(/[\u200B-\u200D\uFEFF]/g, "");
-        return j.test(a)
+        return G.test(a)
       }
 
-      function M({
+      function C({
         social: e,
         id: a,
         socialMode: t,
-        socialsConfig: s,
-        setSocials: f,
-        setIsModalOpened: u,
-        previousIcon: b
+        socialsConfig: c,
+        setSocials: d,
+        setIsModalOpened: f,
+        previousIcon: u
       }) {
-        let h = (0, G.kj)(),
-          p = (0, r.vp)(e, h),
-          _ = s.find(t => t.social === e && t.id === a),
-          [S, g] = (0, c.useState)(() => _ ? _.value : ""),
-          [N, j] = (0, c.useState)(),
-          [M, A] = (0, c.useState)(!1),
-          [E, I] = (0, c.useState)(b),
-          [L, B] = (0, c.useState)(t ?? "link"),
-          [F, R] = (0, c.useState)(_?.glow_color || "#a3a3a3"),
-          T = !!E,
-          $ = "custom_url" !== e ? S.replace("https://" + r.Uy[e], "") : S.replace("https://", "");
-        async function O(t) {
-          if ("text" === L && w($)) return void d.oR.error(h("dashboard.links.errors.text_mode_url"));
-          let o = "custom_url" === e && T ? F : "",
-            c = await m(e, $, a, L, f, A, N || E, o);
-          t.target.style.pointerEvents = "none", c ? (d.oR.success(h("dashboard.links.social_edit.save_success")), u(!1)) : t.target.style.pointerEvents = "all"
-        }
-        let D = async e => {
-          var a;
-          let t;
-          e.target.disabled = !0;
-          let o = e.target.files?.[0];
-          if (!o) return;
-          let c = y.nB.icon,
-            s = W(o.name).toLowerCase();
-          if (!c.includes(s)) {
-            d.oR.error(h("dashboard.links.social_edit.invalid_file")), e.target.disabled = !1, e.target.value = "";
-            return
-          }
-          try {
-            let e = await v(o);
-            R(e)
-          } catch (e) {
-            R("#a3a3a3")
-          }
-          j(o), a = o, (t = new FileReader).onload = function(e) {
-            I(e.target.result)
-          }, t.readAsDataURL(a)
-        };
+        let b = (0, x.kj)(),
+          h = (0, r.vp)(e, b),
+          p = c.find(t => t.social === e && t.id === a),
+          [_, m] = (0, i.useState)(() => p ? p.value : ""),
+          [G, j] = (0, i.useState)(),
+          [w, M] = (0, i.useState)(!1),
+          [I, E] = (0, i.useState)(u),
+          [T, A] = (0, i.useState)(t ?? "link"),
+          [L, B] = (0, i.useState)(p?.glow_color || "#a3a3a3"),
+          D = !!I,
+          R = "custom_url" !== e ? _.replace("https://" + r.Uy[e], "") : _.replace("https://", "");
 
         function W(e) {
           return "." + e.substring(e.lastIndexOf(".") + 1)
         }
-        let P = e => {
-          B(e)
+        let F = e => {
+          A(e)
         };
         return (0, o.jsxs)(o.Fragment, {
           children: [(0, o.jsxs)("div", {
@@ -1148,150 +1193,155 @@
                 className: n().iconUploadWrapper,
                 children: [(0, o.jsx)("h1", {
                   className: n().uploaderHeadingText,
-                  children: h("dashboard.links.social_edit.icon.label")
+                  children: b("dashboard.links.social_edit.icon.label")
                 }), (0, o.jsx)("div", {
                   className: n().iconUpload,
-                  children: E ? (0, o.jsxs)(o.Fragment, {
+                  children: I ? (0, o.jsxs)(o.Fragment, {
                     children: [(0, o.jsxs)("div", {
                       className: n().fileBadge,
                       children: [(0, o.jsx)("span", {
-                        children: W(N && N.name ? N.name : E).toUpperCase()
+                        children: W(G && G.name ? G.name : I).toUpperCase()
                       }), (0, o.jsx)("span", {
                         onClick: function() {
-                          I(""), j(""), R("#a3a3a3")
+                          E(""), j(""), B("#a3a3a3")
                         },
-                        children: l.A.deleteFile
+                        children: s.A.deleteFile
                       })]
                     }), (0, o.jsx)("img", {
-                      src: E,
+                      src: I,
                       alt: "Icon",
                       className: n().uploadCardImage
                     })]
                   }) : (0, o.jsxs)(o.Fragment, {
                     children: [(0, o.jsxs)("div", {
                       className: n().uploadCardText,
-                      children: [l.A.image, (0, o.jsx)("h1", {
-                        children: h("dashboard.links.social_edit.icon.upload_prompt")
+                      children: [s.A.image, (0, o.jsx)("h1", {
+                        children: b("dashboard.links.social_edit.icon.upload_prompt")
                       })]
                     }), (0, o.jsx)("input", {
                       type: "file",
-                      accept: C.vJ.icon.map(e => e).join(", "),
+                      accept: y.vJ.icon.map(e => e).join(", "),
                       onChange: e => {
-                        D(e)
+                        (async e => {
+                          var a;
+                          let t;
+                          e.target.disabled = !0;
+                          let o = e.target.files?.[0];
+                          if (!o) return;
+                          let i = N.nB.icon,
+                            c = W(o.name).toLowerCase();
+                          if (!i.includes(c)) {
+                            l.oR.error(b("dashboard.links.social_edit.invalid_file")), e.target.disabled = !1, e.target.value = "";
+                            return
+                          }
+                          try {
+                            let e = await S(o);
+                            B(e)
+                          } catch (e) {
+                            B("#a3a3a3")
+                          }
+                          j(o), a = o, (t = new FileReader).onload = function(e) {
+                            E(e.target.result)
+                          }, t.readAsDataURL(a)
+                        })(e)
                       }
                     })]
                   })
                 })]
-              }), T && (0, o.jsx)(k.A, {
-                featureName: h("dashboard.links.social_edit.icon_glow.label"),
-                onChangeFunction: R,
-                value: F,
-                placeholder: h("dashboard.links.social_edit.icon_glow.placeholder")
+              }), D && (0, o.jsx)(U.A, {
+                featureName: b("dashboard.links.social_edit.icon_glow.label"),
+                onChangeFunction: B,
+                value: L,
+                placeholder: b("dashboard.links.social_edit.icon_glow.placeholder")
               })]
             }), (0, o.jsxs)("div", {
               className: n().socialInputWrapper,
-              children: [!["ltc", "eth", "bitcoin", "monero", "solana", "xrp", "playstation"].includes(e) && (0, o.jsx)(x.A, {
-                featureName: h("dashboard.links.social_edit.mode.label"),
-                helpDescription: h("dashboard.links.social_edit.mode.description"),
+              children: [!["ltc", "eth", "bitcoin", "monero", "solana", "xrp", "playstation"].includes(e) && (0, o.jsx)(v.A, {
+                featureName: b("dashboard.links.social_edit.mode.label"),
+                helpDescription: b("dashboard.links.social_edit.mode.description"),
                 element: (0, o.jsxs)("div", {
                   className: n().socialModeSelection,
                   children: [(0, o.jsxs)("span", {
-                    className: `${n().socialModeSelectionButton} ${"link"===L&&n().active}`,
-                    onClick: () => P("link"),
-                    children: [l.A.link, " ", h("dashboard.links.social_edit.mode.link_option")]
+                    className: `${n().socialModeSelectionButton} ${"link"===T&&n().active}`,
+                    onClick: () => F("link"),
+                    children: [s.A.link, " ", b("dashboard.links.social_edit.mode.link_option")]
                   }), (0, o.jsxs)("span", {
-                    className: `${n().socialModeSelectionButton} ${"text"===L&&n().active}`,
-                    onClick: () => P("text"),
-                    children: [l.A.text, " ", h("dashboard.links.social_edit.mode.text_option")]
+                    className: `${n().socialModeSelectionButton} ${"text"===T&&n().active}`,
+                    onClick: () => F("text"),
+                    children: [s.A.text, " ", b("dashboard.links.social_edit.mode.text_option")]
                   })]
                 })
-              }), "link" === L ? (0, o.jsx)(U.A, {
+              }), "link" === T ? (0, o.jsx)(g.A, {
                 onChangeFunction: e => {
-                  g(e.target.value)
+                  m(e.target.value)
                 },
-                value: $,
-                placeholder: p,
+                value: R,
+                placeholder: h,
                 prefix: r.Uy[e],
                 prefixLength: r.Fb[e],
-                icon: l.A["custom_url" === e ? "customUrl" : e]
-              }) : (0, o.jsx)(U.A, {
+                icon: s.A["custom_url" === e ? "customUrl" : e]
+              }) : (0, o.jsx)(g.A, {
                 onChangeFunction: e => {
-                  g(e.target.value)
+                  m(e.target.value)
                 },
-                value: $,
-                placeholder: p,
-                icon: l.A["custom_url" === e ? "customUrl" : e]
+                value: R,
+                placeholder: h,
+                icon: s.A["custom_url" === e ? "customUrl" : e]
               })]
             })]
           }), (0, o.jsxs)("div", {
             className: n().socialSaveButtonWrapper,
             children: [(0, o.jsxs)("span", {
               className: n().socialSaveButton,
-              onClick: O,
-              children: [M && l.A.loading, " ", h("dashboard.links.social_edit.save_button")]
+              onClick: async function(t) {
+                if ("text" === T && k(R)) return void l.oR.error(b("dashboard.links.errors.text_mode_url"));
+                let o = "custom_url" === e && D ? L : "",
+                  i = await async function(e, a, t, o, i, c, n, s = "") {
+                    let r = new FormData;
+                    c(!0), r.append("social", e), r.append("value", a), r.append("id", t), r.append("mode", o), r.append("icon", n), s && r.append("glow_color", s);
+                    let d = await fetch("https://guns.lol/api/dashboard/links/edit", {
+                        method: "POST",
+                        body: r
+                      }),
+                      f = await d.json();
+                    return d.ok ? (i(f.socials), setTimeout(function() {
+                      c(!1)
+                    }, 500), !0) : (l.oR.error(f.error), console.error(f.error), setTimeout(function() {
+                      c(!1)
+                    }, 500), null)
+                  }(e, R, a, T, d, M, G || I, o);
+                t.target.style.pointerEvents = "none", i ? (l.oR.success(b("dashboard.links.social_edit.save_success")), f(!1)) : t.target.style.pointerEvents = "all"
+              },
+              children: [w && s.A.loading, " ", b("dashboard.links.social_edit.save_button")]
             }), (0, o.jsx)("a", {
               href: "https://help.guns.lol/getting-started/adding-links",
               target: "_blank",
-              children: h("dashboard.links.social_edit.help_link")
+              children: b("dashboard.links.social_edit.help_link")
             })]
           })]
         })
       }
 
-      function A({
+      function j({
         social: e,
         setSocials: a,
         setIsModalOpened: t
       }) {
-        let s = (0, G.kj)(),
-          f = (0, r.vp)(e, s),
-          [u, b] = (0, c.useState)(""),
-          [h, p] = (0, c.useState)(),
-          [_, m] = (0, c.useState)(""),
-          [S, g] = (0, c.useState)(!1),
-          [j, M] = (0, c.useState)(!1),
-          [A, E] = (0, c.useState)("link"),
-          [I, L] = (0, c.useState)("#a3a3a3");
-        async function B(o) {
-          if (!j) {
-            if ("text" === A && w(u)) return void d.oR.error(s("dashboard.links.errors.text_mode_url"));
-            M(!0), o.target.style.pointerEvents = "none";
-            try {
-              let o = "custom_url" === e && _ ? I : "";
-              await N(e, u, a, A, h, g, o) && t(!1)
-            } finally {
-              o.target.style.pointerEvents = "all", M(!1)
-            }
-          }
-        }
-        let F = async e => {
-          var a;
-          let t;
-          e.target.disabled = !0;
-          let o = e.target.files?.[0];
-          if (!o) return;
-          let c = y.nB.icon,
-            n = R(o.name).toLowerCase();
-          if (!c.includes(n)) {
-            d.oR.error(s("dashboard.links.social_add.invalid_file")), e.target.disabled = !1, e.target.value = "";
-            return
-          }
-          try {
-            let e = await v(o);
-            L(e)
-          } catch (e) {
-            L("#a3a3a3")
-          }
-          p(o), a = o, (t = new FileReader).onload = function(e) {
-            m(e.target.result)
-          }, t.readAsDataURL(a)
-        };
+        let c = (0, x.kj)(),
+          d = (0, r.vp)(e, c),
+          [f, u] = (0, i.useState)(""),
+          [b, h] = (0, i.useState)(),
+          [p, _] = (0, i.useState)(""),
+          [m, G] = (0, i.useState)(!1),
+          [C, w] = (0, i.useState)(!1),
+          [M, I] = (0, i.useState)("link"),
+          [E, T] = (0, i.useState)("#a3a3a3");
 
-        function R(e) {
+        function A(e) {
           return "." + e.substring(e.lastIndexOf(".") + 1)
         }
-        let T = e => {
-          E(e)
+        let L = e => {
+          I(e)
         };
         return (0, o.jsxs)(o.Fragment, {
           children: [(0, o.jsxs)("div", {
@@ -1301,170 +1351,214 @@
                 className: n().iconUploadWrapper,
                 children: [(0, o.jsx)("h1", {
                   className: n().uploaderHeadingText,
-                  children: s("dashboard.links.social_add.icon.label")
+                  children: c("dashboard.links.social_add.icon.label")
                 }), (0, o.jsx)("div", {
                   className: n().iconUpload,
-                  children: "" === _ ? (0, o.jsxs)(o.Fragment, {
+                  children: "" === p ? (0, o.jsxs)(o.Fragment, {
                     children: [(0, o.jsxs)("div", {
                       className: n().uploadCardText,
-                      children: [l.A.image, (0, o.jsx)("h1", {
-                        children: s("dashboard.links.social_add.icon.upload_prompt")
+                      children: [s.A.image, (0, o.jsx)("h1", {
+                        children: c("dashboard.links.social_add.icon.upload_prompt")
                       })]
                     }), (0, o.jsx)("input", {
                       type: "file",
-                      accept: C.vJ.icon.map(e => e).join(", "),
+                      accept: y.vJ.icon.map(e => e).join(", "),
                       onChange: e => {
-                        F(e)
+                        (async e => {
+                          var a;
+                          let t;
+                          e.target.disabled = !0;
+                          let o = e.target.files?.[0];
+                          if (!o) return;
+                          let i = N.nB.icon,
+                            n = A(o.name).toLowerCase();
+                          if (!i.includes(n)) {
+                            l.oR.error(c("dashboard.links.social_add.invalid_file")), e.target.disabled = !1, e.target.value = "";
+                            return
+                          }
+                          try {
+                            let e = await S(o);
+                            T(e)
+                          } catch (e) {
+                            T("#a3a3a3")
+                          }
+                          h(o), a = o, (t = new FileReader).onload = function(e) {
+                            _(e.target.result)
+                          }, t.readAsDataURL(a)
+                        })(e)
                       }
                     })]
                   }) : (0, o.jsxs)(o.Fragment, {
                     children: [(0, o.jsxs)("div", {
                       className: n().fileBadge,
                       children: [(0, o.jsx)("span", {
-                        children: R(h.name).toUpperCase()
+                        children: A(b.name).toUpperCase()
                       }), (0, o.jsx)("span", {
                         onClick: function() {
-                          m(""), p(""), L("#a3a3a3")
+                          _(""), h(""), T("#a3a3a3")
                         },
-                        children: l.A.deleteFile
+                        children: s.A.deleteFile
                       })]
                     }), (0, o.jsx)("img", {
-                      src: _,
+                      src: p,
                       alt: "Icon",
                       className: n().uploadCardImage
                     })]
                   })
                 })]
-              }), !!_ && (0, o.jsx)(k.A, {
-                featureName: s("dashboard.links.social_add.icon_glow.label"),
-                onChangeFunction: L,
-                value: I,
-                placeholder: s("dashboard.links.social_add.icon_glow.placeholder")
+              }), !!p && (0, o.jsx)(U.A, {
+                featureName: c("dashboard.links.social_add.icon_glow.label"),
+                onChangeFunction: T,
+                value: E,
+                placeholder: c("dashboard.links.social_add.icon_glow.placeholder")
               })]
             }), (0, o.jsxs)("div", {
               className: n().socialInputWrapper,
-              children: [!["ltc", "eth", "bitcoin", "monero", "solana", "xrp", "playstation"].includes(e) && (0, o.jsx)(x.A, {
-                featureName: s("dashboard.links.social_add.mode.label"),
-                helpDescription: s("dashboard.links.social_add.mode.description"),
+              children: [!["ltc", "eth", "bitcoin", "monero", "solana", "xrp", "playstation"].includes(e) && (0, o.jsx)(v.A, {
+                featureName: c("dashboard.links.social_add.mode.label"),
+                helpDescription: c("dashboard.links.social_add.mode.description"),
                 element: (0, o.jsxs)("div", {
                   className: n().socialModeSelection,
                   children: [(0, o.jsxs)("span", {
-                    className: `${n().socialModeSelectionButton} ${"link"===A&&n().active}`,
-                    onClick: () => T("link"),
-                    children: [l.A.link, " ", s("dashboard.links.social_add.mode.link_option")]
+                    className: `${n().socialModeSelectionButton} ${"link"===M&&n().active}`,
+                    onClick: () => L("link"),
+                    children: [s.A.link, " ", c("dashboard.links.social_add.mode.link_option")]
                   }), (0, o.jsxs)("span", {
-                    className: `${n().socialModeSelectionButton} ${"text"===A&&n().active}`,
-                    onClick: () => T("text"),
-                    children: [l.A.text, " ", s("dashboard.links.social_add.mode.text_option")]
+                    className: `${n().socialModeSelectionButton} ${"text"===M&&n().active}`,
+                    onClick: () => L("text"),
+                    children: [s.A.text, " ", c("dashboard.links.social_add.mode.text_option")]
                   })]
                 })
-              }), "link" === A ? (0, o.jsx)(U.A, {
+              }), "link" === M ? (0, o.jsx)(g.A, {
                 onChangeFunction: e => {
-                  b(e.target.value)
+                  u(e.target.value)
                 },
-                value: u,
-                placeholder: f,
+                value: f,
+                placeholder: d,
                 prefix: r.Uy[e],
                 prefixLength: r.Fb[e],
-                icon: l.A["custom_url" === e ? "customUrl" : e]
-              }) : (0, o.jsx)(U.A, {
+                icon: s.A["custom_url" === e ? "customUrl" : e]
+              }) : (0, o.jsx)(g.A, {
                 onChangeFunction: e => {
-                  b(e.target.value)
+                  u(e.target.value)
                 },
-                value: u,
-                placeholder: f,
-                icon: l.A["custom_url" === e ? "customUrl" : e]
+                value: f,
+                placeholder: d,
+                icon: s.A["custom_url" === e ? "customUrl" : e]
               })]
             })]
           }), (0, o.jsxs)("div", {
             className: n().socialSaveButtonWrapper,
             children: [(0, o.jsxs)("span", {
               className: n().socialSaveButton,
-              onClick: B,
-              children: [S && l.A.loading, " ", s("dashboard.links.social_add.save_button")]
+              onClick: async function(o) {
+                if (!C) {
+                  if ("text" === M && k(f)) return void l.oR.error(c("dashboard.links.errors.text_mode_url"));
+                  w(!0), o.target.style.pointerEvents = "none";
+                  try {
+                    let o = "custom_url" === e && p ? E : "";
+                    await async function(e, a, t, o, i, c, n = "") {
+                      let s = new FormData;
+                      c(!0), s.append("social", e), s.append("value", a), s.append("mode", o), n && s.append("glow_color", n), i && s.append("icon", i);
+                      let r = await fetch("https://guns.lol/api/dashboard/links/add", {
+                          method: "POST",
+                          body: s
+                        }),
+                        d = await r.json();
+                      return r.ok ? (t(d.socials), setTimeout(function() {
+                        c(!1)
+                      }, 500), !0) : (l.oR.error(d.error), console.error(d.error), setTimeout(function() {
+                        c(!1)
+                      }, 500), null)
+                    }(e, f, a, M, b, G, o) && t(!1)
+                  } finally {
+                    o.target.style.pointerEvents = "all", w(!1)
+                  }
+                }
+              },
+              children: [m && s.A.loading, " ", c("dashboard.links.social_add.save_button")]
             }), (0, o.jsx)("a", {
               href: "https://help.guns.lol/getting-started/adding-links",
               target: "_blank",
-              children: s("dashboard.links.social_add.help_link")
+              children: c("dashboard.links.social_add.help_link")
             })]
           })]
         })
       }
-      var E = t(44923),
-        I = t(87256),
-        L = t(39768);
+      var w = t(44923),
+        M = t(87256),
+        I = t(39768);
 
-      function B({
+      function E({
         socials: e,
         setSocials: a,
         setCurrentModal: t,
-        setIsModalOpened: s
+        setIsModalOpened: c
       }) {
-        let l = (0, G.kj)(),
-          [r, f] = (0, c.useState)(e),
-          [u, b] = (0, c.useState)(null),
-          [h, p] = (0, c.useState)(!1);
-        (0, c.useEffect)(() => {
-          p(!0)
-        }, []), (0, c.useEffect)(() => {
-          f(e)
+        let s = (0, x.kj)(),
+          [r, d] = (0, i.useState)(e),
+          [f, u] = (0, i.useState)(null),
+          [b, h] = (0, i.useState)(!1);
+        (0, i.useEffect)(() => {
+          h(!0)
+        }, []), (0, i.useEffect)(() => {
+          d(e)
         }, [e]);
-        let _ = (0, E.FR)((0, E.MS)(E.AN, {
-            activationConstraint: {
-              distance: 10
-            }
-          })),
-          m = async e => {
-            b(null);
+        let p = (0, w.FR)((0, w.MS)(w.AN, {
+          activationConstraint: {
+            distance: 10
+          }
+        }));
+        return b ? (0, o.jsxs)(w.Mp, {
+          sensors: p,
+          collisionDetection: w.fp,
+          onDragStart: e => {
+            let {
+              active: a
+            } = e, t = r.find(e => e.id === a.id);
+            t && u(t)
+          },
+          onDragEnd: async e => {
+            u(null);
             let {
               active: t,
               over: o
             } = e;
             if (!o || t.id === o.id) return;
-            let c = r.findIndex(e => e.id === t.id),
-              s = r.findIndex(e => e.id === o.id);
-            if (-1 === c || -1 === s || s === c) return;
-            let n = (0, I.VE)(r, c, s),
-              u = n.map(e => ({
+            let i = r.findIndex(e => e.id === t.id),
+              c = r.findIndex(e => e.id === o.id);
+            if (-1 === i || -1 === c || c === i) return;
+            let n = (0, M.VE)(r, i, c),
+              f = n.map(e => ({
                 id: e.id
               }));
-            f(n), a(n), (await fetch("https://guns.lol/api/dashboard/links/order", {
+            d(n), a(n), (await fetch("https://guns.lol/api/dashboard/links/order", {
               method: "POST",
               headers: {
                 "Content-Type": "application/json"
               },
               body: JSON.stringify({
-                newOrder: u
+                newOrder: f
               })
-            })).ok || d.oR.error(l("dashboard.links.badge_list.errors.socials_order"))
-          };
-        return h ? (0, o.jsxs)(E.Mp, {
-          sensors: _,
-          collisionDetection: E.fp,
-          onDragStart: e => {
-            let {
-              active: a
-            } = e, t = r.find(e => e.id === a.id);
-            t && b(t)
+            })).ok || l.oR.error(s("dashboard.links.badge_list.errors.socials_order"))
           },
-          onDragEnd: m,
-          children: [(0, o.jsx)(I.gB, {
+          children: [(0, o.jsx)(M.gB, {
             items: r.map(e => e.id),
-            strategy: I.vl,
+            strategy: M.vl,
             children: (0, o.jsx)("div", {
               className: n().displaySocials,
               "data-vaul-no-drag": !0,
-              children: r.map(e => (0, o.jsx)(F, {
+              children: r.map(e => (0, o.jsx)(T, {
                 item: e,
-                setIsModalOpened: s,
+                setIsModalOpened: c,
                 setCurrentModal: t,
                 setSocials: a
               }, e.id))
             })
-          }), (0, o.jsx)(E.Hd, {
-            children: u && (0, o.jsx)(F, {
-              item: u,
-              setIsModalOpened: s,
+          }), (0, o.jsx)(w.Hd, {
+            children: f && (0, o.jsx)(T, {
+              item: f,
+              setIsModalOpened: c,
               setCurrentModal: t,
               setSocials: a
             })
@@ -1472,45 +1566,41 @@
         }) : null
       }
 
-      function F({
+      function T({
         item: e,
         setIsModalOpened: a,
         setCurrentModal: t,
-        setSocials: c
+        setSocials: i
       }) {
-        let s = (0, G.kj)(),
+        let c = (0, x.kj)(),
           {
-            attributes: f,
-            listeners: u,
-            setNodeRef: b,
-            transform: h,
-            transition: p,
-            isDragging: _
-          } = (0, I.gl)({
+            attributes: d,
+            listeners: f,
+            setNodeRef: u,
+            transform: b,
+            transition: h,
+            isDragging: p
+          } = (0, M.gl)({
             id: e.id,
             animateLayoutChanges: () => !1
           }),
-          m = {
-            transform: L.Ks.Transform.toString(h),
-            transition: p,
-            opacity: +!_
+          _ = {
+            transform: I.Ks.Transform.toString(b),
+            transition: h,
+            opacity: +!p
           },
-          N = !0 === e.hidden,
-          v = async () => {
-            let a = !N;
-            await g(e.id, a, c) ? d.oR.success(a ? s("dashboard.links.visibility.hide_success") : s("dashboard.links.visibility.show_success")) : d.oR.error(s("dashboard.links.visibility.toggle_error"))
-          };
+          m = !0 === e.hidden;
         return (0, o.jsxs)("div", {
-          ref: b,
-          style: m,
+          ref: u,
+          style: _,
           className: n().socialContainer,
           children: [(0, o.jsx)("div", {
             className: n().dragHandleContainer,
+            ...d,
             ...f,
-            ...u,
-            children: l.A.dragHandle
+            children: s.A.dragHandle
           }), (0, o.jsxs)("div", {
-            className: `${n().socialCard} ${N?n().socialCardHidden:""}`,
+            className: `${n().socialCard} ${m?n().socialCardHidden:""}`,
             children: [(0, o.jsxs)("div", {
               className: n().buttonDiv,
               children: [(0, o.jsx)("span", {
@@ -1525,43 +1615,70 @@
                     mode: e.mode
                   })
                 },
-                children: l.A.editButton
+                children: s.A.editButton
               }), (0, o.jsx)("span", {
                 className: n().visibilityButton,
-                onClick: v,
-                children: N ? l.A.eyeOff : l.A.eye
+                onClick: async () => {
+                  let a = !m;
+                  await async function(e, a, t) {
+                    let o = await fetch("https://guns.lol/api/dashboard/links/visibility", {
+                        method: "POST",
+                        headers: {
+                          "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                          id: e,
+                          hidden: a
+                        })
+                      }),
+                      i = await o.json();
+                    return o.ok ? (t(i.socials), !0) : (console.error(i.error), null)
+                  }(e.id, a, i) ? l.oR.success(a ? c("dashboard.links.visibility.hide_success") : c("dashboard.links.visibility.show_success")) : l.oR.error(c("dashboard.links.visibility.toggle_error"))
+                },
+                children: m ? s.A.eyeOff : s.A.eye
               }), (0, o.jsx)("span", {
                 className: n().deleteButton,
-                onClick: a => S(e.social, e.id, c, a),
-                children: l.A.deleteButton
+                onClick: a => (async function(e, a, t, o) {
+                  let i = await fetch("https://guns.lol/api/dashboard/links/delete", {
+                    method: "POST",
+                    body: JSON.stringify({
+                      social: e,
+                      id: a
+                    })
+                  });
+                  o.target.style.pointerEvents = "none";
+                  let c = await i.json();
+                  return i.ok ? (t(c.socials), !0) : (l.oR.error(c.error), console.error(c.error), o.target.style.pointerEvents = "all", null)
+                })(e.social, e.id, i, a),
+                children: s.A.deleteButton
               })]
             }), (0, o.jsx)("div", {
               className: n()[e.social.toLowerCase() + "Card"],
-              children: (0, o.jsx)(U.A, {
+              children: (0, o.jsx)(g.A, {
                 value: e.value.replace("https://", ""),
                 readOnly: !0,
                 featureName: r.V$[e.social],
-                icon: "custom_url" === e.social && e.icon ? e.icon : l.A["custom_url" === e.social ? "customUrl" : e.social],
+                icon: "custom_url" === e.social && e.icon ? e.icon : s.A["custom_url" === e.social ? "customUrl" : e.social],
                 isImageUrl: "custom_url" === e.social && e.icon
               })
             })]
           })]
         })
       }
-      var R = t(98241),
-        T = t.n(R),
-        $ = t(54834),
-        O = t(61778),
-        D = t(13782);
+      var A = t(98241),
+        L = t.n(A),
+        B = t(54834),
+        D = t(61778),
+        R = t(13782);
       let W = ({
         data: e
       }) => {
-        let a = (0, G.kj)(),
+        let a = (0, x.kj)(),
           t = e.config,
-          s = ["link", "changeOrder", "ltc", "eth", "deleteButton", "editButton", "empty", "moneroMonochrome", "image", "deleteFile", "loading", "dragHandle", "text", "eye", "eyeOff"],
-          [f, u] = (0, c.useState)(t.socials),
-          [b, h] = (0, c.useState)(!1),
-          [p, _] = (0, c.useState)({
+          c = ["link", "changeOrder", "ltc", "eth", "deleteButton", "editButton", "empty", "moneroMonochrome", "image", "deleteFile", "loading", "dragHandle", "text", "eye", "eyeOff"],
+          [d, f] = (0, i.useState)(t.socials),
+          [u, b] = (0, i.useState)(!1),
+          [h, p] = (0, i.useState)({
             modify: !1,
             social: "",
             id: "",
@@ -1569,23 +1686,23 @@
             category: "",
             mode: ""
           }),
-          m = "edit" === p.category ? a("dashboard.links.modals.edit_title", {
-            social: S(p.social) || ""
-          }) : "social" === p.category ? a("dashboard.links.modals.add_title", {
-            social: S(p.social) || ""
+          _ = "edit" === h.category ? a("dashboard.links.modals.edit_title", {
+            social: m(h.social) || ""
+          }) : "social" === h.category ? a("dashboard.links.modals.add_title", {
+            social: m(h.social) || ""
           }) : "";
 
-        function S(e) {
+        function m(e) {
           return "custom_url" === e || "customUrl" === e ? a("dashboard.links.custom_url.label") : r.V$[e]
         }
         return (0, o.jsxs)(o.Fragment, {
-          children: [(0, o.jsx)(d.l$, {
+          children: [(0, o.jsx)(l.l$, {
             richColors: !0,
             position: "top-center",
             theme: "dark",
-            className: T().toasterStyles,
+            className: L().toasterStyles,
             icons: {
-              success: $.A.successToast
+              success: B.A.successToast
             },
             visibleToasts: 2
           }), (0, o.jsxs)("div", {
@@ -1593,18 +1710,18 @@
             children: [(0, o.jsxs)("div", {
               className: n().socialSelectionDescription,
               children: [(0, o.jsxs)("h1", {
-                children: [l.A.link, " ", a("dashboard.links.selection.title")]
+                children: [s.A.link, " ", a("dashboard.links.selection.title")]
               }), (0, o.jsx)("h3", {
                 children: a("dashboard.links.selection.subtitle")
               })]
             }), (0, o.jsx)("div", {
               className: n().socialSelectionContainer,
-              children: Object.entries(l.A).map(([e, t], c) => !s.includes(e) && (0, o.jsx)(O.A, {
-                content: S(e),
+              children: Object.entries(s.A).map(([e, t], i) => !c.includes(e) && (0, o.jsx)(D.A, {
+                content: m(e),
                 children: (0, o.jsx)("div", {
                   onClick: () => {
                     var a;
-                    h(!0), _({
+                    b(!0), p({
                       modify: !0,
                       social: "customUrl" === (a = e) ? "custom_url" : "litecoin" === a ? "ltc" : "ethereum" === a ? "eth" : a,
                       category: "social"
@@ -1622,35 +1739,35 @@
                       })]
                     })]
                   }) : t
-                }, c)
-              }, c))
+                }, i)
+              }, i))
             })]
-          }), (0, o.jsx)(D.A, {
-            opened: b,
-            onClose: () => h(!1),
-            title: m,
+          }), (0, o.jsx)(R.A, {
+            opened: u,
+            onClose: () => b(!1),
+            title: _,
             centered: !0,
             size: "430px",
-            children: "edit" === p.category ? (0, o.jsx)(M, {
-              social: p.social,
-              id: p.id,
-              socialMode: p.mode,
-              previousIcon: p.icon,
-              socialsConfig: f,
-              setSocials: u,
-              setIsModalOpened: h
-            }) : "social" === p.category && (0, o.jsx)(A, {
-              social: p.social,
-              setSocials: u,
-              setIsModalOpened: h
+            children: "edit" === h.category ? (0, o.jsx)(C, {
+              social: h.social,
+              id: h.id,
+              socialMode: h.mode,
+              previousIcon: h.icon,
+              socialsConfig: d,
+              setSocials: f,
+              setIsModalOpened: b
+            }) : "social" === h.category && (0, o.jsx)(j, {
+              social: h.social,
+              setSocials: f,
+              setIsModalOpened: b
             })
           }), (0, o.jsx)("div", {
             className: n().displaySocialsWrapper,
-            children: (0, o.jsx)(B, {
-              socials: f,
-              setSocials: u,
-              setCurrentModal: _,
-              setIsModalOpened: h
+            children: (0, o.jsx)(E, {
+              socials: d,
+              setSocials: f,
+              setCurrentModal: p,
+              setIsModalOpened: b
             })
           })]
         })

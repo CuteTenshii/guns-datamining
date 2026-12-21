@@ -62,6 +62,7 @@
 }
 
 .GUNS__46-8dde1872-21d811f6-4ec068e0 {
+  position: relative;
   text-shadow: var(--colorUsernameGlow);
   width: fit-content;
   background-image: var(--usernameEffects)
@@ -195,6 +196,31 @@
   margin-top: 25px;
   display: flex;
   justify-content: center
+}
+
+.GUNS__46-8dde1872-21d811f6-4ec068e0:after {
+  content: var(--usernamePrism, none);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #ff5f6d, #ffc371, #fff17a, #7bffb2, #6fd3ff, #b18cff, #ff7ad9, #ff5f6d);
+  background-size: 200% 100%;
+  -webkit-mask-image: var(--usernameEffects);
+  mask-image: var(--usernameEffects);
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  filter: brightness(1.25) saturate(1.5);
+  animation: GUNS__fd-3bb876ff-11cd2b9b-cecd314d 3s linear infinite
+}
+
+@keyframes GUNS__fd-3bb876ff-11cd2b9b-cecd314d {
+  0% {
+    background-position: 0 0
+  }
+
+  to {
+    background-position: 200% 0
+  }
 }
 
 .GUNS__7b-ad72801c-d3bb8b46-0894ec4e {
@@ -332,7 +358,7 @@
   position: relative;
   width: 172px;
   height: 172px;
-  border-radius: var(--containerRadius);
+  border-radius: var(--portfolioAvatarRadius, 20px);
   border: var(--containerBorder);
   background-color: var(--containerColor);
   background-image: var(--containerGradient);
@@ -567,7 +593,7 @@
 }
 
 .GUNS__07-9f3b6c9b-13597119-0404b65e[data-hero-style=centered] .GUNS__60-f6e4b357-041933b3-bab21af8 {
-  border-radius: 50%;
+  border-radius: var(--portfolioAvatarRadius, 20px);
   width: 180px;
   height: 180px;
   box-shadow: 0 0 0 5px rgba(255, 255, 255, .07), 0 0 0 10px rgba(255, 255, 255, .03), 0 28px 72px rgba(0, 0, 0, .44)
@@ -677,6 +703,7 @@
 }
 
 .GUNS__f3-8b06883e-d025a27a-52567259 {
+  position: relative;
   background-image: var(--usernameEffects) !important;
   background-repeat: repeat;
   background-size: auto
@@ -782,8 +809,8 @@
   max-width: 100%
 }
 
-.GUNS__42-fc4a8ecb-0134cd8f-16509107 [class*=discordPresenceContainer],
 .GUNS__42-fc4a8ecb-0134cd8f-16509107 [class*=secondTab],
+.GUNS__42-fc4a8ecb-0134cd8f-16509107 [data-widget=discord-presence],
 .GUNS__42-fc4a8ecb-0134cd8f-16509107>:not(style) {
   margin: 0 !important;
   padding: 0 !important;
@@ -800,13 +827,19 @@
   -webkit-backdrop-filter: none !important
 }
 
-.GUNS__42-fc4a8ecb-0134cd8f-16509107 [class*=discordUserInformation] {
+.GUNS__42-fc4a8ecb-0134cd8f-16509107 [data-discord-presence-content] {
   padding: 0 !important;
   width: 100%
 }
 
-.GUNS__42-fc4a8ecb-0134cd8f-16509107 [class*=discordPresenceContainer] {
-  justify-content: center
+.GUNS__78-fd8143c6-c7385e6f-9b42faf4:has([data-widget=discord-presence]) {
+  padding: 0
+}
+
+.GUNS__42-fc4a8ecb-0134cd8f-16509107 [data-widget=discord-presence] {
+  justify-content: center;
+  padding: 14px 16px !important;
+  min-height: 84px
 }
 
 .GUNS__42-fc4a8ecb-0134cd8f-16509107 [class*=secondTab] {
@@ -1657,11 +1690,14 @@
     left: 15px;
     transform: none;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 6px;
-    white-space: nowrap
+    white-space: nowrap;
+    right: 15px;
+    row-gap: 8px
   }
 
+  .GUNS__80-0548c188-291fbd6c-893b8c53,
   .GUNS__91-10a31676-9447bfb7-f8a8c061 {
     display: none
   }
@@ -1724,30 +1760,32 @@
   }
 }
 
-@media (prefers-reduced-motion:reduce) {
+.GUNS__b3-74c49b7a-d1105ac5-3026f2d8 {
+  font-size: 16px;
+  margin-left: 0
+}
 
-  .GUNS__12-ec678af2-524b7369-2844fe5a,
-  .GUNS__1c-b0f698f7-d1505db6-7276de7d span,
-  .GUNS__a7-42c2b4ef-18d7dfdb-651f60fe,
-  .GUNS__a7-42c2b4ef-18d7dfdb-651f60fe [data-reveal-part],
-  .GUNS__f6-cca90b98-a68f3cbd-f663cc91 {
-    transition: none;
-    animation: none
+.GUNS__f3-8b06883e-d025a27a-52567259:after {
+  content: var(--usernamePrism, none);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #ff5f6d, #ffc371, #fff17a, #7bffb2, #6fd3ff, #b18cff, #ff7ad9, #ff5f6d);
+  background-size: 200% 100%;
+  -webkit-mask-image: var(--usernameEffects);
+  mask-image: var(--usernameEffects);
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  filter: brightness(1.25) saturate(1.5);
+  animation: GUNS__df-9d6b8ab2-c8b8c61e-56249fe4 3s linear infinite
+}
+
+@keyframes GUNS__df-9d6b8ab2-c8b8c61e-56249fe4 {
+  0% {
+    background-position: 0 0
   }
 
-  .GUNS__a7-42c2b4ef-18d7dfdb-651f60fe [data-reveal-part] {
-    opacity: 1 !important;
-    transform: none !important;
-    pointer-events: auto !important;
-    will-change: auto !important
-  }
-
-  .GUNS__70-7cf7bb9a-2028ce23-c344e5f1[data-collapsible=true] {
-    transition: none
-  }
-
-  .GUNS__70-7cf7bb9a-2028ce23-c344e5f1[data-toggle-active=true],
-  .GUNS__d4-ecbd9d49-57ea7dd5-76739d2f[data-toggle-active=true] {
-    animation: none
+  to {
+    background-position: 200% 0
   }
 }

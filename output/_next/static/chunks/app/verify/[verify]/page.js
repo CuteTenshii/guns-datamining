@@ -40,20 +40,20 @@
         href: e,
         asTag: t,
         locale: r,
-        children: a,
-        ...n
+        children: n,
+        ...c
       }) {
-        let c = r || (0, s.useLang)();
+        let o = r || (0, s.useLang)();
         if (e.startsWith("http://") || e.startsWith("https://") || e.startsWith("mailto:") || e.startsWith("tel:")) return (0, i.jsx)("a", {
           href: e,
-          ...n,
-          children: a
+          ...c,
+          children: n
         });
-        let o = "en" == c ? `${e.startsWith("/")?"":"/"}${e}` : `/${c}${e.startsWith("/")?"":"/"}${e}`;
+        let h = "en" == o ? `${e.startsWith("/")?"":"/"}${e}` : `/${o}${e.startsWith("/")?"":"/"}${e}`;
         return (0, i.jsx)("a", {
-          href: o,
-          ...n,
-          children: a
+          href: h,
+          ...c,
+          children: n
         })
       }
     },
@@ -77,23 +77,7 @@
           [r, a] = (0, s.useState)(!1),
           d = (0, o.useParams)().verify,
           [l, f] = (0, s.useState)(!0),
-          [m, v] = (0, s.useState)(0),
-          x = async e => {
-            try {
-              e.target.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeDasharray="15" strokeDashoffset="15" strokeLinecap="round" strokeWidth="2" d="M12 3C16.9706 3 21 7.02944 21 12"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="15;0"></animate><animateTransform attributeName="transform" dur="1.5s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg>';
-              let t = await fetch("https://guns.lol/api/auth/verify", {
-                method: "POST",
-                body: JSON.stringify({
-                  token: d
-                })
-              });
-              t.ok ? a(!0) : (v(t.status), console.error("Verification error:", m), a(!1))
-            } finally {
-              f(!1), setTimeout(function() {
-                e.target.innerHTML = t
-              }, 600)
-            }
-          };
+          [m, v] = (0, s.useState)(0);
         return (0, i.jsx)(i.Fragment, {
           children: (0, i.jsx)("div", {
             className: n().inv,
@@ -108,7 +92,22 @@
                 }), (0, i.jsx)("div", {
                   className: n().containerButtons,
                   children: (0, i.jsx)("span", {
-                    onClick: x,
+                    onClick: async e => {
+                      try {
+                        e.target.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeDasharray="15" strokeDashoffset="15" strokeLinecap="round" strokeWidth="2" d="M12 3C16.9706 3 21 7.02944 21 12"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.3s" values="15;0"></animate><animateTransform attributeName="transform" dur="1.5s" repeatCount="indefinite" type="rotate" values="0 12 12;360 12 12"></animateTransform></path></svg>';
+                        let t = await fetch("https://guns.lol/api/auth/verify", {
+                          method: "POST",
+                          body: JSON.stringify({
+                            token: d
+                          })
+                        });
+                        t.ok ? a(!0) : (v(t.status), console.error("Verification error:", m), a(!1))
+                      } finally {
+                        f(!1), setTimeout(function() {
+                          e.target.innerHTML = t
+                        }, 600)
+                      }
+                    },
                     children: t
                   })
                 })]
@@ -180,6 +179,6 @@
     }
   },
   e => {
-    e.O(0, [379, 6891, 5886, 8441, 3794, 7358], () => e(e.s = 55993)), _N_E = e.O()
+    e.O(0, [1901, 6891, 5886, 8441, 3794, 7358], () => e(e.s = 55993)), _N_E = e.O()
   }
 ]);

@@ -1,22 +1,22 @@
 "use strict";
 (self.webpackChunk_N_E = self.webpackChunk_N_E || []).push([
   [4664], {
-    6926: (e, t, r) => {
-      let i, s, n;
-      r.d(t, {
-        AH: () => L,
+    6926: (e, t, i) => {
+      let r, s, n;
+      i.d(t, {
+        AH: () => N,
         Mj: () => M,
-        SP: () => j,
-        To: () => er,
-        Vu: () => el,
-        Xe: () => eo,
+        SP: () => Y,
+        To: () => J,
+        Vu: () => er,
+        Xe: () => es,
         bv: () => G,
-        hH: () => Y,
-        i: () => K,
+        hH: () => V,
+        i: () => W,
         oF: () => u,
-        s0: () => y
+        s0: () => x
       });
-      var a = r(97650),
+      var a = i(97650),
         l = class {
           constructor() {
             this.startTime = performance.now(), this.previousTime = 0, this.currentTime = 0, this._delta = 0, this._elapsed = 0, this._fixedDelta = 1e3 / 60, this.timescale = 1, this.useFixedDelta = !1, this._autoReset = !1
@@ -25,7 +25,7 @@
             return this._autoReset
           }
           set autoReset(e) {
-            "undefined" != typeof document && void 0 !== document.hidden && (e ? document.addEventListener("visibilitychange", this) : document.removeEventListener("visibilitychange", this), this._autoReset = e)
+            "u" > typeof document && void 0 !== document.hidden && (e ? document.addEventListener("visibilitychange", this) : document.removeEventListener("visibilitychange", this), this._autoReset = e)
           }
           get delta() {
             return .001 * this._delta
@@ -58,13 +58,13 @@
             this.autoReset = !1
           }
         },
-        o = (i = new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), s = new Float32Array([0, 0, 2, 0, 0, 2]), (n = new a.LoY).setAttribute("position", new a.THS(i, 3)), n.setAttribute("uv", new a.THS(s, 2)), n),
+        o = (r = new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), s = new Float32Array([0, 0, 2, 0, 0, 2]), (n = new a.LoY).setAttribute("position", new a.THS(r, 3)), n.setAttribute("uv", new a.THS(s, 2)), n),
         u = class e {
           static get fullscreenGeometry() {
             return o
           }
-          constructor(e = "Pass", t = new a.Z58, r = new a.qUd) {
-            this.name = e, this.renderer = null, this.scene = t, this.camera = r, this.screen = null, this.rtt = !0, this.needsSwap = !0, this.needsDepthTexture = !1, this.enabled = !0
+          constructor(e = "Pass", t = new a.Z58, i = new a.qUd) {
+            this.name = e, this.renderer = null, this.scene = t, this.camera = i, this.screen = null, this.rtt = !0, this.needsSwap = !0, this.needsDepthTexture = !1, this.enabled = !0
           }
           get renderToScreen() {
             return !this.rtt
@@ -90,8 +90,8 @@
             return null !== this.screen ? this.screen.material : null
           }
           set fullscreenMaterial(t) {
-            let r = this.screen;
-            null !== r ? r.material = t : ((r = new a.eaF(e.fullscreenGeometry, t)).frustumCulled = !1, null === this.scene && (this.scene = new a.Z58), this.scene.add(r), this.screen = r)
+            let i = this.screen;
+            null !== i ? i.material = t : ((i = new a.eaF(e.fullscreenGeometry, t)).frustumCulled = !1, null === this.scene && (this.scene = new a.Z58), this.scene.add(i), this.screen = i)
           }
           getFullscreenMaterial() {
             return this.fullscreenMaterial
@@ -103,15 +103,15 @@
             return null
           }
           setDepthTexture(e, t = a.Rkk) {}
-          render(e, t, r, i, s) {
+          render(e, t, i, r, s) {
             throw Error("Render method not implemented!")
           }
           setSize(e, t) {}
-          initialize(e, t, r) {}
+          initialize(e, t, i) {}
           dispose() {
             for (let t of Object.keys(this)) {
-              let r = this[t];
-              (r instanceof a.nWS || r instanceof a.imn || r instanceof a.gPd || r instanceof e) && this[t].dispose()
+              let i = this[t];
+              (i instanceof a.nWS || i instanceof a.imn || i instanceof a.gPd || i instanceof e) && this[t].dispose()
             }
             null !== this.fullscreenMaterial && this.fullscreenMaterial.dispose()
           }
@@ -120,7 +120,7 @@
           constructor() {
             super("ClearMaskPass", null, null), this.needsSwap = !1
           }
-          render(e, t, r, i, s) {
+          render(e, t, i, r, s) {
             let n = e.state.buffers.stencil;
             n.setLocked(!1), n.setTest(!1)
           }
@@ -226,7 +226,7 @@ gl_FragDepth=readDepth(vUv);
             this.uniforms.opacity.value = e
           }
         },
-        p = class extends u {
+        v = class extends u {
           constructor(e, t = !0) {
             super("CopyPass"), this.fullscreenMaterial = new f, this.needsSwap = !1, this.renderTarget = e, void 0 === e && (this.renderTarget = new a.nWS(1, 1, {
               minFilter: a.k6q,
@@ -250,23 +250,23 @@ gl_FragDepth=readDepth(vUv);
           setAutoResizeEnabled(e) {
             this.autoResize = e
           }
-          render(e, t, r, i, s) {
+          render(e, t, i, r, s) {
             this.fullscreenMaterial.inputBuffer = t.texture, e.setRenderTarget(this.renderToScreen ? null : this.renderTarget), e.render(this.scene, this.camera)
           }
           setSize(e, t) {
             this.autoResize && this.renderTarget.setSize(e, t)
           }
-          initialize(e, t, r) {
-            void 0 !== r && (this.renderTarget.texture.type = r, r !== a.OUM ? this.fullscreenMaterial.defines.FRAMEBUFFER_PRECISION_HIGH = "1" : null !== e && e.outputColorSpace === a.er$ && (this.renderTarget.texture.colorSpace = a.er$))
+          initialize(e, t, i) {
+            void 0 !== i && (this.renderTarget.texture.type = i, i !== a.OUM ? this.fullscreenMaterial.defines.FRAMEBUFFER_PRECISION_HIGH = "1" : null !== e && e.outputColorSpace === a.er$ && (this.renderTarget.texture.colorSpace = a.er$))
           }
         },
-        v = new a.Q1f,
+        p = new a.Q1f,
         m = class extends u {
-          constructor(e = !0, t = !0, r = !1) {
-            super("ClearPass", null, null), this.needsSwap = !1, this.color = e, this.depth = t, this.stencil = r, this.overrideClearColor = null, this.overrideClearAlpha = -1
+          constructor(e = !0, t = !0, i = !1) {
+            super("ClearPass", null, null), this.needsSwap = !1, this.color = e, this.depth = t, this.stencil = i, this.overrideClearColor = null, this.overrideClearAlpha = -1
           }
-          setClearFlags(e, t, r) {
-            this.color = e, this.depth = t, this.stencil = r
+          setClearFlags(e, t, i) {
+            this.color = e, this.depth = t, this.stencil = i
           }
           getOverrideClearColor() {
             return this.overrideClearColor
@@ -280,13 +280,13 @@ gl_FragDepth=readDepth(vUv);
           setOverrideClearAlpha(e) {
             this.overrideClearAlpha = e
           }
-          render(e, t, r, i, s) {
+          render(e, t, i, r, s) {
             let n = this.overrideClearColor,
               a = this.overrideClearAlpha,
               l = e.getClearAlpha(),
               o = null !== n,
               u = a >= 0;
-            o ? (e.getClearColor(v), e.setClearColor(n, u ? a : l)) : u && e.setClearAlpha(a), e.setRenderTarget(this.renderToScreen ? null : t), e.clear(this.color, this.depth, this.stencil), o ? e.setClearColor(v, l) : u && e.setClearAlpha(l)
+            o ? (e.getClearColor(p), e.setClearColor(n, u ? a : l)) : u && e.setClearAlpha(a), e.setRenderTarget(this.renderToScreen ? null : t), e.clear(this.color, this.depth, this.stencil), o ? e.setClearColor(p, l) : u && e.setClearAlpha(l)
           }
         },
         g = class extends u {
@@ -320,32 +320,32 @@ gl_FragDepth=readDepth(vUv);
           setInverted(e) {
             this.inverted = e
           }
-          render(e, t, r, i, s) {
+          render(e, t, i, r, s) {
             let n = e.getContext(),
               a = e.state.buffers,
               l = this.scene,
               o = this.camera,
               u = this.clearPass,
               h = +!this.inverted;
-            a.color.setMask(!1), a.depth.setMask(!1), a.color.setLocked(!0), a.depth.setLocked(!0), a.stencil.setTest(!0), a.stencil.setOp(n.REPLACE, n.REPLACE, n.REPLACE), a.stencil.setFunc(n.ALWAYS, h, 0xffffffff), a.stencil.setClear(1 - h), a.stencil.setLocked(!0), this.clearPass.enabled && (this.renderToScreen ? u.render(e, null) : (u.render(e, t), u.render(e, r))), this.renderToScreen ? e.setRenderTarget(null) : (e.setRenderTarget(t), e.render(l, o), e.setRenderTarget(r)), e.render(l, o), a.color.setLocked(!1), a.depth.setLocked(!1), a.stencil.setLocked(!1), a.stencil.setFunc(n.EQUAL, 1, 0xffffffff), a.stencil.setOp(n.KEEP, n.KEEP, n.KEEP), a.stencil.setLocked(!0)
+            a.color.setMask(!1), a.depth.setMask(!1), a.color.setLocked(!0), a.depth.setLocked(!0), a.stencil.setTest(!0), a.stencil.setOp(n.REPLACE, n.REPLACE, n.REPLACE), a.stencil.setFunc(n.ALWAYS, h, 0xffffffff), a.stencil.setClear(1 - h), a.stencil.setLocked(!0), this.clearPass.enabled && (this.renderToScreen ? u.render(e, null) : (u.render(e, t), u.render(e, i))), this.renderToScreen ? e.setRenderTarget(null) : (e.setRenderTarget(t), e.render(l, o), e.setRenderTarget(i)), e.render(l, o), a.color.setLocked(!1), a.depth.setLocked(!1), a.stencil.setLocked(!1), a.stencil.setFunc(n.EQUAL, 1, 0xffffffff), a.stencil.setOp(n.KEEP, n.KEEP, n.KEEP), a.stencil.setLocked(!0)
           }
         },
-        y = class {
+        x = class {
           constructor(e = null, {
             depthBuffer: t = !0,
-            stencilBuffer: r = !1,
-            multisampling: i = 0,
+            stencilBuffer: i = !1,
+            multisampling: r = 0,
             frameBufferType: s
           } = {}) {
-            this.renderer = null, this.inputBuffer = this.createBuffer(t, r, s, i), this.outputBuffer = this.inputBuffer.clone(), this.copyPass = new p, this.depthTexture = null, this.passes = [], this.timer = new l, this.autoRenderToScreen = !0, this.setRenderer(e)
+            this.renderer = null, this.inputBuffer = this.createBuffer(t, i, s, r), this.outputBuffer = this.inputBuffer.clone(), this.copyPass = new v, this.depthTexture = null, this.passes = [], this.timer = new l, this.autoRenderToScreen = !0, this.setRenderer(e)
           }
           get multisampling() {
             return this.inputBuffer.samples || 0
           }
           set multisampling(e) {
             let t = this.inputBuffer,
-              r = this.multisampling;
-            r > 0 && e > 0 ? (this.inputBuffer.samples = e, this.outputBuffer.samples = e, this.inputBuffer.dispose(), this.outputBuffer.dispose()) : r !== e && (this.inputBuffer.dispose(), this.outputBuffer.dispose(), this.inputBuffer = this.createBuffer(t.depthBuffer, t.stencilBuffer, t.texture.type, e), this.inputBuffer.depthTexture = this.depthTexture, this.outputBuffer = this.inputBuffer.clone())
+              i = this.multisampling;
+            i > 0 && e > 0 ? (this.inputBuffer.samples = e, this.outputBuffer.samples = e, this.inputBuffer.dispose(), this.outputBuffer.dispose()) : i !== e && (this.inputBuffer.dispose(), this.outputBuffer.dispose(), this.inputBuffer = this.createBuffer(t.depthBuffer, t.stencilBuffer, t.texture.type, e), this.inputBuffer.depthTexture = this.depthTexture, this.outputBuffer = this.inputBuffer.clone())
           }
           getTimer() {
             return this.timer
@@ -356,15 +356,15 @@ gl_FragDepth=readDepth(vUv);
           setRenderer(e) {
             if (this.renderer = e, null !== e) {
               let t = e.getSize(new a.I9Y),
-                r = e.getContext().getContextAttributes().alpha,
-                i = this.inputBuffer.texture.type;
-              for (let s of (i === a.OUM && e.outputColorSpace === a.er$ && (this.inputBuffer.texture.colorSpace = a.er$, this.outputBuffer.texture.colorSpace = a.er$, this.inputBuffer.dispose(), this.outputBuffer.dispose()), e.autoClear = !1, this.setSize(t.width, t.height), this.passes)) s.initialize(e, r, i)
+                i = e.getContext().getContextAttributes().alpha,
+                r = this.inputBuffer.texture.type;
+              for (let s of (r === a.OUM && e.outputColorSpace === a.er$ && (this.inputBuffer.texture.colorSpace = a.er$, this.outputBuffer.texture.colorSpace = a.er$, this.inputBuffer.dispose(), this.outputBuffer.dispose()), e.autoClear = !1, this.setSize(t.width, t.height), this.passes)) s.initialize(e, i, r)
             }
           }
           replaceRenderer(e, t = !0) {
-            let r = this.renderer,
-              i = r.domElement.parentNode;
-            return this.setRenderer(e), t && null !== i && (i.removeChild(r.domElement), i.appendChild(e.domElement)), r
+            let i = this.renderer,
+              r = i.domElement.parentNode;
+            return this.setRenderer(e), t && null !== r && (r.removeChild(i.domElement), r.appendChild(e.domElement)), i
           }
           createDepthTexture() {
             let e = this.depthTexture = new a.VCu;
@@ -374,7 +374,7 @@ gl_FragDepth=readDepth(vUv);
             if (null !== this.depthTexture)
               for (let e of (this.depthTexture.dispose(), this.depthTexture = null, this.inputBuffer.depthTexture = null, this.inputBuffer.dispose(), this.passes)) e.setDepthTexture(null)
           }
-          createBuffer(e, t, r, i) {
+          createBuffer(e, t, i, r) {
             let s = this.renderer,
               n = null === s ? new a.I9Y : s.getDrawingBufferSize(new a.I9Y),
               l = {
@@ -382,10 +382,10 @@ gl_FragDepth=readDepth(vUv);
                 magFilter: a.k6q,
                 stencilBuffer: t,
                 depthBuffer: e,
-                type: r
+                type: i
               },
               o = new a.nWS(n.width, n.height, l);
-            return i > 0 && (o.samples = i), r === a.OUM && null !== s && s.outputColorSpace === a.er$ && (o.texture.colorSpace = a.er$), o.texture.name = "EffectComposer.Buffer", o.texture.generateMipmaps = !1, o
+            return r > 0 && (o.samples = r), i === a.OUM && null !== s && s.outputColorSpace === a.er$ && (o.texture.colorSpace = a.er$), o.texture.name = "EffectComposer.Buffer", o.texture.generateMipmaps = !1, o
           }
           setMainScene(e) {
             for (let t of this.passes) t.mainScene = e
@@ -394,38 +394,38 @@ gl_FragDepth=readDepth(vUv);
             for (let t of this.passes) t.mainCamera = e
           }
           addPass(e, t) {
-            let r = this.passes,
-              i = this.renderer,
-              s = i.getDrawingBufferSize(new a.I9Y),
-              n = i.getContext().getContextAttributes().alpha,
+            let i = this.passes,
+              r = this.renderer,
+              s = r.getDrawingBufferSize(new a.I9Y),
+              n = r.getContext().getContextAttributes().alpha,
               l = this.inputBuffer.texture.type;
-            if (e.setRenderer(i), e.setSize(s.width, s.height), e.initialize(i, n, l), this.autoRenderToScreen && (r.length > 0 && (r[r.length - 1].renderToScreen = !1), e.renderToScreen && (this.autoRenderToScreen = !1)), void 0 !== t ? r.splice(t, 0, e) : r.push(e), this.autoRenderToScreen && (r[r.length - 1].renderToScreen = !0), e.needsDepthTexture || null !== this.depthTexture)
+            if (e.setRenderer(r), e.setSize(s.width, s.height), e.initialize(r, n, l), this.autoRenderToScreen && (i.length > 0 && (i[i.length - 1].renderToScreen = !1), e.renderToScreen && (this.autoRenderToScreen = !1)), void 0 !== t ? i.splice(t, 0, e) : i.push(e), this.autoRenderToScreen && (i[i.length - 1].renderToScreen = !0), e.needsDepthTexture || null !== this.depthTexture)
               if (null === this.depthTexture) {
                 let t = this.createDepthTexture();
-                for (e of r) e.setDepthTexture(t)
+                for (e of i) e.setDepthTexture(t)
               } else e.setDepthTexture(this.depthTexture)
           }
           removePass(e) {
             let t = this.passes,
-              r = t.indexOf(e); - 1 !== r && t.splice(r, 1).length > 0 && (null !== this.depthTexture && (t.reduce((e, t) => e || t.needsDepthTexture, !1) || (e.getDepthTexture() === this.depthTexture && e.setDepthTexture(null), this.deleteDepthTexture())), this.autoRenderToScreen && r === t.length && (e.renderToScreen = !1, t.length > 0 && (t[t.length - 1].renderToScreen = !0)))
+              i = t.indexOf(e); - 1 !== i && t.splice(i, 1).length > 0 && (null !== this.depthTexture && (t.reduce((e, t) => e || t.needsDepthTexture, !1) || (e.getDepthTexture() === this.depthTexture && e.setDepthTexture(null), this.deleteDepthTexture())), this.autoRenderToScreen && i === t.length && (e.renderToScreen = !1, t.length > 0 && (t[t.length - 1].renderToScreen = !0)))
           }
           removeAllPasses() {
             let e = this.passes;
             this.deleteDepthTexture(), e.length > 0 && (this.autoRenderToScreen && (e[e.length - 1].renderToScreen = !1), this.passes = [])
           }
           render(e) {
-            let t, r, i, s = this.renderer,
+            let t, i, r, s = this.renderer,
               n = this.copyPass,
               a = this.inputBuffer,
               l = this.outputBuffer,
               o = !1;
-            for (let u of (void 0 === e && (this.timer.update(), e = this.timer.getDelta()), this.passes)) u.enabled && (u.render(s, a, l, e, o), u.needsSwap && (o && (n.renderToScreen = u.renderToScreen, t = s.getContext(), (r = s.state.buffers.stencil).setFunc(t.NOTEQUAL, 1, 0xffffffff), n.render(s, a, l, e, o), r.setFunc(t.EQUAL, 1, 0xffffffff)), i = a, a = l, l = i), u instanceof g ? o = !0 : u instanceof h && (o = !1))
+            for (let u of (void 0 === e && (this.timer.update(), e = this.timer.getDelta()), this.passes)) u.enabled && (u.render(s, a, l, e, o), u.needsSwap && (o && (n.renderToScreen = u.renderToScreen, t = s.getContext(), (i = s.state.buffers.stencil).setFunc(t.NOTEQUAL, 1, 0xffffffff), n.render(s, a, l, e, o), i.setFunc(t.EQUAL, 1, 0xffffffff)), r = a, a = l, l = r), u instanceof g ? o = !0 : u instanceof h && (o = !1))
           }
-          setSize(e, t, r) {
-            let i = this.renderer,
-              s = i.getSize(new a.I9Y);
-            (void 0 === e || void 0 === t) && (e = s.width, t = s.height), (s.width !== e || s.height !== t) && i.setSize(e, t, r);
-            let n = i.getDrawingBufferSize(new a.I9Y);
+          setSize(e, t, i) {
+            let r = this.renderer,
+              s = r.getSize(new a.I9Y);
+            (void 0 === e || void 0 === t) && (e = s.width, t = s.height), (s.width !== e || s.height !== t) && r.setSize(e, t, i);
+            let n = r.getDrawingBufferSize(new a.I9Y);
             for (let e of (this.inputBuffer.setSize(n.width, n.height), this.outputBuffer.setSize(n.width, n.height), this.passes)) e.setSize(n.width, n.height)
           }
           reset() {
@@ -436,26 +436,26 @@ gl_FragDepth=readDepth(vUv);
             this.passes = [], null !== this.inputBuffer && this.inputBuffer.dispose(), null !== this.outputBuffer && this.outputBuffer.dispose(), this.deleteDepthTexture(), this.copyPass.dispose(), this.timer.dispose(), u.fullscreenGeometry.dispose()
           }
         },
-        x = {
+        S = {
           FRAGMENT_HEAD: "FRAGMENT_HEAD",
           FRAGMENT_MAIN_UV: "FRAGMENT_MAIN_UV",
           FRAGMENT_MAIN_IMAGE: "FRAGMENT_MAIN_IMAGE",
           VERTEX_HEAD: "VERTEX_HEAD",
           VERTEX_MAIN_SUPPORT: "VERTEX_MAIN_SUPPORT"
         },
-        S = class {
+        y = class {
           constructor() {
             this.shaderParts = new Map([
-              [x.FRAGMENT_HEAD, null],
-              [x.FRAGMENT_MAIN_UV, null],
-              [x.FRAGMENT_MAIN_IMAGE, null],
-              [x.VERTEX_HEAD, null],
-              [x.VERTEX_MAIN_SUPPORT, null]
+              [S.FRAGMENT_HEAD, null],
+              [S.FRAGMENT_MAIN_UV, null],
+              [S.FRAGMENT_MAIN_IMAGE, null],
+              [S.VERTEX_HEAD, null],
+              [S.VERTEX_MAIN_SUPPORT, null]
             ]), this.defines = new Map, this.uniforms = new Map, this.blendModes = new Map, this.extensions = new Set, this.attributes = 0, this.varyings = new Set, this.uvTransformation = !1, this.readDepth = !1, this.colorSpace = a.Zr2
           }
         },
-        w = !1,
-        T = class {
+        T = !1,
+        b = class {
           constructor(e = null) {
             this.originalMaterials = new Map, this.material = null, this.materials = null, this.materialsBackSide = null, this.materialsDoubleSide = null, this.materialsFlatShaded = null, this.materialsFlatShadedBackSide = null, this.materialsFlatShadedDoubleSide = null, this.setMaterial(e), this.meshCount = 0, this.replaceMaterial = e => {
               if (e.isMesh) {
@@ -486,48 +486,48 @@ gl_FragDepth=readDepth(vUv);
           cloneMaterial(e) {
             if (!(e instanceof a.BKk)) return e.clone();
             let t = e.uniforms,
-              r = new Map;
+              i = new Map;
             for (let e in t) {
-              let i = t[e].value;
-              i.isRenderTargetTexture && (t[e].value = null, r.set(e, i))
+              let r = t[e].value;
+              r.isRenderTargetTexture && (t[e].value = null, i.set(e, r))
             }
-            let i = e.clone();
-            for (let e of r) t[e[0]].value = e[1], i.uniforms[e[0]].value = e[1];
-            return i
+            let r = e.clone();
+            for (let e of i) t[e[0]].value = e[1], r.uniforms[e[0]].value = e[1];
+            return r
           }
           setMaterial(e) {
             if (this.disposeMaterials(), this.material = e, null !== e) {
               let t = this.materials = [this.cloneMaterial(e), this.cloneMaterial(e), this.cloneMaterial(e)];
-              for (let r of t) r.uniforms = Object.assign({}, e.uniforms), r.side = a.hB5;
+              for (let i of t) i.uniforms = Object.assign({}, e.uniforms), i.side = a.hB5;
               t[2].skinning = !0, this.materialsBackSide = t.map(t => {
-                let r = this.cloneMaterial(t);
-                return r.uniforms = Object.assign({}, e.uniforms), r.side = a.hsX, r
+                let i = this.cloneMaterial(t);
+                return i.uniforms = Object.assign({}, e.uniforms), i.side = a.hsX, i
               }), this.materialsDoubleSide = t.map(t => {
-                let r = this.cloneMaterial(t);
-                return r.uniforms = Object.assign({}, e.uniforms), r.side = a.$EB, r
+                let i = this.cloneMaterial(t);
+                return i.uniforms = Object.assign({}, e.uniforms), i.side = a.$EB, i
               }), this.materialsFlatShaded = t.map(t => {
-                let r = this.cloneMaterial(t);
-                return r.uniforms = Object.assign({}, e.uniforms), r.flatShading = !0, r
+                let i = this.cloneMaterial(t);
+                return i.uniforms = Object.assign({}, e.uniforms), i.flatShading = !0, i
               }), this.materialsFlatShadedBackSide = t.map(t => {
-                let r = this.cloneMaterial(t);
-                return r.uniforms = Object.assign({}, e.uniforms), r.flatShading = !0, r.side = a.hsX, r
+                let i = this.cloneMaterial(t);
+                return i.uniforms = Object.assign({}, e.uniforms), i.flatShading = !0, i.side = a.hsX, i
               }), this.materialsFlatShadedDoubleSide = t.map(t => {
-                let r = this.cloneMaterial(t);
-                return r.uniforms = Object.assign({}, e.uniforms), r.flatShading = !0, r.side = a.$EB, r
+                let i = this.cloneMaterial(t);
+                return i.uniforms = Object.assign({}, e.uniforms), i.flatShading = !0, i.side = a.$EB, i
               })
             }
           }
-          render(e, t, r) {
-            let i = e.shadowMap.enabled;
-            if (e.shadowMap.enabled = !1, w) {
-              let i = this.originalMaterials;
-              for (let s of (this.meshCount = 0, t.traverse(this.replaceMaterial), e.render(t, r), i)) s[0].material = s[1];
-              this.meshCount !== i.size && i.clear()
+          render(e, t, i) {
+            let r = e.shadowMap.enabled;
+            if (e.shadowMap.enabled = !1, T) {
+              let r = this.originalMaterials;
+              for (let s of (this.meshCount = 0, t.traverse(this.replaceMaterial), e.render(t, i), r)) s[0].material = s[1];
+              this.meshCount !== r.size && r.clear()
             } else {
-              let i = t.overrideMaterial;
-              t.overrideMaterial = this.material, e.render(t, r), t.overrideMaterial = i
+              let r = t.overrideMaterial;
+              t.overrideMaterial = this.material, e.render(t, i), t.overrideMaterial = r
             }
-            e.shadowMap.enabled = i
+            e.shadowMap.enabled = r
           }
           disposeMaterials() {
             if (null !== this.material)
@@ -537,21 +537,21 @@ gl_FragDepth=readDepth(vUv);
             this.originalMaterials.clear(), this.disposeMaterials()
           }
           static get workaroundEnabled() {
-            return w
+            return T
           }
           static set workaroundEnabled(e) {
-            w = e
+            T = e
           }
         },
-        U = class extends a.Qev {
-          constructor(e, t = -1, r = -1, i = 1) {
-            super(), this.resizable = e, this.baseSize = new a.I9Y(1, 1), this.preferredSize = new a.I9Y(t, r), this.target = this.preferredSize, this.s = i, this.effectiveSize = new a.I9Y, this.addEventListener("change", () => this.updateEffectiveSize()), this.updateEffectiveSize()
+        E = class extends a.Qev {
+          constructor(e, t = -1, i = -1, r = 1) {
+            super(), this.resizable = e, this.baseSize = new a.I9Y(1, 1), this.preferredSize = new a.I9Y(t, i), this.target = this.preferredSize, this.s = r, this.effectiveSize = new a.I9Y, this.addEventListener("change", () => this.updateEffectiveSize()), this.updateEffectiveSize()
           }
           updateEffectiveSize() {
             let e = this.baseSize,
               t = this.preferredSize,
-              r = this.effectiveSize,
-              i = this.scale; - 1 !== t.width ? r.width = t.width : -1 !== t.height ? r.width = Math.round(t.height * (e.width / Math.max(e.height, 1))) : r.width = Math.round(e.width * i), -1 !== t.height ? r.height = t.height : -1 !== t.width ? r.height = Math.round(t.width / Math.max(e.width / Math.max(e.height, 1), 1)) : r.height = Math.round(e.height * i)
+              i = this.effectiveSize,
+              r = this.scale; - 1 !== t.width ? i.width = t.width : -1 !== t.height ? i.width = Math.round(t.height * (e.width / Math.max(e.height, 1))) : i.width = Math.round(e.width * r), -1 !== t.height ? i.height = t.height : -1 !== t.width ? i.height = Math.round(t.width / Math.max(e.width / Math.max(e.height, 1), 1)) : i.height = Math.round(e.height * r)
           }
           get width() {
             return this.effectiveSize.width
@@ -660,7 +660,7 @@ gl_FragDepth=readDepth(vUv);
             return -1
           }
         },
-        b = new Map([
+        U = new Map([
           [0, "vec4 blend(const in vec4 x,const in vec4 y,const in float opacity){return mix(x,vec4(x.rgb+y.rgb,y.a),y.a*opacity);}"],
           [2, "vec4 blend(const in vec4 x,const in vec4 y,const in float opacity){return mix(x,vec4((x.rgb+y.rgb)*0.5,y.a),y.a*opacity);}"],
           [3, "vec4 blend(const in vec4 x,const in vec4 y,const in float opacity){vec3 xHSL=RGBToHSL(x.rgb);vec3 yHSL=RGBToHSL(y.rgb);vec3 z=HSLToRGB(vec3(yHSL.xy,xHSL.z));return mix(x,vec4(z,y.a),y.a*opacity);}"],
@@ -694,7 +694,7 @@ gl_FragDepth=readDepth(vUv);
           [31, "vec4 blend(const in vec4 x,const in vec4 y,const in float opacity){return mix(x,vec4(max(x.rgb+y.rgb-1.0,0.0),y.a),y.a*opacity);}"],
           [32, "vec4 blend(const in vec4 x,const in vec4 y,const in float opacity){vec3 z=mix(max(1.0-min((1.0-x.rgb)/(2.0*y.rgb),1.0),0.0),min(x.rgb/(2.0*(1.0-y.rgb)),1.0),step(0.5,y.rgb));return mix(x,vec4(z,y.a),y.a*opacity);}"]
         ]),
-        A = class extends a.Qev {
+        B = class extends a.Qev {
           constructor(e, t = 1) {
             super(), this._blendFunction = e, this.opacity = new a.nc$(t)
           }
@@ -719,20 +719,20 @@ gl_FragDepth=readDepth(vUv);
             this.blendFunction = e
           }
           getShaderCode() {
-            return b.get(this.blendFunction)
+            return U.get(this.blendFunction)
           }
         };
       a.GOR;
       var M = class extends a.Qev {
           constructor(e, t, {
-            attributes: r = 0,
-            blendFunction: i = 23,
+            attributes: i = 0,
+            blendFunction: r = 23,
             defines: s = new Map,
             uniforms: n = new Map,
             extensions: l = null,
             vertexShader: o = null
           } = {}) {
-            super(), this.name = e, this.renderer = null, this.attributes = r, this.fragmentShader = t, this.vertexShader = o, this.defines = s, this.uniforms = n, this.extensions = l, this.blendMode = new A(i), this.blendMode.addEventListener("change", e => this.setChanged()), this._inputColorSpace = a.Zr2, this._outputColorSpace = a.jf0
+            super(), this.name = e, this.renderer = null, this.attributes = i, this.fragmentShader = t, this.vertexShader = o, this.defines = s, this.uniforms = n, this.extensions = l, this.blendMode = new B(r), this.blendMode.addEventListener("change", e => this.setChanged()), this._inputColorSpace = a.Zr2, this._outputColorSpace = a.jf0
           }
           get inputColorSpace() {
             return this._inputColorSpace
@@ -790,9 +790,9 @@ gl_FragDepth=readDepth(vUv);
             })
           }
           setDepthTexture(e, t = a.Rkk) {}
-          update(e, t, r) {}
+          update(e, t, i) {}
           setSize(e, t) {}
-          initialize(e, t, r) {}
+          initialize(e, t, i) {}
           dispose() {
             for (let e of Object.keys(this)) {
               let t = this[e];
@@ -800,7 +800,7 @@ gl_FragDepth=readDepth(vUv);
             }
           }
         },
-        E = `#ifdef FRAMEBUFFER_PRECISION_HIGH
+        w = `#ifdef FRAMEBUFFER_PRECISION_HIGH
 uniform mediump sampler2D inputBuffer;
 #else
 uniform lowp sampler2D inputBuffer;
@@ -808,8 +808,8 @@ uniform lowp sampler2D inputBuffer;
 varying vec2 vUv0;varying vec2 vUv1;varying vec2 vUv2;varying vec2 vUv3;void main(){vec4 sum=texture2D(inputBuffer,vUv0);sum+=texture2D(inputBuffer,vUv1);sum+=texture2D(inputBuffer,vUv2);sum+=texture2D(inputBuffer,vUv3);gl_FragColor=sum*0.25;
 #include <colorspace_fragment>
 }`,
-        B = [new Float32Array([0, 0]), new Float32Array([0, 1, 1]), new Float32Array([0, 1, 1, 2]), new Float32Array([0, 1, 2, 2, 3]), new Float32Array([0, 1, 2, 3, 4, 4, 5]), new Float32Array([0, 1, 2, 3, 4, 5, 7, 8, 9, 10])],
-        R = class extends a.BKk {
+        R = [new Float32Array([0, 0]), new Float32Array([0, 1, 1]), new Float32Array([0, 1, 1, 2]), new Float32Array([0, 1, 2, 2, 3]), new Float32Array([0, 1, 2, 3, 4, 4, 5]), new Float32Array([0, 1, 2, 3, 4, 5, 7, 8, 9, 10])],
+        _ = class extends a.BKk {
           constructor(e = new a.IUQ) {
             super({
               name: "KawaseBlurMaterial",
@@ -823,7 +823,7 @@ varying vec2 vUv0;varying vec2 vUv1;varying vec2 vUv2;varying vec2 vUv3;void mai
               toneMapped: !1,
               depthWrite: !1,
               depthTest: !1,
-              fragmentShader: E,
+              fragmentShader: w,
               vertexShader: "uniform vec4 texelSize;uniform float kernel;uniform float scale;varying vec2 vUv0;varying vec2 vUv1;varying vec2 vUv2;varying vec2 vUv3;void main(){vec2 uv=position.xy*0.5+0.5;vec2 dUv=(texelSize.xy*vec2(kernel)+texelSize.zw)*scale;vUv0=vec2(uv.x-dUv.x,uv.y+dUv.y);vUv1=vec2(uv.x+dUv.x,uv.y+dUv.y);vUv2=vec2(uv.x+dUv.x,uv.y-dUv.y);vUv3=vec2(uv.x-dUv.x,uv.y-dUv.y);gl_Position=vec4(position.xy,1.0,1.0);}"
             }), this.setTexelSize(e.x, e.y), this.kernelSize = 2
           }
@@ -834,7 +834,7 @@ varying vec2 vUv0;varying vec2 vUv1;varying vec2 vUv2;varying vec2 vUv3;void mai
             this.inputBuffer = e
           }
           get kernelSequence() {
-            return B[this.kernelSize]
+            return R[this.kernelSize]
           }
           get scale() {
             return this.uniforms.scale.value
@@ -864,25 +864,25 @@ varying vec2 vUv0;varying vec2 vUv1;varying vec2 vUv2;varying vec2 vUv3;void mai
             this.uniforms.texelSize.value.set(e, t, .5 * e, .5 * t)
           }
           setSize(e, t) {
-            let r = 1 / e,
-              i = 1 / t;
-            this.uniforms.texelSize.value.set(r, i, .5 * r, .5 * i)
+            let i = 1 / e,
+              r = 1 / t;
+            this.uniforms.texelSize.value.set(i, r, .5 * i, .5 * r)
           }
         },
-        F = class extends u {
+        z = class extends u {
           constructor({
             kernelSize: e = 2,
             resolutionScale: t = .5,
-            width: r = U.AUTO_SIZE,
-            height: i = U.AUTO_SIZE,
-            resolutionX: s = r,
-            resolutionY: n = i
+            width: i = E.AUTO_SIZE,
+            height: r = E.AUTO_SIZE,
+            resolutionX: s = i,
+            resolutionY: n = r
           } = {}) {
             super("KawaseBlurPass"), this.renderTargetA = new a.nWS(1, 1, {
               depthBuffer: !1
             }), this.renderTargetA.texture.name = "Blur.Target.A", this.renderTargetB = this.renderTargetA.clone(), this.renderTargetB.texture.name = "Blur.Target.B";
-            const l = this.resolution = new U(this, s, n, t);
-            l.addEventListener("change", e => this.setSize(l.baseWidth, l.baseHeight)), this._blurMaterial = new R, this._blurMaterial.kernelSize = e, this.copyMaterial = new f
+            let l = this.resolution = new E(this, s, n, t);
+            l.addEventListener("change", e => this.setSize(l.baseWidth, l.baseHeight)), this._blurMaterial = new _, this._blurMaterial.kernelSize = e, this.copyMaterial = new f
           }
           getResolution() {
             return this.resolution
@@ -941,7 +941,7 @@ varying vec2 vUv0;varying vec2 vUv1;varying vec2 vUv2;varying vec2 vUv3;void mai
           setResolutionScale(e) {
             this.resolution.scale = e
           }
-          render(e, t, r, i, s) {
+          render(e, t, i, r, s) {
             let n = this.scene,
               a = this.camera,
               l = this.renderTargetA,
@@ -950,27 +950,27 @@ varying vec2 vUv0;varying vec2 vUv1;varying vec2 vUv2;varying vec2 vUv3;void mai
               h = u.kernelSequence,
               c = t;
             this.fullscreenMaterial = u;
-            for (let t = 0, r = h.length; t < r; ++t) {
-              let r = (1 & t) == 0 ? l : o;
-              u.kernel = h[t], u.inputBuffer = c.texture, e.setRenderTarget(r), e.render(n, a), c = r
+            for (let t = 0, i = h.length; t < i; ++t) {
+              let i = (1 & t) == 0 ? l : o;
+              u.kernel = h[t], u.inputBuffer = c.texture, e.setRenderTarget(i), e.render(n, a), c = i
             }
-            this.fullscreenMaterial = this.copyMaterial, this.copyMaterial.inputBuffer = c.texture, e.setRenderTarget(this.renderToScreen ? null : r), e.render(n, a)
+            this.fullscreenMaterial = this.copyMaterial, this.copyMaterial.inputBuffer = c.texture, e.setRenderTarget(this.renderToScreen ? null : i), e.render(n, a)
           }
           setSize(e, t) {
-            let r = this.resolution;
-            r.setBaseSize(e, t);
-            let i = r.width,
-              s = r.height;
-            this.renderTargetA.setSize(i, s), this.renderTargetB.setSize(i, s), this.blurMaterial.setSize(e, t)
+            let i = this.resolution;
+            i.setBaseSize(e, t);
+            let r = i.width,
+              s = i.height;
+            this.renderTargetA.setSize(r, s), this.renderTargetB.setSize(r, s), this.blurMaterial.setSize(e, t)
           }
-          initialize(e, t, r) {
-            void 0 !== r && (this.renderTargetA.texture.type = r, this.renderTargetB.texture.type = r, r !== a.OUM ? (this.blurMaterial.defines.FRAMEBUFFER_PRECISION_HIGH = "1", this.copyMaterial.defines.FRAMEBUFFER_PRECISION_HIGH = "1") : null !== e && e.outputColorSpace === a.er$ && (this.renderTargetA.texture.colorSpace = a.er$, this.renderTargetB.texture.colorSpace = a.er$))
+          initialize(e, t, i) {
+            void 0 !== i && (this.renderTargetA.texture.type = i, this.renderTargetB.texture.type = i, i !== a.OUM ? (this.blurMaterial.defines.FRAMEBUFFER_PRECISION_HIGH = "1", this.copyMaterial.defines.FRAMEBUFFER_PRECISION_HIGH = "1") : null !== e && e.outputColorSpace === a.er$ && (this.renderTargetA.texture.colorSpace = a.er$, this.renderTargetB.texture.colorSpace = a.er$))
           }
           static get AUTO_SIZE() {
-            return U.AUTO_SIZE
+            return E.AUTO_SIZE
           }
         },
-        _ = `#include <common>
+        P = `#include <common>
 #ifdef FRAMEBUFFER_PRECISION_HIGH
 uniform mediump sampler2D inputBuffer;
 #else
@@ -993,7 +993,7 @@ gl_FragColor=texel*mask;
 gl_FragColor=vec4(l*mask);
 #endif
 }`,
-        z = class extends a.BKk {
+        A = class extends a.BKk {
           constructor(e = !1, t = null) {
             super({
               name: "LuminanceMaterial",
@@ -1010,7 +1010,7 @@ gl_FragColor=vec4(l*mask);
               toneMapped: !1,
               depthWrite: !1,
               depthTest: !1,
-              fragmentShader: _,
+              fragmentShader: P,
               vertexShader: d
             }), this.colorOutput = e, this.luminanceRange = t
           }
@@ -1079,21 +1079,21 @@ gl_FragColor=vec4(l*mask);
             this.luminanceRange = e
           }
         },
-        P = class extends u {
+        C = class extends u {
           constructor({
             renderTarget: e,
             luminanceRange: t,
-            colorOutput: r,
-            resolutionScale: i = 1,
-            width: s = U.AUTO_SIZE,
-            height: n = U.AUTO_SIZE,
+            colorOutput: i,
+            resolutionScale: r = 1,
+            width: s = E.AUTO_SIZE,
+            height: n = E.AUTO_SIZE,
             resolutionX: l = s,
             resolutionY: o = n
           } = {}) {
-            super("LuminancePass"), this.fullscreenMaterial = new z(r, t), this.needsSwap = !1, this.renderTarget = e, void 0 === this.renderTarget && (this.renderTarget = new a.nWS(1, 1, {
+            super("LuminancePass"), this.fullscreenMaterial = new A(i, t), this.needsSwap = !1, this.renderTarget = e, void 0 === this.renderTarget && (this.renderTarget = new a.nWS(1, 1, {
               depthBuffer: !1
             }), this.renderTarget.texture.name = "LuminancePass.Target");
-            const u = this.resolution = new U(this, l, o, i);
+            let u = this.resolution = new E(this, l, o, r);
             u.addEventListener("change", e => this.setSize(u.baseWidth, u.baseHeight))
           }
           get texture() {
@@ -1105,18 +1105,18 @@ gl_FragColor=vec4(l*mask);
           getResolution() {
             return this.resolution
           }
-          render(e, t, r, i, s) {
+          render(e, t, i, r, s) {
             this.fullscreenMaterial.inputBuffer = t.texture, e.setRenderTarget(this.renderToScreen ? null : this.renderTarget), e.render(this.scene, this.camera)
           }
           setSize(e, t) {
-            let r = this.resolution;
-            r.setBaseSize(e, t), this.renderTarget.setSize(r.width, r.height)
+            let i = this.resolution;
+            i.setBaseSize(e, t), this.renderTarget.setSize(i.width, i.height)
           }
-          initialize(e, t, r) {
-            void 0 !== r && r !== a.OUM && (this.renderTarget.texture.type = r, this.fullscreenMaterial.defines.FRAMEBUFFER_PRECISION_HIGH = "1")
+          initialize(e, t, i) {
+            void 0 !== i && i !== a.OUM && (this.renderTarget.texture.type = i, this.fullscreenMaterial.defines.FRAMEBUFFER_PRECISION_HIGH = "1")
           }
         },
-        C = `#ifdef FRAMEBUFFER_PRECISION_HIGH
+        D = `#ifdef FRAMEBUFFER_PRECISION_HIGH
 uniform mediump sampler2D inputBuffer;
 #else
 uniform lowp sampler2D inputBuffer;
@@ -1126,7 +1126,7 @@ uniform lowp sampler2D inputBuffer;
 varying vec2 vUv;varying vec2 vUv00;varying vec2 vUv01;varying vec2 vUv02;varying vec2 vUv03;varying vec2 vUv04;varying vec2 vUv05;varying vec2 vUv06;varying vec2 vUv07;varying vec2 vUv08;varying vec2 vUv09;varying vec2 vUv10;varying vec2 vUv11;float clampToBorder(const in vec2 uv){return float(uv.s>=0.0&&uv.s<=1.0&&uv.t>=0.0&&uv.t<=1.0);}void main(){vec4 c=vec4(0.0);vec4 w=WEIGHT_INNER*vec4(clampToBorder(vUv00),clampToBorder(vUv01),clampToBorder(vUv02),clampToBorder(vUv03));c+=w.x*texture2D(inputBuffer,vUv00);c+=w.y*texture2D(inputBuffer,vUv01);c+=w.z*texture2D(inputBuffer,vUv02);c+=w.w*texture2D(inputBuffer,vUv03);w=WEIGHT_OUTER*vec4(clampToBorder(vUv04),clampToBorder(vUv05),clampToBorder(vUv06),clampToBorder(vUv07));c+=w.x*texture2D(inputBuffer,vUv04);c+=w.y*texture2D(inputBuffer,vUv05);c+=w.z*texture2D(inputBuffer,vUv06);c+=w.w*texture2D(inputBuffer,vUv07);w=WEIGHT_OUTER*vec4(clampToBorder(vUv08),clampToBorder(vUv09),clampToBorder(vUv10),clampToBorder(vUv11));c+=w.x*texture2D(inputBuffer,vUv08);c+=w.y*texture2D(inputBuffer,vUv09);c+=w.z*texture2D(inputBuffer,vUv10);c+=w.w*texture2D(inputBuffer,vUv11);c+=WEIGHT_OUTER*texture2D(inputBuffer,vUv);gl_FragColor=c;
 #include <colorspace_fragment>
 }`,
-        D = class extends a.BKk {
+        I = class extends a.BKk {
           constructor() {
             super({
               name: "DownsamplingMaterial",
@@ -1138,7 +1138,7 @@ varying vec2 vUv;varying vec2 vUv00;varying vec2 vUv01;varying vec2 vUv02;varyin
               toneMapped: !1,
               depthWrite: !1,
               depthTest: !1,
-              fragmentShader: C,
+              fragmentShader: D,
               vertexShader: "uniform vec2 texelSize;varying vec2 vUv;varying vec2 vUv00;varying vec2 vUv01;varying vec2 vUv02;varying vec2 vUv03;varying vec2 vUv04;varying vec2 vUv05;varying vec2 vUv06;varying vec2 vUv07;varying vec2 vUv08;varying vec2 vUv09;varying vec2 vUv10;varying vec2 vUv11;void main(){vUv=position.xy*0.5+0.5;vUv00=vUv+texelSize*vec2(-1.0,1.0);vUv01=vUv+texelSize*vec2(1.0,1.0);vUv02=vUv+texelSize*vec2(-1.0,-1.0);vUv03=vUv+texelSize*vec2(1.0,-1.0);vUv04=vUv+texelSize*vec2(-2.0,2.0);vUv05=vUv+texelSize*vec2(0.0,2.0);vUv06=vUv+texelSize*vec2(2.0,2.0);vUv07=vUv+texelSize*vec2(-2.0,0.0);vUv08=vUv+texelSize*vec2(2.0,0.0);vUv09=vUv+texelSize*vec2(-2.0,-2.0);vUv10=vUv+texelSize*vec2(0.0,-2.0);vUv11=vUv+texelSize*vec2(2.0,-2.0);gl_Position=vec4(position.xy,1.0,1.0);}"
             })
           }
@@ -1149,7 +1149,7 @@ varying vec2 vUv;varying vec2 vUv00;varying vec2 vUv01;varying vec2 vUv02;varyin
             this.uniforms.texelSize.value.set(1 / e, 1 / t)
           }
         },
-        I = `#ifdef FRAMEBUFFER_PRECISION_HIGH
+        H = `#ifdef FRAMEBUFFER_PRECISION_HIGH
 uniform mediump sampler2D inputBuffer;uniform mediump sampler2D supportBuffer;
 #else
 uniform lowp sampler2D inputBuffer;uniform lowp sampler2D supportBuffer;
@@ -1157,7 +1157,7 @@ uniform lowp sampler2D inputBuffer;uniform lowp sampler2D supportBuffer;
 uniform float radius;varying vec2 vUv;varying vec2 vUv0;varying vec2 vUv1;varying vec2 vUv2;varying vec2 vUv3;varying vec2 vUv4;varying vec2 vUv5;varying vec2 vUv6;varying vec2 vUv7;void main(){vec4 c=vec4(0.0);c+=texture2D(inputBuffer,vUv0)*0.0625;c+=texture2D(inputBuffer,vUv1)*0.125;c+=texture2D(inputBuffer,vUv2)*0.0625;c+=texture2D(inputBuffer,vUv3)*0.125;c+=texture2D(inputBuffer,vUv)*0.25;c+=texture2D(inputBuffer,vUv4)*0.125;c+=texture2D(inputBuffer,vUv5)*0.0625;c+=texture2D(inputBuffer,vUv6)*0.125;c+=texture2D(inputBuffer,vUv7)*0.0625;vec4 baseColor=texture2D(supportBuffer,vUv);gl_FragColor=mix(baseColor,c,radius);
 #include <colorspace_fragment>
 }`,
-        k = class extends a.BKk {
+        F = class extends a.BKk {
           constructor() {
             super({
               name: "UpsamplingMaterial",
@@ -1171,7 +1171,7 @@ uniform float radius;varying vec2 vUv;varying vec2 vUv0;varying vec2 vUv1;varyin
               toneMapped: !1,
               depthWrite: !1,
               depthTest: !1,
-              fragmentShader: I,
+              fragmentShader: H,
               vertexShader: "uniform vec2 texelSize;varying vec2 vUv;varying vec2 vUv0;varying vec2 vUv1;varying vec2 vUv2;varying vec2 vUv3;varying vec2 vUv4;varying vec2 vUv5;varying vec2 vUv6;varying vec2 vUv7;void main(){vUv=position.xy*0.5+0.5;vUv0=vUv+texelSize*vec2(-1.0,1.0);vUv1=vUv+texelSize*vec2(0.0,1.0);vUv2=vUv+texelSize*vec2(1.0,1.0);vUv3=vUv+texelSize*vec2(-1.0,0.0);vUv4=vUv+texelSize*vec2(1.0,0.0);vUv5=vUv+texelSize*vec2(-1.0,-1.0);vUv6=vUv+texelSize*vec2(0.0,-1.0);vUv7=vUv+texelSize*vec2(1.0,-1.0);gl_Position=vec4(position.xy,1.0,1.0);}"
             })
           }
@@ -1191,11 +1191,11 @@ uniform float radius;varying vec2 vUv;varying vec2 vUv0;varying vec2 vUv1;varyin
             this.uniforms.texelSize.value.set(1 / e, 1 / t)
           }
         },
-        H = class extends u {
+        k = class extends u {
           constructor() {
             super("MipmapBlurPass"), this.needsSwap = !1, this.renderTarget = new a.nWS(1, 1, {
               depthBuffer: !1
-            }), this.renderTarget.texture.name = "Upsampling.Mipmap0", this.downsamplingMipmaps = [], this.upsamplingMipmaps = [], this.downsamplingMaterial = new D, this.upsamplingMaterial = new k, this.resolution = new a.I9Y
+            }), this.renderTarget.texture.name = "Upsampling.Mipmap0", this.downsamplingMipmaps = [], this.upsamplingMipmaps = [], this.downsamplingMaterial = new I, this.upsamplingMaterial = new F, this.resolution = new a.I9Y
           }
           get texture() {
             return this.renderTarget.texture
@@ -1207,14 +1207,14 @@ uniform float radius;varying vec2 vUv;varying vec2 vUv0;varying vec2 vUv1;varyin
             if (this.levels !== e) {
               let t = this.renderTarget;
               this.dispose(), this.downsamplingMipmaps = [], this.upsamplingMipmaps = [];
-              for (let r = 0; r < e; ++r) {
+              for (let i = 0; i < e; ++i) {
                 let e = t.clone();
-                e.texture.name = "Downsampling.Mipmap" + r, this.downsamplingMipmaps.push(e)
+                e.texture.name = "Downsampling.Mipmap" + i, this.downsamplingMipmaps.push(e)
               }
               this.upsamplingMipmaps.push(t);
-              for (let r = 1, i = e - 1; r < i; ++r) {
+              for (let i = 1, r = e - 1; i < r; ++i) {
                 let e = t.clone();
-                e.texture.name = "Upsampling.Mipmap" + r, this.upsamplingMipmaps.push(e)
+                e.texture.name = "Upsampling.Mipmap" + i, this.upsamplingMipmaps.push(e)
               }
               this.setSize(this.resolution.x, this.resolution.y)
             }
@@ -1225,7 +1225,7 @@ uniform float radius;varying vec2 vUv;varying vec2 vUv0;varying vec2 vUv1;varyin
           set radius(e) {
             this.upsamplingMaterial.radius = e
           }
-          render(e, t, r, i, s) {
+          render(e, t, i, r, s) {
             let {
               scene: n,
               camera: a
@@ -1237,28 +1237,28 @@ uniform float radius;varying vec2 vUv;varying vec2 vUv0;varying vec2 vUv1;varyin
               upsamplingMipmaps: h
             } = this, c = t;
             this.fullscreenMaterial = l;
-            for (let t = 0, r = u.length; t < r; ++t) {
-              let r = u[t];
-              l.setSize(c.width, c.height), l.inputBuffer = c.texture, e.setRenderTarget(r), e.render(n, a), c = r
+            for (let t = 0, i = u.length; t < i; ++t) {
+              let i = u[t];
+              l.setSize(c.width, c.height), l.inputBuffer = c.texture, e.setRenderTarget(i), e.render(n, a), c = i
             }
             this.fullscreenMaterial = o;
             for (let t = h.length - 1; t >= 0; --t) {
-              let r = h[t];
-              o.setSize(c.width, c.height), o.inputBuffer = c.texture, o.supportBuffer = u[t].texture, e.setRenderTarget(r), e.render(n, a), c = r
+              let i = h[t];
+              o.setSize(c.width, c.height), o.inputBuffer = c.texture, o.supportBuffer = u[t].texture, e.setRenderTarget(i), e.render(n, a), c = i
             }
           }
           setSize(e, t) {
-            let r = this.resolution;
-            r.set(e, t);
-            let i = r.width,
-              s = r.height;
-            for (let e = 0, t = this.downsamplingMipmaps.length; e < t; ++e) i = Math.round(.5 * i), s = Math.round(.5 * s), this.downsamplingMipmaps[e].setSize(i, s), e < this.upsamplingMipmaps.length && this.upsamplingMipmaps[e].setSize(i, s)
+            let i = this.resolution;
+            i.set(e, t);
+            let r = i.width,
+              s = i.height;
+            for (let e = 0, t = this.downsamplingMipmaps.length; e < t; ++e) r = Math.round(.5 * r), s = Math.round(.5 * s), this.downsamplingMipmaps[e].setSize(r, s), e < this.upsamplingMipmaps.length && this.upsamplingMipmaps[e].setSize(r, s)
           }
-          initialize(e, t, r) {
-            if (void 0 !== r) {
+          initialize(e, t, i) {
+            if (void 0 !== i) {
               let t = this.downsamplingMipmaps.concat(this.upsamplingMipmaps);
-              for (let e of t) e.texture.type = r;
-              if (r !== a.OUM) this.downsamplingMaterial.defines.FRAMEBUFFER_PRECISION_HIGH = "1", this.upsamplingMaterial.defines.FRAMEBUFFER_PRECISION_HIGH = "1";
+              for (let e of t) e.texture.type = i;
+              if (i !== a.OUM) this.downsamplingMaterial.defines.FRAMEBUFFER_PRECISION_HIGH = "1", this.upsamplingMaterial.defines.FRAMEBUFFER_PRECISION_HIGH = "1";
               else if (null !== e && e.outputColorSpace === a.er$)
                 for (let e of t) e.texture.colorSpace = a.er$
             }
@@ -1277,15 +1277,15 @@ uniform float intensity;void mainImage(const in vec4 inputColor,const in vec2 uv
           constructor({
             blendFunction: e = 28,
             luminanceThreshold: t = 1,
-            luminanceSmoothing: r = .03,
-            mipmapBlur: i = !0,
+            luminanceSmoothing: i = .03,
+            mipmapBlur: r = !0,
             intensity: s = 1,
             radius: n = .85,
             levels: l = 8,
             kernelSize: o = 3,
             resolutionScale: u = .5,
-            width: h = U.AUTO_SIZE,
-            height: c = U.AUTO_SIZE,
+            width: h = E.AUTO_SIZE,
+            height: c = E.AUTO_SIZE,
             resolutionX: d = h,
             resolutionY: f = c
           } = {}) {
@@ -1297,13 +1297,13 @@ uniform float intensity;void mainImage(const in vec4 inputColor,const in vec2 uv
               ])
             }), this.renderTarget = new a.nWS(1, 1, {
               depthBuffer: !1
-            }), this.renderTarget.texture.name = "Bloom.Target", this.blurPass = new F({
+            }), this.renderTarget.texture.name = "Bloom.Target", this.blurPass = new z({
               kernelSize: o
-            }), this.luminancePass = new P({
+            }), this.luminancePass = new C({
               colorOutput: !0
-            }), this.luminanceMaterial.threshold = t, this.luminanceMaterial.smoothing = r, this.mipmapBlurPass = new H, this.mipmapBlurPass.enabled = i, this.mipmapBlurPass.radius = n, this.mipmapBlurPass.levels = l, this.uniforms.get("map").value = i ? this.mipmapBlurPass.texture : this.renderTarget.texture;
-            const p = this.resolution = new U(this, d, f, u);
-            p.addEventListener("change", e => this.setSize(p.baseWidth, p.baseHeight))
+            }), this.luminanceMaterial.threshold = t, this.luminanceMaterial.smoothing = i, this.mipmapBlurPass = new k, this.mipmapBlurPass.enabled = r, this.mipmapBlurPass.radius = n, this.mipmapBlurPass.levels = l, this.uniforms.get("map").value = r ? this.mipmapBlurPass.texture : this.renderTarget.texture;
+            let v = this.resolution = new E(this, d, f, u);
+            v.addEventListener("change", e => this.setSize(v.baseWidth, v.baseHeight))
           }
           get texture() {
             return this.mipmapBlurPass.enabled ? this.mipmapBlurPass.texture : this.renderTarget.texture
@@ -1374,26 +1374,26 @@ uniform float intensity;void mainImage(const in vec4 inputColor,const in vec2 uv
           setResolutionScale(e) {
             this.resolution.scale = e
           }
-          update(e, t, r) {
-            let i = this.renderTarget,
+          update(e, t, i) {
+            let r = this.renderTarget,
               s = this.luminancePass;
-            s.enabled ? (s.render(e, t), this.mipmapBlurPass.enabled ? this.mipmapBlurPass.render(e, s.renderTarget) : this.blurPass.render(e, s.renderTarget, i)) : this.mipmapBlurPass.enabled ? this.mipmapBlurPass.render(e, t) : this.blurPass.render(e, t, i)
+            s.enabled ? (s.render(e, t), this.mipmapBlurPass.enabled ? this.mipmapBlurPass.render(e, s.renderTarget) : this.blurPass.render(e, s.renderTarget, r)) : this.mipmapBlurPass.enabled ? this.mipmapBlurPass.render(e, t) : this.blurPass.render(e, t, r)
           }
           setSize(e, t) {
-            let r = this.resolution;
-            r.setBaseSize(e, t), this.renderTarget.setSize(r.width, r.height), this.blurPass.resolution.copy(r), this.luminancePass.setSize(e, t), this.mipmapBlurPass.setSize(e, t)
+            let i = this.resolution;
+            i.setBaseSize(e, t), this.renderTarget.setSize(i.width, i.height), this.blurPass.resolution.copy(i), this.luminancePass.setSize(e, t), this.mipmapBlurPass.setSize(e, t)
           }
-          initialize(e, t, r) {
-            this.blurPass.initialize(e, t, r), this.luminancePass.initialize(e, t, r), this.mipmapBlurPass.initialize(e, t, r), void 0 !== r && (this.renderTarget.texture.type = r, null !== e && e.outputColorSpace === a.er$ && (this.renderTarget.texture.colorSpace = a.er$))
+          initialize(e, t, i) {
+            this.blurPass.initialize(e, t, i), this.luminancePass.initialize(e, t, i), this.mipmapBlurPass.initialize(e, t, i), void 0 !== i && (this.renderTarget.texture.type = i, null !== e && e.outputColorSpace === a.er$ && (this.renderTarget.texture.colorSpace = a.er$))
           }
         };
       a.BKk;
       a.BKk;
       a.BKk, a.GYF;
       a.BKk;
-      var L = class extends u {
-        constructor(e, t, r = null) {
-          super("RenderPass", e, t), this.needsSwap = !1, this.clearPass = new m, this.overrideMaterialManager = null === r ? null : new T(r), this.ignoreBackground = !1, this.skipShadowMapUpdate = !1, this.selection = null
+      var N = class extends u {
+        constructor(e, t, i = null) {
+          super("RenderPass", e, t), this.needsSwap = !1, this.clearPass = new m, this.overrideMaterialManager = null === i ? null : new b(i), this.ignoreBackground = !1, this.skipShadowMapUpdate = !1, this.selection = null
         }
         set mainScene(e) {
           this.scene = e
@@ -1413,7 +1413,7 @@ uniform float intensity;void mainImage(const in vec4 inputColor,const in vec2 uv
         }
         set overrideMaterial(e) {
           let t = this.overrideMaterialManager;
-          null !== e ? null !== t ? t.setMaterial(e) : this.overrideMaterialManager = new T(e) : null !== t && (t.dispose(), this.overrideMaterialManager = null)
+          null !== e ? null !== t ? t.setMaterial(e) : this.overrideMaterialManager = new b(e) : null !== t && (t.dispose(), this.overrideMaterialManager = null)
         }
         getOverrideMaterial() {
           return this.overrideMaterial
@@ -1448,7 +1448,7 @@ uniform float intensity;void mainImage(const in vec4 inputColor,const in vec2 uv
         getClearPass() {
           return this.clearPass
         }
-        render(e, t, r, i, s) {
+        render(e, t, i, r, s) {
           let n = this.scene,
             a = this.camera,
             l = this.selection,
@@ -1459,177 +1459,20 @@ uniform float intensity;void mainImage(const in vec4 inputColor,const in vec2 uv
           null !== l && a.layers.set(l.getLayer()), this.skipShadowMapUpdate && (e.shadowMap.autoUpdate = !1), (this.ignoreBackground || null !== this.clearPass.overrideClearColor) && (n.background = null), this.clearPass.enabled && this.clearPass.render(e, t), e.setRenderTarget(c), null !== this.overrideMaterialManager ? this.overrideMaterialManager.render(e, n, a) : e.render(n, a), a.layers.mask = o, n.background = u, e.shadowMap.autoUpdate = h
         }
       };
-
-      function N(e, t, r) {
-        let i = document.createElement("canvas"),
-          s = i.getContext("2d");
-        if (i.width = e, i.height = t, r instanceof Image) s.drawImage(r, 0, 0);
-        else {
-          let i = s.createImageData(e, t);
-          i.data.set(r), s.putImageData(i, 0, 0)
-        }
-        return i
-      }
-      var W = class e {
-          constructor(e = 0, t = 0, r = null) {
-            this.width = e, this.height = t, this.data = r
-          }
-          toCanvas() {
-            return "undefined" == typeof document ? null : N(this.width, this.height, this.data)
-          }
-          static from(t) {
-            let r, {
-              width: i,
-              height: s
-            } = t;
-            if (t instanceof Image) {
-              let e = N(i, s, t);
-              null !== e && (r = e.getContext("2d").getImageData(0, 0, i, s).data)
-            } else r = t.data;
-            return new e(i, s, r)
-          }
-        },
-        $ = new a.Q1f;
-      (class e extends a.dYF {
-        constructor(e, t) {
-          super(e, t, t, t), this.type = a.RQf, this.format = a.GWd, this.minFilter = a.k6q, this.magFilter = a.k6q, this.wrapS = a.ghU, this.wrapT = a.ghU, this.wrapR = a.ghU, this.unpackAlignment = 1, this.needsUpdate = !0, this.colorSpace = a.Zr2, this.domainMin = new a.Pq0(0, 0, 0), this.domainMax = new a.Pq0(1, 1, 1)
-        }
-        get isLookupTexture3D() {
-          return !0
-        }
-        scaleUp(t, r = !0) {
-          let i = this.image;
-          return t <= i.width ? Promise.reject(Error("The target size must be greater than the current size")) : new Promise((s, n) => {
-            let a = URL.createObjectURL(new Blob(['"use strict";(()=>{var O={SCALE_UP:"lut.scaleup"};var _=[new Float32Array(3),new Float32Array(3)],n=[new Float32Array(3),new Float32Array(3),new Float32Array(3),new Float32Array(3)],Z=[[new Float32Array([0,0,0]),new Float32Array([1,0,0]),new Float32Array([1,1,0]),new Float32Array([1,1,1])],[new Float32Array([0,0,0]),new Float32Array([1,0,0]),new Float32Array([1,0,1]),new Float32Array([1,1,1])],[new Float32Array([0,0,0]),new Float32Array([0,0,1]),new Float32Array([1,0,1]),new Float32Array([1,1,1])],[new Float32Array([0,0,0]),new Float32Array([0,1,0]),new Float32Array([1,1,0]),new Float32Array([1,1,1])],[new Float32Array([0,0,0]),new Float32Array([0,1,0]),new Float32Array([0,1,1]),new Float32Array([1,1,1])],[new Float32Array([0,0,0]),new Float32Array([0,0,1]),new Float32Array([0,1,1]),new Float32Array([1,1,1])]];function d(a,t,r,m){let i=r[0]-t[0],e=r[1]-t[1],y=r[2]-t[2],h=a[0]-t[0],A=a[1]-t[1],w=a[2]-t[2],c=e*w-y*A,l=y*h-i*w,x=i*A-e*h,u=Math.sqrt(c*c+l*l+x*x),b=u*.5,s=c/u,F=l/u,f=x/u,p=-(a[0]*s+a[1]*F+a[2]*f),M=m[0]*s+m[1]*F+m[2]*f;return Math.abs(M+p)*b/3}function V(a,t,r,m,i,e){let y=(r+m*t+i*t*t)*4;e[0]=a[y+0],e[1]=a[y+1],e[2]=a[y+2]}function k(a,t,r,m,i,e){let y=r*(t-1),h=m*(t-1),A=i*(t-1),w=Math.floor(y),c=Math.floor(h),l=Math.floor(A),x=Math.ceil(y),u=Math.ceil(h),b=Math.ceil(A),s=y-w,F=h-c,f=A-l;if(w===y&&c===h&&l===A)V(a,t,y,h,A,e);else{let p;s>=F&&F>=f?p=Z[0]:s>=f&&f>=F?p=Z[1]:f>=s&&s>=F?p=Z[2]:F>=s&&s>=f?p=Z[3]:F>=f&&f>=s?p=Z[4]:f>=F&&F>=s&&(p=Z[5]);let[M,g,X,Y]=p,P=_[0];P[0]=s,P[1]=F,P[2]=f;let o=_[1],L=x-w,S=u-c,U=b-l;o[0]=L*M[0]+w,o[1]=S*M[1]+c,o[2]=U*M[2]+l,V(a,t,o[0],o[1],o[2],n[0]),o[0]=L*g[0]+w,o[1]=S*g[1]+c,o[2]=U*g[2]+l,V(a,t,o[0],o[1],o[2],n[1]),o[0]=L*X[0]+w,o[1]=S*X[1]+c,o[2]=U*X[2]+l,V(a,t,o[0],o[1],o[2],n[2]),o[0]=L*Y[0]+w,o[1]=S*Y[1]+c,o[2]=U*Y[2]+l,V(a,t,o[0],o[1],o[2],n[3]);let T=d(g,X,Y,P)*6,q=d(M,X,Y,P)*6,C=d(M,g,Y,P)*6,E=d(M,g,X,P)*6;n[0][0]*=T,n[0][1]*=T,n[0][2]*=T,n[1][0]*=q,n[1][1]*=q,n[1][2]*=q,n[2][0]*=C,n[2][1]*=C,n[2][2]*=C,n[3][0]*=E,n[3][1]*=E,n[3][2]*=E,e[0]=n[0][0]+n[1][0]+n[2][0]+n[3][0],e[1]=n[0][1]+n[1][1]+n[2][1]+n[3][1],e[2]=n[0][2]+n[1][2]+n[2][2]+n[3][2]}}var v=class{static expand(t,r){let m=Math.cbrt(t.length/4),i=new Float32Array(3),e=new t.constructor(r**3*4),y=t instanceof Uint8Array?255:1,h=r**2,A=1/(r-1);for(let w=0;w<r;++w)for(let c=0;c<r;++c)for(let l=0;l<r;++l){let x=l*A,u=c*A,b=w*A,s=Math.round(l+c*r+w*h)*4;k(t,m,x,u,b,i),e[s+0]=i[0],e[s+1]=i[1],e[s+2]=i[2],e[s+3]=y}return e}};self.addEventListener("message",a=>{let t=a.data,r=t.data;switch(t.operation){case O.SCALE_UP:r=v.expand(r,t.size);break}postMessage(r,[r.buffer]),close()});})();\n'], {
-                type: "text/javascript"
-              })),
-              l = new Worker(a);
-            l.addEventListener("error", e => n(e.error)), l.addEventListener("message", r => {
-              let i = new e(r.data, t);
-              this.colorSpace = i.colorSpace, i.type = this.type, i.name = this.name, URL.revokeObjectURL(a), s(i)
-            });
-            let o = r ? [i.data.buffer] : [];
-            l.postMessage({
-              operation: "lut.scaleup",
-              data: i.data,
-              size: t
-            }, o)
-          })
-        }
-        applyLUT(e) {
-          let t = this.image,
-            r = e.image,
-            i = Math.min(t.width, t.height, t.depth);
-          if (i !== Math.min(r.width, r.height, r.depth)) console.error("Size mismatch");
-          else if (e.type !== a.RQf || this.type !== a.RQf) console.error("Both LUTs must be FloatType textures");
-          else if (e.format !== a.GWd || this.format !== a.GWd) console.error("Both LUTs must be RGBA textures");
-          else {
-            let e = t.data,
-              s = r.data,
-              n = i ** 2,
-              a = i - 1;
-            for (let t = 0, r = i ** 3; t < r; ++t) {
-              let r = 4 * t,
-                l = 4 * Math.round(e[r + 0] * a + e[r + 1] * a * i + e[r + 2] * a * n);
-              e[r + 0] = s[l + 0], e[r + 1] = s[l + 1], e[r + 2] = s[l + 2]
-            }
-            this.needsUpdate = !0
-          }
-          return this
-        }
-        convertToUint8() {
-          if (this.type === a.RQf) {
-            let e = this.image.data,
-              t = new Uint8Array(e.length);
-            for (let r = 0, i = e.length; r < i; ++r) t[r] = 255 * e[r] + .5;
-            this.image.data = t, this.type = a.OUM, this.needsUpdate = !0
-          }
-          return this
-        }
-        convertToFloat() {
-          if (this.type === a.OUM) {
-            let e = this.image.data,
-              t = new Float32Array(e.length);
-            for (let r = 0, i = e.length; r < i; ++r) t[r] = e[r] / 255;
-            this.image.data = t, this.type = a.RQf, this.needsUpdate = !0
-          }
-          return this
-        }
-        convertToRGBA() {
-          return console.warn("LookupTexture", "convertToRGBA() is deprecated, LUTs are now RGBA by default"), this
-        }
-        convertLinearToSRGB() {
-          let e = this.image.data;
-          if (this.type === a.RQf) {
-            for (let t = 0, r = e.length; t < r; t += 4) $.fromArray(e, t).convertLinearToSRGB().toArray(e, t);
-            this.colorSpace = a.er$, this.needsUpdate = !0
-          } else console.error("Color space conversion requires FloatType data");
-          return this
-        }
-        convertSRGBToLinear() {
-          let e = this.image.data;
-          if (this.type === a.RQf) {
-            for (let t = 0, r = e.length; t < r; t += 4) $.fromArray(e, t).convertSRGBToLinear().toArray(e, t);
-            this.colorSpace = a.Zr2, this.needsUpdate = !0
-          } else console.error("Color space conversion requires FloatType data");
-          return this
-        }
-        toDataTexture() {
-          let e = this.image.width,
-            t = this.image.height * this.image.depth,
-            r = new a.GYF(this.image.data, e, t);
-          return r.name = this.name, r.type = this.type, r.format = this.format, r.minFilter = a.k6q, r.magFilter = a.k6q, r.wrapS = this.wrapS, r.wrapT = this.wrapT, r.generateMipmaps = !1, r.needsUpdate = !0, this.colorSpace = r.colorSpace, r
-        }
-        static from(t) {
-          let r, i = t.image,
-            {
-              width: s,
-              height: n
-            } = i,
-            a = Math.min(s, n);
-          if (i instanceof Image) {
-            let e = W.from(i).data;
-            if (s > n) {
-              r = new Uint8Array(e.length);
-              for (let t = 0; t < a; ++t)
-                for (let i = 0; i < a; ++i)
-                  for (let s = 0; s < a; ++s) {
-                    let n = (s + t * a + i * a * a) * 4,
-                      l = (s + i * a + t * a * a) * 4;
-                    r[l + 0] = e[n + 0], r[l + 1] = e[n + 1], r[l + 2] = e[n + 2], r[l + 3] = e[n + 3]
-                  }
-            } else r = new Uint8Array(e.buffer)
-          } else r = i.data.slice();
-          let l = new e(r, a);
-          return l.type = t.type, l.name = t.name, t.colorSpace = l.colorSpace, l
-        }
-        static createNeutral(t) {
-          let r = new Float32Array(t ** 3 * 4),
-            i = t ** 2,
-            s = 1 / (t - 1);
-          for (let e = 0; e < t; ++e)
-            for (let n = 0; n < t; ++n)
-              for (let a = 0; a < t; ++a) {
-                let l = (e + n * t + a * i) * 4;
-                r[l + 0] = e * s, r[l + 1] = n * s, r[l + 2] = a * s, r[l + 3] = 1
-              }
-          let n = new e(r, t);
-          return n.name = "neutral", n
-        }
-      });
-      var V = `void mainImage(const in vec4 inputColor,const in vec2 uv,out vec4 outputColor){vec3 noise=vec3(rand(uv*(1.0+time)));
+      a.dYF;
+      var L = `void mainImage(const in vec4 inputColor,const in vec2 uv,out vec4 outputColor){vec3 noise=vec3(rand(uv*(1.0+time)));
 #ifdef PREMULTIPLY
 outputColor=vec4(min(inputColor.rgb*noise,vec3(1.0)),inputColor.a);
 #else
 outputColor=vec4(noise,inputColor.a);
 #endif
 }`,
-        K = class extends M {
+        W = class extends M {
           constructor({
             blendFunction: e = 28,
             premultiply: t = !1
           } = {}) {
-            super("NoiseEffect", V, {
+            super("NoiseEffect", L, {
               blendFunction: e
             }), this.premultiply = t
           }
@@ -1647,7 +1490,7 @@ outputColor=vec4(noise,inputColor.a);
           }
         };
       a.BKk, a.BKk;
-      var X = `uniform float count;
+      var $ = `uniform float count;
 #ifdef SCROLL
 uniform float scrollSpeed;
 #endif
@@ -1656,19 +1499,19 @@ void mainImage(const in vec4 inputColor,const in vec2 uv,out vec4 outputColor){f
 y+=time*scrollSpeed;
 #endif
 vec2 sl=vec2(sin(y*count),cos(y*count));outputColor=vec4(sl.xyx,inputColor.a);}`,
-        Y = class extends M {
+        V = class extends M {
           constructor({
             blendFunction: e = 24,
             density: t = 1.25,
-            scrollSpeed: r = 0
+            scrollSpeed: i = 0
           } = {}) {
-            super("ScanlineEffect", X, {
+            super("ScanlineEffect", $, {
               blendFunction: e,
               uniforms: new Map([
                 ["count", new a.nc$(0)],
                 ["scrollSpeed", new a.nc$(0)]
               ])
-            }), this.resolution = new a.I9Y, this.d = t, this.scrollSpeed = r
+            }), this.resolution = new a.I9Y, this.d = t, this.scrollSpeed = i
           }
           get density() {
             return this.d
@@ -1696,7 +1539,7 @@ vec2 sl=vec2(sin(y*count),cos(y*count));outputColor=vec4(sl.xyx,inputColor.a);}`
       a.BKk;
       a.BKk;
       a.BKk;
-      var Z = `#include <packing>
+      var K = `#include <packing>
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 uniform highp sampler2D depthBuffer;
 #else
@@ -1718,7 +1561,7 @@ vec3 n[4];n[0]=texture2D(normalBuffer,vUv0).rgb;n[1]=texture2D(normalBuffer,vUv1
 vec3 n[4];n[0]=vec3(0.0);n[1]=vec3(0.0);n[2]=vec3(0.0);n[3]=vec3(0.0);
 #endif
 gl_FragColor=vec4(n[index],d[index]);}`,
-        Q = class extends a.BKk {
+        X = class extends a.BKk {
           constructor() {
             super({
               name: "DepthDownsamplingMaterial",
@@ -1734,7 +1577,7 @@ gl_FragColor=vec4(n[index],d[index]);}`,
               toneMapped: !1,
               depthWrite: !1,
               depthTest: !1,
-              fragmentShader: Z,
+              fragmentShader: K,
               vertexShader: "uniform vec2 texelSize;varying vec2 vUv0;varying vec2 vUv1;varying vec2 vUv2;varying vec2 vUv3;void main(){vec2 uv=position.xy*0.5+0.5;vUv0=uv;vUv1=vec2(uv.x,uv.y+texelSize.y);vUv2=vec2(uv.x+texelSize.x,uv.y);vUv3=uv+texelSize;gl_Position=vec4(position.xy,1.0,1.0);}"
             })
           }
@@ -1760,24 +1603,24 @@ gl_FragColor=vec4(n[index],d[index]);}`,
             this.uniforms.texelSize.value.set(1 / e, 1 / t)
           }
         },
-        j = class extends u {
+        Y = class extends u {
           constructor({
             normalBuffer: e = null,
             resolutionScale: t = .5,
-            width: r = U.AUTO_SIZE,
-            height: i = U.AUTO_SIZE,
-            resolutionX: s = r,
-            resolutionY: n = i
+            width: i = E.AUTO_SIZE,
+            height: r = E.AUTO_SIZE,
+            resolutionX: s = i,
+            resolutionY: n = r
           } = {}) {
             super("DepthDownsamplingPass");
-            const l = new Q;
+            let l = new X;
             l.normalBuffer = e, this.fullscreenMaterial = l, this.needsDepthTexture = !0, this.needsSwap = !1, this.renderTarget = new a.nWS(1, 1, {
               minFilter: a.hxR,
               magFilter: a.hxR,
               depthBuffer: !1,
               type: a.RQf
             }), this.renderTarget.texture.name = "DepthDownsamplingPass.Target", this.renderTarget.texture.generateMipmaps = !1;
-            const o = this.resolution = new U(this, s, n, t);
+            let o = this.resolution = new E(this, s, n, t);
             o.addEventListener("change", e => this.setSize(o.baseWidth, o.baseHeight))
           }
           get texture() {
@@ -1792,19 +1635,19 @@ gl_FragColor=vec4(n[index],d[index]);}`,
           setDepthTexture(e, t = a.Rkk) {
             this.fullscreenMaterial.depthBuffer = e, this.fullscreenMaterial.depthPacking = t
           }
-          render(e, t, r, i, s) {
+          render(e, t, i, r, s) {
             e.setRenderTarget(this.renderToScreen ? null : this.renderTarget), e.render(this.scene, this.camera)
           }
           setSize(e, t) {
-            let r = this.resolution;
-            r.setBaseSize(e, t), this.renderTarget.setSize(r.width, r.height), this.fullscreenMaterial.setSize(e, t)
+            let i = this.resolution;
+            i.setBaseSize(e, t), this.renderTarget.setSize(i.width, i.height), this.fullscreenMaterial.setSize(e, t)
           }
-          initialize(e, t, r) {
-            let i = e.getContext();
-            if (!(i.getExtension("EXT_color_buffer_float") || i.getExtension("EXT_color_buffer_half_float"))) throw Error("Rendering to float texture is not supported.")
+          initialize(e, t, i) {
+            let r = e.getContext();
+            if (!(r.getExtension("EXT_color_buffer_float") || r.getExtension("EXT_color_buffer_half_float"))) throw Error("Rendering to float texture is not supported.")
           }
         },
-        q = `#ifdef FRAMEBUFFER_PRECISION_HIGH
+        Z = `#ifdef FRAMEBUFFER_PRECISION_HIGH
 uniform mediump sampler2D inputBuffer;
 #else
 uniform lowp sampler2D inputBuffer;
@@ -1812,21 +1655,21 @@ uniform lowp sampler2D inputBuffer;
 uniform vec4 maskParams;varying vec2 vUv;varying vec2 vUv2;varying vec2 vOffset;float linearGradientMask(const in float x){return smoothstep(maskParams.x,maskParams.y,x)-smoothstep(maskParams.w,maskParams.z,x);}void main(){vec2 dUv=vOffset*(1.0-linearGradientMask(vUv2.y));vec4 sum=texture2D(inputBuffer,vec2(vUv.x-dUv.x,vUv.y+dUv.y));sum+=texture2D(inputBuffer,vec2(vUv.x+dUv.x,vUv.y+dUv.y));sum+=texture2D(inputBuffer,vec2(vUv.x+dUv.x,vUv.y-dUv.y));sum+=texture2D(inputBuffer,vec2(vUv.x-dUv.x,vUv.y-dUv.y));gl_FragColor=sum*0.25;
 #include <colorspace_fragment>
 }`,
-        J = class extends R {
+        j = class extends _ {
           constructor({
             kernelSize: e = 2,
             offset: t = 0,
-            rotation: r = 0,
-            focusArea: i = .4,
+            rotation: i = 0,
+            focusArea: r = .4,
             feather: s = .3
           } = {}) {
-            super(), this.fragmentShader = q, this.vertexShader = "uniform vec4 texelSize;uniform float kernel;uniform float scale;uniform float aspect;uniform vec2 rotation;varying vec2 vUv;varying vec2 vUv2;varying vec2 vOffset;void main(){vec2 uv=position.xy*0.5+0.5;vUv=uv;vUv2=(uv-0.5)*2.0*vec2(aspect,1.0);vUv2=vec2(dot(rotation,vUv2),dot(rotation,vec2(vUv2.y,-vUv2.x)));vOffset=(texelSize.xy*vec2(kernel)+texelSize.zw)*scale;gl_Position=vec4(position.xy,1.0,1.0);}", this.kernelSize = e, this.uniforms.aspect = new a.nc$(1), this.uniforms.rotation = new a.nc$(new a.I9Y), this.uniforms.maskParams = new a.nc$(new a.IUQ), this._offset = t, this._focusArea = i, this._feather = s, this.rotation = r, this.updateParams()
+            super(), this.fragmentShader = Z, this.vertexShader = "uniform vec4 texelSize;uniform float kernel;uniform float scale;uniform float aspect;uniform vec2 rotation;varying vec2 vUv;varying vec2 vUv2;varying vec2 vOffset;void main(){vec2 uv=position.xy*0.5+0.5;vUv=uv;vUv2=(uv-0.5)*2.0*vec2(aspect,1.0);vUv2=vec2(dot(rotation,vUv2),dot(rotation,vec2(vUv2.y,-vUv2.x)));vOffset=(texelSize.xy*vec2(kernel)+texelSize.zw)*scale;gl_Position=vec4(position.xy,1.0,1.0);}", this.kernelSize = e, this.uniforms.aspect = new a.nc$(1), this.uniforms.rotation = new a.nc$(new a.I9Y), this.uniforms.maskParams = new a.nc$(new a.IUQ), this._offset = t, this._focusArea = r, this._feather = s, this.rotation = i, this.updateParams()
           }
           updateParams() {
             let e = this.uniforms.maskParams.value,
               t = Math.max(this.focusArea, 0),
-              r = Math.max(t - this.feather, 0);
-            e.set(this.offset - t, this.offset - r, this.offset + t, this.offset + r)
+              i = Math.max(t - this.feather, 0);
+            e.set(this.offset - t, this.offset - i, this.offset + t, this.offset + i)
           }
           get rotation() {
             return Math.acos(this.uniforms.rotation.value.x)
@@ -1856,50 +1699,50 @@ uniform vec4 maskParams;varying vec2 vUv;varying vec2 vUv2;varying vec2 vOffset;
             super.setSize(e, t), this.uniforms.aspect.value = e / t
           }
         },
-        ee = class extends F {
+        Q = class extends z {
           constructor({
             offset: e = 0,
             rotation: t = 0,
-            focusArea: r = .4,
-            feather: i = .3,
+            focusArea: i = .4,
+            feather: r = .3,
             kernelSize: s = 2,
             resolutionScale: n = .5,
-            resolutionX: a = U.AUTO_SIZE,
-            resolutionY: l = U.AUTO_SIZE
+            resolutionX: a = E.AUTO_SIZE,
+            resolutionY: l = E.AUTO_SIZE
           } = {}) {
             super({
               kernelSize: s,
               resolutionScale: n,
               resolutionX: a,
               resolutionY: l
-            }), this.blurMaterial = new J({
+            }), this.blurMaterial = new j({
               kernelSize: s,
               offset: e,
               rotation: t,
-              focusArea: r,
-              feather: i
+              focusArea: i,
+              feather: r
             })
           }
         },
-        et = `#ifdef FRAMEBUFFER_PRECISION_HIGH
+        q = `#ifdef FRAMEBUFFER_PRECISION_HIGH
 uniform mediump sampler2D map;
 #else
 uniform lowp sampler2D map;
 #endif
 uniform vec2 maskParams;varying vec2 vUv2;float linearGradientMask(const in float x){return step(maskParams.x,x)-step(maskParams.y,x);}void mainImage(const in vec4 inputColor,const in vec2 uv,out vec4 outputColor){float mask=linearGradientMask(vUv2.y);vec4 texel=texture2D(map,uv);outputColor=mix(texel,inputColor,mask);}`,
-        er = class extends M {
+        J = class extends M {
           constructor({
             blendFunction: e,
             offset: t = 0,
-            rotation: r = 0,
-            focusArea: i = .4,
+            rotation: i = 0,
+            focusArea: r = .4,
             feather: s = .3,
             kernelSize: n = 2,
             resolutionScale: l = .5,
-            resolutionX: o = U.AUTO_SIZE,
-            resolutionY: u = U.AUTO_SIZE
+            resolutionX: o = E.AUTO_SIZE,
+            resolutionY: u = E.AUTO_SIZE
           } = {}) {
-            super("TiltShiftEffect", et, {
+            super("TiltShiftEffect", q, {
               vertexShader: "uniform vec2 rotation;varying vec2 vUv2;void mainSupport(const in vec2 uv){vUv2=(uv-0.5)*2.0*vec2(aspect,1.0);vUv2=vec2(dot(rotation,vUv2),dot(rotation,vec2(vUv2.y,-vUv2.x)));}",
               blendFunction: e,
               uniforms: new Map([
@@ -1907,20 +1750,20 @@ uniform vec2 maskParams;varying vec2 vUv2;float linearGradientMask(const in floa
                 ["maskParams", new a.nc$(new a.I9Y)],
                 ["map", new a.nc$(null)]
               ])
-            }), this._offset = t, this._focusArea = i, this._feather = s, this.renderTarget = new a.nWS(1, 1, {
+            }), this._offset = t, this._focusArea = r, this._feather = s, this.renderTarget = new a.nWS(1, 1, {
               depthBuffer: !1
-            }), this.renderTarget.texture.name = "TiltShift.Target", this.uniforms.get("map").value = this.renderTarget.texture, this.blurPass = new ee({
+            }), this.renderTarget.texture.name = "TiltShift.Target", this.uniforms.get("map").value = this.renderTarget.texture, this.blurPass = new Q({
               kernelSize: n,
               resolutionScale: l,
               resolutionX: o,
               resolutionY: u,
               offset: t,
-              rotation: r,
-              focusArea: i,
+              rotation: i,
+              focusArea: r,
               feather: s
             });
-            const h = this.resolution = new U(this, o, u, l);
-            h.addEventListener("change", e => this.setSize(h.baseWidth, h.baseHeight)), this.rotation = r, this.updateParams()
+            let h = this.resolution = new E(this, o, u, l);
+            h.addEventListener("change", e => this.setSize(h.baseWidth, h.baseHeight)), this.rotation = i, this.updateParams()
           }
           updateParams() {
             let e = this.uniforms.get("maskParams").value,
@@ -1955,21 +1798,21 @@ uniform vec2 maskParams;varying vec2 vUv2;float linearGradientMask(const in floa
             return 0
           }
           set bias(e) {}
-          update(e, t, r) {
+          update(e, t, i) {
             this.blurPass.render(e, t, this.renderTarget)
           }
           setSize(e, t) {
-            let r = this.resolution;
-            r.setBaseSize(e, t), this.renderTarget.setSize(r.width, r.height), this.blurPass.resolution.copy(r)
+            let i = this.resolution;
+            i.setBaseSize(e, t), this.renderTarget.setSize(i.width, i.height), this.blurPass.resolution.copy(i)
           }
-          initialize(e, t, r) {
-            this.blurPass.initialize(e, t, r), void 0 !== r && (this.renderTarget.texture.type = r, null !== e && e.outputColorSpace === a.er$ && (this.renderTarget.texture.colorSpace = a.er$))
+          initialize(e, t, i) {
+            this.blurPass.initialize(e, t, i), void 0 !== i && (this.renderTarget.texture.type = i, null !== e && e.outputColorSpace === a.er$ && (this.renderTarget.texture.colorSpace = a.er$))
           }
         };
       a.BKk;
       a.BKk;
       a.BKk;
-      var ei = `#include <common>
+      var ee = `#include <common>
 #include <packing>
 #include <dithering_pars_fragment>
 #define packFloatToRGBA(v) packDepthToRGBA(v)
@@ -2009,8 +1852,8 @@ return orthographicDepthToViewZ(depth,cameraNear,cameraFar);
 #endif
 #include <dithering_fragment>
 }`,
-        es = class extends a.BKk {
-          constructor(e, t, r, i, s = !1) {
+        et = class extends a.BKk {
+          constructor(e, t, i, r, s = !1) {
             super({
               name: "EffectMaterial",
               defines: {
@@ -2033,7 +1876,7 @@ return orthographicDepthToViewZ(depth,cameraNear,cameraFar);
               depthWrite: !1,
               depthTest: !1,
               dithering: s
-            }), e && this.setShaderParts(e), t && this.setDefines(t), r && this.setUniforms(r), this.copyCameraSettings(i)
+            }), e && this.setShaderParts(e), t && this.setDefines(t), i && this.setUniforms(i), this.copyCameraSettings(r)
           }
           set inputBuffer(e) {
             this.uniforms.inputBuffer.value = e
@@ -2060,7 +1903,7 @@ return orthographicDepthToViewZ(depth,cameraNear,cameraFar);
             this.setShaderParts(e.shaderParts), this.setDefines(e.defines), this.setUniforms(e.uniforms), this.setExtensions(e.extensions)
           }
           setShaderParts(e) {
-            return this.fragmentShader = ei.replace(x.FRAGMENT_HEAD, e.get(x.FRAGMENT_HEAD) || "").replace(x.FRAGMENT_MAIN_UV, e.get(x.FRAGMENT_MAIN_UV) || "").replace(x.FRAGMENT_MAIN_IMAGE, e.get(x.FRAGMENT_MAIN_IMAGE) || ""), this.vertexShader = "uniform vec2 resolution;uniform vec2 texelSize;uniform float cameraNear;uniform float cameraFar;uniform float aspect;uniform float time;varying vec2 vUv;VERTEX_HEAD void main(){vUv=position.xy*0.5+0.5;VERTEX_MAIN_SUPPORT gl_Position=vec4(position.xy,1.0,1.0);}".replace(x.VERTEX_HEAD, e.get(x.VERTEX_HEAD) || "").replace(x.VERTEX_MAIN_SUPPORT, e.get(x.VERTEX_MAIN_SUPPORT) || ""), this.needsUpdate = !0, this
+            return this.fragmentShader = ee.replace(S.FRAGMENT_HEAD, e.get(S.FRAGMENT_HEAD) || "").replace(S.FRAGMENT_MAIN_UV, e.get(S.FRAGMENT_MAIN_UV) || "").replace(S.FRAGMENT_MAIN_IMAGE, e.get(S.FRAGMENT_MAIN_IMAGE) || ""), this.vertexShader = "uniform vec2 resolution;uniform vec2 texelSize;uniform float cameraNear;uniform float cameraFar;uniform float aspect;uniform float time;varying vec2 vUv;VERTEX_HEAD void main(){vUv=position.xy*0.5+0.5;VERTEX_MAIN_SUPPORT gl_Position=vec4(position.xy,1.0,1.0);}".replace(S.VERTEX_HEAD, e.get(S.VERTEX_HEAD) || "").replace(S.VERTEX_MAIN_SUPPORT, e.get(S.VERTEX_MAIN_SUPPORT) || ""), this.needsUpdate = !0, this
           }
           setDefines(e) {
             for (let t of e.entries()) this.defines[t[0]] = t[1];
@@ -2102,27 +1945,25 @@ return orthographicDepthToViewZ(depth,cameraNear,cameraFar);
             e && (this.uniforms.cameraNear.value = e.near, this.uniforms.cameraFar.value = e.far, e instanceof a.ubm ? this.defines.PERSPECTIVE_CAMERA = "1" : delete this.defines.PERSPECTIVE_CAMERA, this.needsUpdate = !0)
           }
           setSize(e, t) {
-            let r = this.uniforms;
-            r.resolution.value.set(e, t), r.texelSize.value.set(1 / e, 1 / t), r.aspect.value = e / t
+            let i = this.uniforms;
+            i.resolution.value.set(e, t), i.texelSize.value.set(1 / e, 1 / t), i.aspect.value = e / t
           }
           static get Section() {
-            return x
+            return S
           }
         };
-      a.BKk, a.sPf.replace(/\D+/g, "");
-      var en = 255 / 256;
 
-      function ea(e, t, r) {
-        for (let i of t) {
-          let t = "$1" + e + i.charAt(0).toUpperCase() + i.slice(1),
-            s = RegExp("([^\\.])(\\b" + i + "\\b)", "g");
-          for (let e of r.entries()) null !== e[1] && r.set(e[0], e[1].replace(s, t))
+      function ei(e, t, i) {
+        for (let r of t) {
+          let t = "$1" + e + r.charAt(0).toUpperCase() + r.slice(1),
+            s = RegExp("([^\\.])(\\b" + r + "\\b)", "g");
+          for (let e of i.entries()) null !== e[1] && i.set(e[0], e[1].replace(s, t))
         }
       }
-      new Float32Array([255 / 256 / 0x1000000, 255 / 256 / 65536, 255 / 256 / 256, 255 / 256]), new Float32Array([en, en / 256, en / 65536, 1 / 0x1000000]);
-      var el = class extends u {
+      a.BKk, a.sPf.replace(/\D+/g, "");
+      var er = class extends u {
           constructor(e, ...t) {
-            super("EffectPass"), this.fullscreenMaterial = new es(null, null, null, e), this.listener = e => this.handleEvent(e), this.effects = [], this.setEffects(t), this.skipRendering = !1, this.minTime = 1, this.maxTime = 1 / 0, this.timeScale = 1
+            super("EffectPass"), this.fullscreenMaterial = new et(null, null, null, e), this.listener = e => this.handleEvent(e), this.effects = [], this.setEffects(t), this.skipRendering = !1, this.minTime = 1, this.maxTime = 1 / 0, this.timeScale = 1
           }
           set mainScene(e) {
             for (let t of this.effects) t.mainScene = e
@@ -2148,64 +1989,64 @@ return orthographicDepthToViewZ(depth,cameraNear,cameraFar);
             for (let t of (this.effects = e.sort((e, t) => t.attributes - e.attributes), this.effects)) t.addEventListener("change", this.listener)
           }
           updateMaterial() {
-            let e = new S,
+            let e = new y,
               t = 0;
-            for (let r of this.effects)
-              if (9 === r.blendMode.blendFunction) e.attributes |= 1 & r.getAttributes();
-              else if ((e.attributes & r.getAttributes() & 2) != 0) throw Error(`Convolution effects cannot be merged (${r.name})`);
-            else ! function(e, t, r) {
-              let i = t.getFragmentShader(),
+            for (let i of this.effects)
+              if (9 === i.blendMode.blendFunction) e.attributes |= 1 & i.getAttributes();
+              else if ((e.attributes & i.getAttributes() & 2) != 0) throw Error(`Convolution effects cannot be merged (${i.name})`);
+            else ! function(e, t, i) {
+              let r = t.getFragmentShader(),
                 s = t.getVertexShader(),
-                n = void 0 !== i && /mainImage/.test(i),
-                l = void 0 !== i && /mainUv/.test(i);
-              if (r.attributes |= t.getAttributes(), void 0 === i) throw Error(`Missing fragment shader (${t.name})`);
-              if (l && (2 & r.attributes) != 0) throw Error(`Effects that transform UVs are incompatible with convolution effects (${t.name})`);
+                n = void 0 !== r && /mainImage/.test(r),
+                l = void 0 !== r && /mainUv/.test(r);
+              if (i.attributes |= t.getAttributes(), void 0 === r) throw Error(`Missing fragment shader (${t.name})`);
+              if (l && (2 & i.attributes) != 0) throw Error(`Effects that transform UVs are incompatible with convolution effects (${t.name})`);
               if (n || l) {
                 let o = /\w+\s+(\w+)\([\w\s,]*\)\s*{/g,
-                  u = r.shaderParts,
-                  h = u.get(x.FRAGMENT_HEAD) || "",
-                  c = u.get(x.FRAGMENT_MAIN_UV) || "",
-                  d = u.get(x.FRAGMENT_MAIN_IMAGE) || "",
-                  f = u.get(x.VERTEX_HEAD) || "",
-                  p = u.get(x.VERTEX_MAIN_SUPPORT) || "",
-                  v = new Set,
+                  u = i.shaderParts,
+                  h = u.get(S.FRAGMENT_HEAD) || "",
+                  c = u.get(S.FRAGMENT_MAIN_UV) || "",
+                  d = u.get(S.FRAGMENT_MAIN_IMAGE) || "",
+                  f = u.get(S.VERTEX_HEAD) || "",
+                  v = u.get(S.VERTEX_MAIN_SUPPORT) || "",
+                  p = new Set,
                   m = new Set;
                 if (l && (c += `	${e}MainUv(UV);
-`, r.uvTransformation = !0), null !== s && /mainSupport/.test(s)) {
+`, i.uvTransformation = !0), null !== s && /mainSupport/.test(s)) {
                   let t = /mainSupport *\([\w\s]*?uv\s*?\)/.test(s);
-                  for (let i of (p += `	${e}MainSupport(`, p += t ? "vUv);\n" : ");\n", s.matchAll(/(?:varying\s+\w+\s+([\S\s]*?);)/g)))
-                    for (let e of i[1].split(/\s*,\s*/)) r.varyings.add(e), v.add(e), m.add(e);
+                  for (let r of (v += `	${e}MainSupport(`, v += t ? "vUv);\n" : ");\n", s.matchAll(/(?:varying\s+\w+\s+([\S\s]*?);)/g)))
+                    for (let e of r[1].split(/\s*,\s*/)) i.varyings.add(e), p.add(e), m.add(e);
                   for (let e of s.matchAll(o)) m.add(e[1])
                 }
-                for (let e of i.matchAll(o)) m.add(e[1]);
+                for (let e of r.matchAll(o)) m.add(e[1]);
                 for (let e of t.defines.keys()) m.add(e.replace(/\([\w\s,]*\)/g, ""));
                 for (let e of t.uniforms.keys()) m.add(e);
-                m.delete("while"), m.delete("for"), m.delete("if"), t.uniforms.forEach((t, i) => r.uniforms.set(e + i.charAt(0).toUpperCase() + i.slice(1), t)), t.defines.forEach((t, i) => r.defines.set(e + i.charAt(0).toUpperCase() + i.slice(1), t));
+                m.delete("while"), m.delete("for"), m.delete("if"), t.uniforms.forEach((t, r) => i.uniforms.set(e + r.charAt(0).toUpperCase() + r.slice(1), t)), t.defines.forEach((t, r) => i.defines.set(e + r.charAt(0).toUpperCase() + r.slice(1), t));
                 let g = new Map([
-                  ["fragment", i],
+                  ["fragment", r],
                   ["vertex", s]
                 ]);
-                ea(e, m, r.defines), ea(e, m, g), i = g.get("fragment"), s = g.get("vertex");
-                let y = t.blendMode;
-                if (r.blendModes.set(y.blendFunction, y), n) {
-                  null !== t.inputColorSpace && t.inputColorSpace !== r.colorSpace && (d += t.inputColorSpace === a.er$ ? "color0 = sRGBTransferOETF(color0);\n	" : "color0 = sRGBToLinear(color0);\n	"), t.outputColorSpace !== a.jf0 ? r.colorSpace = t.outputColorSpace : null !== t.inputColorSpace && (r.colorSpace = t.inputColorSpace), d += `${e}MainImage(color0, UV, `, (1 & r.attributes) != 0 && /MainImage *\([\w\s,]*?depth[\w\s,]*?\)/.test(i) && (d += "depth, ", r.readDepth = !0), d += "color1);\n	";
+                ei(e, m, i.defines), ei(e, m, g), r = g.get("fragment"), s = g.get("vertex");
+                let x = t.blendMode;
+                if (i.blendModes.set(x.blendFunction, x), n) {
+                  null !== t.inputColorSpace && t.inputColorSpace !== i.colorSpace && (d += t.inputColorSpace === a.er$ ? "color0 = sRGBTransferOETF(color0);\n	" : "color0 = sRGBToLinear(color0);\n	"), t.outputColorSpace !== a.jf0 ? i.colorSpace = t.outputColorSpace : null !== t.inputColorSpace && (i.colorSpace = t.inputColorSpace), d += `${e}MainImage(color0, UV, `, (1 & i.attributes) != 0 && /MainImage *\([\w\s,]*?depth[\w\s,]*?\)/.test(r) && (d += "depth, ", i.readDepth = !0), d += "color1);\n	";
                   let s = e + "BlendOpacity";
-                  r.uniforms.set(s, y.opacity), d += `color0 = blend${y.blendFunction}(color0, color1, ${s});
+                  i.uniforms.set(s, x.opacity), d += `color0 = blend${x.blendFunction}(color0, color1, ${s});
 
 	`, h += `uniform float ${s};
 
 `
                 }
-                if (h += i + "\n", null !== s && (f += s + "\n"), u.set(x.FRAGMENT_HEAD, h), u.set(x.FRAGMENT_MAIN_UV, c), u.set(x.FRAGMENT_MAIN_IMAGE, d), u.set(x.VERTEX_HEAD, f), u.set(x.VERTEX_MAIN_SUPPORT, p), null !== t.extensions)
-                  for (let e of t.extensions) r.extensions.add(e)
+                if (h += r + "\n", null !== s && (f += s + "\n"), u.set(S.FRAGMENT_HEAD, h), u.set(S.FRAGMENT_MAIN_UV, c), u.set(S.FRAGMENT_MAIN_IMAGE, d), u.set(S.VERTEX_HEAD, f), u.set(S.VERTEX_MAIN_SUPPORT, v), null !== t.extensions)
+                  for (let e of t.extensions) i.extensions.add(e)
               } else throw Error(`Could not find mainImage or mainUv function (${t.name})`)
-            }("e" + t++, r, e);
-            let r = e.shaderParts.get(x.FRAGMENT_HEAD),
-              i = e.shaderParts.get(x.FRAGMENT_MAIN_IMAGE),
-              s = e.shaderParts.get(x.FRAGMENT_MAIN_UV),
+            }("e" + t++, i, e);
+            let i = e.shaderParts.get(S.FRAGMENT_HEAD),
+              r = e.shaderParts.get(S.FRAGMENT_MAIN_IMAGE),
+              s = e.shaderParts.get(S.FRAGMENT_MAIN_UV),
               n = /\bblend\b/g;
-            for (let t of e.blendModes.values()) r += t.getShaderCode().replace(n, `blend${t.blendFunction}`) + "\n";
-            for (let [t, n] of((1 & e.attributes) != 0 ? (e.readDepth && (i = "float depth = readDepth(UV);\n\n	" + i), this.needsDepthTexture = null === this.getDepthTexture()) : this.needsDepthTexture = !1, e.colorSpace === a.er$ && (i += "color0 = sRGBToLinear(color0);\n	"), e.uvTransformation ? (s = "vec2 transformedUv = vUv;\n" + s, e.defines.set("UV", "transformedUv")) : e.defines.set("UV", "vUv"), e.shaderParts.set(x.FRAGMENT_HEAD, r), e.shaderParts.set(x.FRAGMENT_MAIN_IMAGE, i), e.shaderParts.set(x.FRAGMENT_MAIN_UV, s), e.shaderParts)) null !== n && e.shaderParts.set(t, n.trim().replace(/^#/, "\n#"));
+            for (let t of e.blendModes.values()) i += t.getShaderCode().replace(n, `blend${t.blendFunction}`) + "\n";
+            for (let [t, n] of((1 & e.attributes) != 0 ? (e.readDepth && (r = "float depth = readDepth(UV);\n\n	" + r), this.needsDepthTexture = null === this.getDepthTexture()) : this.needsDepthTexture = !1, e.colorSpace === a.er$ && (r += "color0 = sRGBToLinear(color0);\n	"), e.uvTransformation ? (s = "vec2 transformedUv = vUv;\n" + s, e.defines.set("UV", "transformedUv")) : e.defines.set("UV", "vUv"), e.shaderParts.set(S.FRAGMENT_HEAD, i), e.shaderParts.set(S.FRAGMENT_MAIN_IMAGE, r), e.shaderParts.set(S.FRAGMENT_MAIN_UV, s), e.shaderParts)) null !== n && e.shaderParts.set(t, n.trim().replace(/^#/, "\n#"));
             this.skipRendering = 0 === t, this.needsSwap = !this.skipRendering, this.fullscreenMaterial.setShaderData(e)
           }
           recompile() {
@@ -2215,21 +2056,21 @@ return orthographicDepthToViewZ(depth,cameraNear,cameraFar);
             return this.fullscreenMaterial.depthBuffer
           }
           setDepthTexture(e, t = a.Rkk) {
-            for (let r of (this.fullscreenMaterial.depthBuffer = e, this.fullscreenMaterial.depthPacking = t, this.effects)) r.setDepthTexture(e, t)
+            for (let i of (this.fullscreenMaterial.depthBuffer = e, this.fullscreenMaterial.depthPacking = t, this.effects)) i.setDepthTexture(e, t)
           }
-          render(e, t, r, i, s) {
-            for (let r of this.effects) r.update(e, t, i);
+          render(e, t, i, r, s) {
+            for (let i of this.effects) i.update(e, t, r);
             if (!this.skipRendering || this.renderToScreen) {
               let s = this.fullscreenMaterial;
-              s.inputBuffer = t.texture, s.time += i * this.timeScale, e.setRenderTarget(this.renderToScreen ? null : r), e.render(this.scene, this.camera)
+              s.inputBuffer = t.texture, s.time += r * this.timeScale, e.setRenderTarget(this.renderToScreen ? null : i), e.render(this.scene, this.camera)
             }
           }
           setSize(e, t) {
-            for (let r of (this.fullscreenMaterial.setSize(e, t), this.effects)) r.setSize(e, t)
+            for (let i of (this.fullscreenMaterial.setSize(e, t), this.effects)) i.setSize(e, t)
           }
-          initialize(e, t, r) {
-            for (let i of (this.renderer = e, this.effects)) i.initialize(e, t, r);
-            this.updateMaterial(), void 0 !== r && r !== a.OUM && (this.fullscreenMaterial.defines.FRAMEBUFFER_PRECISION_HIGH = "1")
+          initialize(e, t, i) {
+            for (let r of (this.renderer = e, this.effects)) r.initialize(e, t, i);
+            this.updateMaterial(), void 0 !== i && i !== a.OUM && (this.fullscreenMaterial.defines.FRAMEBUFFER_PRECISION_HIGH = "1")
           }
           dispose() {
             for (let e of (super.dispose(), this.effects)) e.removeEventListener("change", this.listener), e.dispose()
@@ -2238,24 +2079,24 @@ return orthographicDepthToViewZ(depth,cameraNear,cameraFar);
             "change" === e.type && this.recompile()
           }
         },
-        eo = class extends u {
+        es = class extends u {
           constructor(e, t, {
-            renderTarget: r,
-            resolutionScale: i = 1,
-            width: s = U.AUTO_SIZE,
-            height: n = U.AUTO_SIZE,
+            renderTarget: i,
+            resolutionScale: r = 1,
+            width: s = E.AUTO_SIZE,
+            height: n = E.AUTO_SIZE,
             resolutionX: l = s,
             resolutionY: o = n
           } = {}) {
-            super("NormalPass"), this.needsSwap = !1, this.renderPass = new L(e, t, new a.qBx);
-            const u = this.renderPass;
+            super("NormalPass"), this.needsSwap = !1, this.renderPass = new N(e, t, new a.qBx);
+            let u = this.renderPass;
             u.ignoreBackground = !0, u.skipShadowMapUpdate = !0;
-            const h = u.getClearPass();
-            h.overrideClearColor = new a.Q1f(7829503), h.overrideClearAlpha = 1, this.renderTarget = r, void 0 === this.renderTarget && (this.renderTarget = new a.nWS(1, 1, {
+            let h = u.getClearPass();
+            h.overrideClearColor = new a.Q1f(7829503), h.overrideClearAlpha = 1, this.renderTarget = i, void 0 === this.renderTarget && (this.renderTarget = new a.nWS(1, 1, {
               minFilter: a.hxR,
               magFilter: a.hxR
             }), this.renderTarget.texture.name = "NormalPass.Target");
-            const c = this.resolution = new U(this, l, o, i);
+            let c = this.resolution = new E(this, l, o, r);
             c.addEventListener("change", e => this.setSize(c.baseWidth, c.baseHeight))
           }
           set mainScene(e) {
@@ -2279,21 +2120,21 @@ return orthographicDepthToViewZ(depth,cameraNear,cameraFar);
           setResolutionScale(e) {
             this.resolution.scale = e
           }
-          render(e, t, r, i, s) {
+          render(e, t, i, r, s) {
             let n = this.renderToScreen ? null : this.renderTarget;
             this.renderPass.render(e, n, n)
           }
           setSize(e, t) {
-            let r = this.resolution;
-            r.setBaseSize(e, t), this.renderTarget.setSize(r.width, r.height)
+            let i = this.resolution;
+            i.setBaseSize(e, t), this.renderTarget.setSize(i.width, i.height)
           }
         };
 
-      function eu(e, t, r, i) {
+      function en(e, t, i, r) {
         var s;
-        return (s = e + (t - e) * .75) + (r + (i - r) * .75 - s) * .875
+        return (s = e + (t - e) * .75) + (i + (r - i) * .75 - s) * .875
       }
-      new Float32Array(3), new Float32Array(3), new Float32Array(3), new Float32Array(3), new Float32Array(3), new Float32Array(3), new Float32Array([0, 0, 0]), new Float32Array([1, 0, 0]), new Float32Array([1, 1, 0]), new Float32Array([1, 1, 1]), new Float32Array([0, 0, 0]), new Float32Array([1, 0, 0]), new Float32Array([1, 0, 1]), new Float32Array([1, 1, 1]), new Float32Array([0, 0, 0]), new Float32Array([0, 0, 1]), new Float32Array([1, 0, 1]), new Float32Array([1, 1, 1]), new Float32Array([0, 0, 0]), new Float32Array([0, 1, 0]), new Float32Array([1, 1, 0]), new Float32Array([1, 1, 1]), new Float32Array([0, 0, 0]), new Float32Array([0, 1, 0]), new Float32Array([0, 1, 1]), new Float32Array([1, 1, 1]), new Float32Array([0, 0, 0]), new Float32Array([0, 0, 1]), new Float32Array([0, 1, 1]), new Float32Array([1, 1, 1]), new Float32Array(2), new Float32Array(2), new Float32Array([0, -.25, .25, -.125, .125, -.375, .375]), new Float32Array([0, 0]), new Float32Array([.25, -.25]), new Float32Array([-.25, .25]), new Float32Array([.125, -.125]), new Float32Array([-.125, .125]), new Uint8Array([0, 0]), new Uint8Array([3, 0]), new Uint8Array([0, 3]), new Uint8Array([3, 3]), new Uint8Array([1, 0]), new Uint8Array([4, 0]), new Uint8Array([1, 3]), new Uint8Array([4, 3]), new Uint8Array([0, 1]), new Uint8Array([3, 1]), new Uint8Array([0, 4]), new Uint8Array([3, 4]), new Uint8Array([1, 1]), new Uint8Array([4, 1]), new Uint8Array([1, 4]), new Uint8Array([4, 4]), new Uint8Array([0, 0]), new Uint8Array([1, 0]), new Uint8Array([0, 2]), new Uint8Array([1, 2]), new Uint8Array([2, 0]), new Uint8Array([3, 0]), new Uint8Array([2, 2]), new Uint8Array([3, 2]), new Uint8Array([0, 1]), new Uint8Array([1, 1]), new Uint8Array([0, 3]), new Uint8Array([1, 3]), new Uint8Array([2, 1]), new Uint8Array([3, 1]), new Uint8Array([2, 3]), new Uint8Array([3, 3]), eu(0, 0, 0, 0), new Float32Array([0, 0, 0, 0]), eu(0, 0, 0, 1), new Float32Array([0, 0, 0, 1]), eu(0, 0, 1, 0), new Float32Array([0, 0, 1, 0]), eu(0, 0, 1, 1), new Float32Array([0, 0, 1, 1]), eu(0, 1, 0, 0), new Float32Array([0, 1, 0, 0]), eu(0, 1, 0, 1), new Float32Array([0, 1, 0, 1]), eu(0, 1, 1, 0), new Float32Array([0, 1, 1, 0]), eu(0, 1, 1, 1), new Float32Array([0, 1, 1, 1]), eu(1, 0, 0, 0), new Float32Array([1, 0, 0, 0]), eu(1, 0, 0, 1), new Float32Array([1, 0, 0, 1]), eu(1, 0, 1, 0), new Float32Array([1, 0, 1, 0]), eu(1, 0, 1, 1), new Float32Array([1, 0, 1, 1]), eu(1, 1, 0, 0), new Float32Array([1, 1, 0, 0]), eu(1, 1, 0, 1), new Float32Array([1, 1, 0, 1]), eu(1, 1, 1, 0), new Float32Array([1, 1, 1, 0]), eu(1, 1, 1, 1), new Float32Array([1, 1, 1, 1])
+      en(0, 0, 0, 0), en(0, 0, 0, 1), en(0, 0, 1, 0), en(0, 0, 1, 1), en(0, 1, 0, 0), en(0, 1, 0, 1), en(0, 1, 1, 0), en(0, 1, 1, 1), en(1, 0, 0, 0), en(1, 0, 0, 1), en(1, 0, 1, 0), en(1, 0, 1, 1), en(1, 1, 0, 0), en(1, 1, 0, 1), en(1, 1, 1, 0), en(1, 1, 1, 1)
     }
   }
 ]);
