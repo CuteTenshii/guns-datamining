@@ -147,7 +147,7 @@
     "config.premium.portfolio_section_gap": "number",
     "config.premium.portfolio_section_stagger": "string",
     "config.premium.second_tab": "object",
-    "config.premium.second_tab.timezone": "string",
+    "config.premium.second_tab.discord": "string",
     "config.premium.second_tab_enabled": "boolean",
     "config.premium.show_url": "boolean",
     "config.premium.text_align": "string",
