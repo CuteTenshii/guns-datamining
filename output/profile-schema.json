@@ -200,9 +200,11 @@
     "verified": "boolean"
   },
   "badges": [
+    "black_week_2026",
     "bughunter",
     "christmas_2024",
     "christmas_2025",
+    "christmas_2026",
     "domain_legend",
     "donor",
     "easter_2025",

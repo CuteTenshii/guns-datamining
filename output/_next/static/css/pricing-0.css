@@ -3234,3 +3234,104 @@ html.rtl .GUNS__d8-26a669a3-c76077fb-d9f1319c {
     min-width: 300px
   }
 }
+
+.GUNS__3b-91640b16-140e038e-9dca56d4 {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px;
+  background: linear-gradient(120deg, #16362c, #101c18);
+  border: 2px solid #315c49;
+  border-radius: 20px
+}
+
+.GUNS__f4-b65fd31a-8df52be5-caede48f {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 23px;
+  color: #fafafa;
+  font-weight: 500;
+  text-align: center
+}
+
+.GUNS__3b-91640b16-140e038e-9dca56d4 .GUNS__f4-b65fd31a-8df52be5-caede48f {
+  justify-content: flex-start;
+  font-size: 20px
+}
+
+.GUNS__4f-8a312ba3-cd7dbbda-f1457c09 {
+  font-size: 16px;
+  color: #b7c8be;
+  font-weight: 400;
+  line-height: 1.5
+}
+
+.GUNS__67-b2590f74-17cf2ee4-c6b2c4f9 {
+  margin-top: 10px;
+  padding: 0 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  max-width: 570px;
+  text-align: center
+}
+
+.GUNS__c1-40ec057c-a7032343-32df84c8 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 8px;
+  border: 2px solid #315c49;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #224b39, #12251d);
+  font-size: 42px
+}
+
+.GUNS__25-76a97802-24d71f92-839f04f3 {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px
+}
+
+.GUNS__25-76a97802-24d71f92-839f04f3 a {
+  background-color: #23563f;
+  border: 2px solid #3e8061;
+  padding: 9px 17px;
+  border-radius: 20px;
+  color: #fafafa;
+  cursor: pointer;
+  transition: .2s;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center
+}
+
+.GUNS__25-76a97802-24d71f92-839f04f3 a:hover {
+  background-color: #2e6a4e;
+  border-color: #d9b66f
+}
+
+.GUNS__25-76a97802-24d71f92-839f04f3 a:active {
+  transform: translateY(4px)
+}
+
+.GUNS__25-76a97802-24d71f92-839f04f3 span {
+  padding: 11px 12px;
+  color: #a1a1a1;
+  cursor: pointer
+}
+
+@media (max-width:470px) {
+  .GUNS__67-b2590f74-17cf2ee4-c6b2c4f9 {
+    padding: 0 12px
+  }
+}
