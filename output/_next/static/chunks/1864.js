@@ -6497,12 +6497,13 @@ void main() {
           I = t.username_effects,
           L = t.text_color,
           z = r.links_position ?? "center",
-          F = "" !== A || !!t.occupation || !r.hide_views;
+          F = "" !== A || !!t.occupation || !r.hide_views,
+          D = T ? 15 + T : 13;
         return (0, a.jsxs)(a.Fragment, {
           children: [(0, a.jsxs)("div", {
             className: ea().userInformation,
             style: {
-              marginTop: U ? -70 : 0,
+              marginTop: U ? -70 : c > 520 && F ? D + 10 : 0,
               marginBottom: 25 * (c <= 520 && 0 === t.socials.length)
             },
             children: [U && (0, a.jsxs)("div", {
@@ -6586,7 +6587,7 @@ void main() {
             ref: $,
             className: `${ea().topRightWrapper} ${s().topRightWrapperGlobal} ${A&&s().topRightWrapperLocation} ${C&&o}`,
             style: c > 520 ? {
-              top: T ? 15 + T : 13,
+              top: D,
               right: T ? 18 + T : 18
             } : {
               bottom: T ? 12 + T : 13,
